@@ -26,7 +26,7 @@
       "layers": {
         "background": "Cream ground and quiet grid",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Observer host; separate screen-fixed title, reading cue and evidence regions"
+        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
       "camera": {
         "framing": "Medium-close binder / fixed observer",
@@ -34,18 +34,18 @@
           540,
           820
         ],
-        "action": "Cut or object-owned transform; screen-fixed reading layers remain outside world transforms"
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          730,
-          1080
+          620,
+          1420
         ],
         "gaze_target": "reported-loss-binder",
         "contact": "None. Host observes and reacts; graphics operate independently.",
-        "occlusion": "Host stays in its lower-right anchor; no hands cross the hero action.",
-        "reason": "Preserve accepted observer identity and guide attention"
+        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
+        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
       },
       "motion": {
         "spatial_path": [
@@ -72,16 +72,16 @@
       },
       "reading": {
         "caption_region": [
-          72,
-          1490,
-          936,
-          200
+          108,
+          1280,
+          864,
+          184
         ],
         "source_region": [
           72,
-          1738,
-          936,
-          155
+          1755,
+          520,
+          110
         ],
         "hold_seconds": 1.2
       },
@@ -111,7 +111,7 @@
       "layers": {
         "background": "Cream ground and quiet grid",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Observer host; separate screen-fixed title, reading cue and evidence regions"
+        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
       "camera": {
         "framing": "Medium binder pulling away / fixed observer",
@@ -119,18 +119,18 @@
           540,
           820
         ],
-        "action": "Cut or object-owned transform; screen-fixed reading layers remain outside world transforms"
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          730,
-          1080
+          620,
+          1420
         ],
         "gaze_target": "financing-note",
         "contact": "None. Host observes and reacts; graphics operate independently.",
-        "occlusion": "Host stays in its lower-right anchor; no hands cross the hero action.",
-        "reason": "Preserve accepted observer identity and guide attention"
+        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
+        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
       },
       "motion": {
         "spatial_path": [
@@ -157,16 +157,16 @@
       },
       "reading": {
         "caption_region": [
-          72,
-          1490,
-          936,
-          200
+          108,
+          1280,
+          864,
+          184
         ],
         "source_region": [
           72,
-          1738,
-          936,
-          155
+          1755,
+          520,
+          110
         ],
         "hold_seconds": 1.2
       },
@@ -196,7 +196,7 @@
       "layers": {
         "background": "Cream ground and quiet grid",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Observer host; separate screen-fixed title, reading cue and evidence regions"
+        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
       "camera": {
         "framing": "Tight unscaled direction markers / fixed observer",
@@ -204,18 +204,18 @@
           540,
           820
         ],
-        "action": "Cut or object-owned transform; screen-fixed reading layers remain outside world transforms"
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          730,
-          1080
+          620,
+          1420
         ],
         "gaze_target": "financing-note",
         "contact": "None. Host observes and reacts; graphics operate independently.",
-        "occlusion": "Host stays in its lower-right anchor; no hands cross the hero action.",
-        "reason": "Preserve accepted observer identity and guide attention"
+        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
+        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
       },
       "motion": {
         "spatial_path": [
@@ -242,16 +242,16 @@
       },
       "reading": {
         "caption_region": [
-          72,
-          1490,
-          936,
-          200
+          108,
+          1280,
+          864,
+          184
         ],
         "source_region": [
           72,
-          1738,
-          936,
-          155
+          1755,
+          520,
+          110
         ],
         "hold_seconds": 1.2
       },
@@ -283,7 +283,7 @@
       "layers": {
         "background": "Cream ground and quiet grid",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Observer host; separate screen-fixed title, reading cue and evidence regions"
+        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
       "camera": {
         "framing": "Accepted medium press / observer host",
@@ -291,18 +291,18 @@
           540,
           820
         ],
-        "action": "Cut or object-owned transform; screen-fixed reading layers remain outside world transforms"
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          730,
-          1080
+          620,
+          1420
         ],
         "gaze_target": "financing-note",
         "contact": "None. Host observes and reacts; graphics operate independently.",
-        "occlusion": "Host stays in its lower-right anchor; no hands cross the hero action.",
-        "reason": "Preserve accepted observer identity and guide attention"
+        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
+        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
       },
       "motion": {
         "spatial_path": [
@@ -329,16 +329,16 @@
       },
       "reading": {
         "caption_region": [
-          72,
-          1490,
-          936,
-          200
+          108,
+          1280,
+          864,
+          184
         ],
         "source_region": [
           72,
-          1738,
-          936,
-          155
+          1755,
+          520,
+          110
         ],
         "hold_seconds": 1.2
       },
@@ -368,7 +368,7 @@
       "layers": {
         "background": "Cream ground and quiet grid",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Observer host; separate screen-fixed title, reading cue and evidence regions"
+        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
       "camera": {
         "framing": "Angled server rack / fixed observer",
@@ -376,18 +376,18 @@
           540,
           820
         ],
-        "action": "Cut or object-owned transform; screen-fixed reading layers remain outside world transforms"
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          730,
-          1080
+          620,
+          1420
         ],
         "gaze_target": "server-expense",
         "contact": "None. Host observes and reacts; graphics operate independently.",
-        "occlusion": "Host stays in its lower-right anchor; no hands cross the hero action.",
-        "reason": "Preserve accepted observer identity and guide attention"
+        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
+        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
       },
       "motion": {
         "spatial_path": [
@@ -414,16 +414,16 @@
       },
       "reading": {
         "caption_region": [
-          72,
-          1490,
-          936,
-          200
+          108,
+          1280,
+          864,
+          184
         ],
         "source_region": [
           72,
-          1738,
-          936,
-          155
+          1755,
+          520,
+          110
         ],
         "hold_seconds": 1.2
       },
@@ -454,7 +454,7 @@
       "layers": {
         "background": "Cream ground and quiet grid",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Observer host; separate screen-fixed title, reading cue and evidence regions"
+        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
       "camera": {
         "framing": "Binder callback / fixed observer",
@@ -462,18 +462,18 @@
           540,
           820
         ],
-        "action": "Cut or object-owned transform; screen-fixed reading layers remain outside world transforms"
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          730,
-          1080
+          620,
+          1420
         ],
         "gaze_target": "reported-loss-binder",
         "contact": "None. Host observes and reacts; graphics operate independently.",
-        "occlusion": "Host stays in its lower-right anchor; no hands cross the hero action.",
-        "reason": "Preserve accepted observer identity and guide attention"
+        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
+        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
       },
       "motion": {
         "spatial_path": [
@@ -500,16 +500,16 @@
       },
       "reading": {
         "caption_region": [
-          72,
-          1490,
-          936,
-          200
+          108,
+          1280,
+          864,
+          184
         ],
         "source_region": [
           72,
-          1738,
-          936,
-          155
+          1755,
+          520,
+          110
         ],
         "hold_seconds": 1.2
       },

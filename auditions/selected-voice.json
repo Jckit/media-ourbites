@@ -12,9 +12,11 @@
   "noise_reduction_db": 3,
   "noise_floor_db": -40,
   "emotion_framework": "auditions/voice-emotion.json",
+  "processing_profile": "natural",
+  "processing_review": "Natural candidate after November 30 likeness feedback; listening decision pending. Earlier selected-chain settings retained for A/B.",
   "generation": {
     "max_section_words": 28,
-    "max_section_sentences": 2,
+    "max_section_sentences": 1,
     "join_pause_ms": 100,
     "default_delivery": "neutral; scene emotion is opt-in"
   }

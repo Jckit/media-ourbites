@@ -182,13 +182,17 @@ def main() -> None:
     group.add_argument("--text")
     group.add_argument("--text-file", type=Path)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--processing", choices=("raw", "clean", "selected"), default="selected")
+    parser.add_argument("--processing", choices=("raw", "clean", "selected", "natural"),
+                        help="Default follows the tracked preset; selected retains the earlier processing chain")
     parser.add_argument("--scene", choices=("hook", "growth", "operations", "accounting", "cost", "payoff"))
     parser.add_argument("--emotion", help="Named profile from auditions/voice-emotion.json")
     parser.add_argument("--emotion-intensity", type=float)
     parser.add_argument("--dry-run", action="store_true", help="Inspect section plan without loading the model")
     args = parser.parse_args()
     preset = json.loads((ROOT / "auditions/selected-voice.json").read_text(encoding="utf-8-sig"))
+    args.processing = args.processing or preset.get("processing_profile", "selected")
+    if args.processing not in ("raw", "clean", "selected", "natural"):
+        parser.error("Invalid processing_profile in the selected voice preset")
     if preset.get("provider") != "audio.cpp":
         parser.error("Selected voice is not the local audio.cpp voice")
     try:

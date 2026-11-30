@@ -20,6 +20,7 @@ function loadTsx(source, filename, overrides = {}) {
 const hostFile = 'src/OurbitesHost.tsx';
 const previous = execFileSync('git', ['show', '8bcbebe:'+hostFile], {encoding:'utf8'});
 const hookMock = {...remotion, useCurrentFrame:()=>0};
+const layout = loadTsx(fs.readFileSync('src/framework/captions/caption-layout.ts','utf8'),'caption-layout.ts');
 const oldHost = loadTsx(previous, hostFile, {remotion:hookMock}).OurbitesHost;
 const newHost = loadTsx(fs.readFileSync(hostFile,'utf8'), hostFile, {remotion:hookMock}).OurbitesHost;
 for (const pose of ['neutral','explain','think','point','react']) {
@@ -33,6 +34,8 @@ const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES} = loadTsx(fs.readFileSync('src
   'M1AnthropicFilm.tsx', {
     './OurbitesHost': {OurbitesHost:newHost},
     '../episodes/002/m1-episode.json': require('../episodes/002/m1-episode.json'),
+    './framework/captions/WordCaptionOverlay': {WordCaptionOverlay:()=>null},
+    './framework/captions/caption-layout': layout,
   });
 const previousScene = execFileSync('git', ['show','0a8099e:src/M1AnthropicFilm.tsx'], {encoding:'utf8'});
 const previousPose = loadTsx(previousScene, 'previous-M1AnthropicFilm.tsx', {
@@ -78,3 +81,25 @@ assert.equal(m1FilmShotAt(40).index,5);
 assert.throws(()=>m1FilmShotAt(0,[0,1,1,3,4,5,6]),/increasing/);
 assert.throws(()=>m1FilmShotAt(0,[0,1,2]),/seven/);
 console.log('Passed all-frame six-shot coverage and cue-boundary checks: '+counts.join(', '));
+
+const cueWords = 'Anthropic reported a hundred and four billion dollars. Compute and infrastructure are expensive.'.split(' ')
+  .map((text,i)=>({text,startSourceSeconds:i/4,endSourceSeconds:(i+1)/4,lineId:'old'}));
+const grouped = layout.groupCaptionWords(cueWords);
+assert.deepEqual(grouped.map(w=>[w.text,w.startSourceSeconds,w.endSourceSeconds]),
+  cueWords.map(w=>[w.text,w.startSourceSeconds,w.endSourceSeconds]));
+for (const line of new Set(grouped.map(w=>w.lineId))) {
+  assert.ok(grouped.filter(w=>w.lineId===line).map(w=>w.text).join(' ').length<=24);
+}
+assert.equal(layout.OURBITES_CAPTION_LAYOUT.maxWidth,864);
+assert.equal(layout.OURBITES_CAPTION_LAYOUT.fontSize,80);
+console.log('Passed 24-character caption grouping with unchanged measured times and text.');
+const candidateCues=[0,5.5,10.68,16.72,22.38,28.98,36.75];
+for (let frame=0;frame<Math.ceil(candidateCues[6]*30);frame++) {
+  const shot=m1FilmShotAt(frame/30,candidateCues);
+  assert.ok(shot.seconds>=0 && shot.seconds<shot.duration);
+}
+const longWord={text:'anexceptionallylongunbrokentechnicalword',startSourceSeconds:0,endSourceSeconds:1,lineId:'one'};
+assert.equal(layout.groupCaptionWords([longWord])[0].text,longWord.text);
+const currency=[{...longWord,text:'$94.32B'},{...longWord,text:'charge',startSourceSeconds:1,endSourceSeconds:2}];
+assert.equal(layout.groupCaptionWords(currency).map(w=>w.text).join(' '),'$94.32B charge');
+console.log('Passed extended review clock and unbroken number/long-word checks.');

@@ -2,6 +2,8 @@ import React from 'react';
 import {AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {OurbitesHost} from './OurbitesHost';
 import episode from '../episodes/002/m1-episode.json';
+import {WordCaptionOverlay} from './framework/captions/WordCaptionOverlay';
+import type {WordCaptionCue} from './framework/captions/word-captions';
 
 const ink = '#142B38';
 const teal = '#087E83';
@@ -108,11 +110,11 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
       </g>
       <path d="M72 1440H1008" stroke={ink} strokeWidth="2" opacity=".2"/>
     </svg>
-    <div style={{position: 'absolute', left: actor.x, top: actor.y, width: actor.width}}>
+    {!integrated && <div style={{position: 'absolute', left: actor.x, top: actor.y, width: actor.width}}>
       <OurbitesHost width={actor.width} height={actor.width*520/360}
         pose="explain" poseFrom="think" poseBlend={phase(t,3.4,4.2)}
         gazeX={-5} gazeY={t<3.4 ? -2 : -7}/>
-    </div>
+    </div>}
     {!integrated && <div style={{position:'absolute',left:72,top:1510,width:936,fontSize:38,fontWeight:700,lineHeight:1.3}}>
       {t<3.4 ? 'A financing revaluation enters the accounts.' : t<6.2 ? 'One charge explains most of the gap.' : 'Accounting charges and cash flows answer different questions.'}
     </div>}
@@ -154,10 +156,10 @@ const Binder: React.FC<{children: React.ReactNode; angle?: number}> = ({children
     {children}
   </g>;
 
-type FilmProps = {audioSrc?: string | null; cues?: number[]};
+type FilmProps = {audioSrc?: string | null; cues?: number[]; captionWords?: WordCaptionCue[]};
 
 /** One continuous six-shot working cut. Final voice/caption approval stays separate. */
-export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1_REVIEW_CUES}) => {
+export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1_REVIEW_CUES, captionWords = []}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -166,8 +168,12 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
   const s = shot.seconds;
   const p = s / shot.duration;
   const beat = (start: number, end: number) => phase(s, start, end);
-  const titles = ['Where did the money go?', 'Start with the funding.', 'Value rises. So does the obligation.',
-    'Follow the accounting entry.', 'Running costs are still real.', 'Can growth become lasting profit?'];
+  // The host has its own lower-right presentation space. Only the world moves.
+  const zooms = [1.12-.06*beat(0,3.5), 1.04,
+    1.04+.04*beat(.4,2.4)+.08*beat(3.1,4)-.08*beat(4.3,5.5),
+    1, 1.08-.04*beat(0,2.2), 1.06];
+  const zoom = zooms[n];
+  const hostPose = n===0 ? (s<2.8?'react':'think') : n===2 && s>2.8 ? 'react' : n===4 ? 'react' : n===5 ? 'think' : 'explain';
   return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
     <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
       <defs>
@@ -175,7 +181,8 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <clipPath id="film-page"><rect x="215" y="480" width="680" height="690"/></clipPath>
       </defs>
       <rect width="1080" height="1920" fill="url(#film-grid)"/>
-      <path d="M0 1430L1080 1390V1460H0Z" fill="#D7DCD0"/>
+      <path d="M0 1190L1080 1160V1220H0Z" fill="#D7DCD0"/>
+      <g transform={`translate(540 680) scale(${zoom}) translate(-540 -800)`}>
 
       {n === 0 && <g transform={`translate(${(1-beat(0,.7))*-25} ${(1-beat(0,.7))*50})`}>
         <Binder angle={-2 + 2*beat(0,.8)}>
@@ -184,7 +191,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
             <text fontSize="110" fontWeight="900" fill={orange}>$104.04B</text>
           </g>
           <path d="M250 770H850" stroke={ink} strokeWidth="4"/>
-          <text x="250" y="825" fontSize="28">Nine months ended Sep 30, 2026</text>
+          <text x="250" y="825" fontSize="31">9 MONTHS · SEP 30, 2026</text>
           <g opacity={beat(1.6,2.1)} transform={`translate(0 ${(1-beat(1.6,2.1))*20})`}>
             <path d="M250 950Q500 925 820 955" fill="none" stroke={teal} strokeWidth="8"/>
             <text x="250" y="1010" fontSize="43" fontWeight="800">Where did it go?</text>
@@ -212,7 +219,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <circle cx="180" cy={900-260*beat(.2,1.8)} r="24" fill={teal}/>
         <circle cx="720" cy={900-260*beat(.9,2.5)} r="24" fill={orange}/>
         <path d="M275 740C400 590 490 590 625 650" fill="none" stroke={ink} strokeWidth="5" strokeDasharray="10 12" opacity={beat(.8,1.3)}/>
-        <text x="100" y="1100" fontSize="28" fill={teal}>Direction only · no valuation scale</text>
+        <text x="100" y="1100" fontSize="31" fill={teal}>Direction only · no scale</text>
         </g>
         <Slip x={540-100*beat(4.1,5.5)} y={820+380*beat(0,.8)-660*beat(4.1,5.5)}
           scale={1.14-.24*beat(0,.8)-.1*beat(4.1,5.5)} charged={s>=2.8}/>
@@ -227,9 +234,17 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
             <path d="M25 13L325 -20" stroke="#172C36" strokeWidth="10"/>
             <circle cx="400" cy="-12" r="7" fill={i%2 ? '#B8DDCB' : '#D79561'}/>
           </g>)}
+          {[0,1,2].map(i=><g key={'fan-'+i} transform={`translate(670 ${755+i*130}) skewY(-6)`}>
+            <circle r="43" fill="#18313B" stroke="#A2B6AC" strokeWidth="3"/>
+            <g transform={`rotate(${s*150+i*40})`}>
+              {[0,120,240].map(angle=><path key={angle} d="M0 0Q-25 -38 4 -34Q25 -22 8 0Z"
+                transform={`rotate(${angle})`} fill="#789C98"/>)}
+            </g>
+            <circle r="7" fill="#BACFC1"/>
+          </g>)}
         </g>
         {[0,1,2].map(i=><path key={i} d={`M${300+i*145} 570q-35 -50 0 -100t0 -100`} fill="none" stroke={orange} strokeWidth="7" opacity={.18*beat(.5,1.2)} transform={`translate(0 ${-14*Math.sin(s*2+i)})`}/>)}
-        <g opacity={beat(.9,1.5)} transform={`translate(0 ${(1-beat(.9,1.5))*30})`}>
+        <g opacity={beat(.9,1.3)} transform={`translate(${150*(1-beat(.9,1.9))} ${-160*(1-beat(.9,1.9))}) rotate(${-5*(1-beat(.9,1.9))} 380 1110)`}>
           <rect x="95" y="1000" width="575" height="225" fill="#FFFEF9" stroke={orange} strokeWidth="4"/>
           <text x="130" y="1055" fontSize="27" fontWeight="800">COMPUTE + INFRASTRUCTURE</text>
           <text x="130" y="1155" fontSize="94" fontWeight="900" fill={orange}>$18.81B</text>
@@ -245,35 +260,31 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
             <text x="250" y="805" fontSize="32" fontWeight="800">REPORTED EARNINGS ↓</text>
             <path d="M250 865H850" stroke={ink} opacity=".2" strokeWidth="3"/>
             <g opacity={beat(2,2.8)}>
-              <text x="250" y="1065" fontSize="59" fontWeight="900" fill={teal}>LASTING</text>
-              <text x="250" y="1140" fontSize="59" fontWeight="900" fill={teal}>PROFIT?</text>
+              <text x="250" y="1065" fontSize="82" fontWeight="900" fill={teal}>LASTING</text>
+              <text x="250" y="1155" fontSize="82" fontWeight="900" fill={teal}>PROFIT?</text>
               <path d="M250 1185H760" stroke={orange} strokeWidth="8"/>
-              <text x="250" y="1260" fontSize="28">The question that still matters.</text>
             </g>
           </g>
         </g>
       </Binder>}
+      </g>
     </svg>
 
-    {n === 3 ? <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/> :
-      <div style={{position:'absolute',left:730,top:1080,width:250}}>
-        <OurbitesHost width={250} height={250*520/360} pose={n===0?'react':n===5?'think':'explain'}
-          gazeX={-5} gazeY={-5} poseFrom="neutral" poseBlend={beat(0,.45)}/>
-      </div>}
-
-    <div style={{position:'absolute',left:72,top:72,fontSize:28,fontWeight:800,letterSpacing:3}}>OURBITES / ANTHROPIC</div>
-    <div style={{position:'absolute',left:72,top:160,width:936,fontSize:49,fontWeight:900,lineHeight:1.12}}>{titles[n]}</div>
-    <div style={{position:'absolute',left:72,top:310,fontSize:25,color:teal}}>Nine months ended September 30, 2026</div>
-    <div style={{position:'absolute',left:72,top:1510,width:936,fontSize:35,fontWeight:700,lineHeight:1.25}}>
-      {n===0 ? 'Reported loss raises a cash question.' : n===1 ? 'Follow the financing obligation.' :
-        n===2 ? 'Revaluation creates an accounting charge.' : n===3 ? 'This charge creates no equivalent cash payment.' :
-          n===4 ? 'An accounting explanation does not erase operating costs.' : 'Valuation and sustainable profit are different questions.'}
+    {n===3 && <div style={{position:'absolute',inset:0,transform:'translateY(-160px)'}}>
+      <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/>
+    </div>}
+    <div style={{position:'absolute',left:0,top:1215,width:1080,height:705,background:cream}}/>
+    <div style={{position:'absolute',left:620,top:1420,width:440}}>
+      <OurbitesHost width={440} height={440*520/360} pose={hostPose}
+        gazeX={(n===0 && s>=2.8)||(n===5 && p>.7)?0:-6} gazeY={n===5 && p>.7?0:-8}
+        poseFrom={n===0 && s>=2.8?'react':n===2 && s>2.8?'explain':'neutral'}
+        poseBlend={(n===0||n===2)&&s>=2.8?beat(2.8,3.2):beat(0,.4)}/>
     </div>
-    <div style={{position:'absolute',left:72,top:1738,width:936,fontSize:25,lineHeight:1.45}}>
-      SEC S-1/A · Nov 10, 2026 · p. 27 + MD&amp;A<br/>
-      {n===2 || n===3 ? 'Original illustration · accounting mechanism' : 'Original illustration · sourced figures'}<br/>
-      Working cut · audio/caption timing provisional
+    <div style={{position:'absolute',left:72,top:70,fontSize:36,fontWeight:900,letterSpacing:3}}>OURBITES</div>
+    <div style={{position:'absolute',left:72,top:1755,width:520,fontSize:30,lineHeight:1.5,color:teal}}>
+      9 MONTHS · SEP 30, 2026<br/>SEC S-1/A · p. 27 + MD&amp;A
     </div>
+    <WordCaptionOverlay track={{words:captionWords}} sourceTimeSeconds={t} top={1280}/>
     {audioSrc && <Audio src={staticFile(audioSrc)}/>}
   </AbsoluteFill>;
 };

@@ -142,6 +142,17 @@ class VoicePresetTests(unittest.TestCase):
         self.assertNotIn("rubberband", clean)
         self.assertIn("rubberband=tempo=1.06:pitch=0.96:formant=preserved", selected)
 
+    def test_natural_candidate_preserves_pitch_and_avoids_denoising(self):
+        params = dict(tempo_scale=1.06, pitch_scale=0.96,
+                      noise_reduction_db=3, noise_floor_db=-40)
+        natural = qwen.audio_filters(argparse.Namespace(processing="natural", **params))
+        self.assertIn("atempo=1.06", natural)
+        for effect in ("rubberband", "afftdn", "pitch", "highpass"):
+            self.assertNotIn(effect, natural)
+        preset = json.loads((ROOT / "auditions/selected-voice.json").read_text())
+        self.assertEqual(preset["processing_profile"], "natural")
+        self.assertEqual(preset["generation"]["max_section_sentences"], 1)
+
     def test_bad_numeric_inputs_rejected(self):
         base = ["--raw-input", "dummy.wav", "--output", "another.wav"]
         for extra in (
