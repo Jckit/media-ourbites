@@ -21,6 +21,7 @@ const hostFile = 'src/OurbitesHost.tsx';
 const previous = execFileSync('git', ['show', '8bcbebe:'+hostFile], {encoding:'utf8'});
 const hookMock = {...remotion, useCurrentFrame:()=>0};
 const layout = loadTsx(fs.readFileSync('src/framework/captions/caption-layout.ts','utf8'),'caption-layout.ts');
+const sceneKit = loadTsx(fs.readFileSync('src/framework/scene-kit.tsx','utf8'),'scene-kit.tsx');
 const oldHost = loadTsx(previous, hostFile, {remotion:hookMock}).OurbitesHost;
 const newHost = loadTsx(fs.readFileSync(hostFile,'utf8'), hostFile, {remotion:hookMock}).OurbitesHost;
 for (const pose of ['neutral','explain','think','point','react']) {
@@ -36,6 +37,8 @@ const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES} = loadTsx(fs.readFileSync('src
     '../episodes/002/m1-episode.json': require('../episodes/002/m1-episode.json'),
     './framework/captions/WordCaptionOverlay': {WordCaptionOverlay:()=>null},
     './framework/captions/caption-layout': layout,
+    './framework/motion/EditorialGrid': {EditorialGrid:()=>null},
+    './framework/scene-kit': sceneKit,
   });
 const previousScene = execFileSync('git', ['show','0a8099e:src/M1AnthropicFilm.tsx'], {encoding:'utf8'});
 const previousPose = loadTsx(previousScene, 'previous-M1AnthropicFilm.tsx', {

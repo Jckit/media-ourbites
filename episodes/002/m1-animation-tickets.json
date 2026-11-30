@@ -24,7 +24,7 @@
         "end_state": "Financing tab enters the lower report edge"
       },
       "layers": {
-        "background": "Cream ground and quiet grid",
+        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
@@ -34,7 +34,7 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -78,10 +78,10 @@
           184
         ],
         "source_region": [
-          72,
-          1755,
-          520,
-          110
+          180,
+          1205,
+          740,
+          55
         ],
         "hold_seconds": 1.2
       },
@@ -109,7 +109,7 @@
         "end_state": "Slip settles at 540,820"
       },
       "layers": {
-        "background": "Cream ground and quiet grid",
+        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
@@ -119,7 +119,7 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -163,10 +163,10 @@
           184
         ],
         "source_region": [
-          72,
-          1755,
+          280,
+          835,
           520,
-          110
+          55
         ],
         "hold_seconds": 1.2
       },
@@ -194,7 +194,7 @@
         "end_state": "Charge slip arrives at the press inlet"
       },
       "layers": {
-        "background": "Cream ground and quiet grid",
+        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
@@ -204,7 +204,7 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -248,10 +248,10 @@
           184
         ],
         "source_region": [
-          72,
-          1755,
+          280,
+          1200,
           520,
-          110
+          60
         ],
         "hold_seconds": 1.2
       },
@@ -281,7 +281,7 @@
         "end_state": "Charge settles in ledger; separate cash caveat holds"
       },
       "layers": {
-        "background": "Cream ground and quiet grid",
+        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
@@ -291,7 +291,7 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -335,10 +335,10 @@
           184
         ],
         "source_region": [
-          72,
-          1755,
-          520,
-          110
+          500,
+          760,
+          500,
+          50
         ],
         "hold_seconds": 1.2
       },
@@ -366,7 +366,7 @@
         "end_state": "Expense label settles; heat is metaphor only"
       },
       "layers": {
-        "background": "Cream ground and quiet grid",
+        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
@@ -376,7 +376,7 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -420,10 +420,10 @@
           184
         ],
         "source_region": [
-          72,
-          1755,
-          520,
-          110
+          100,
+          1130,
+          600,
+          60
         ],
         "hold_seconds": 1.2
       },
@@ -452,7 +452,7 @@
         "end_state": "Profit question settles for final hold"
       },
       "layers": {
-        "background": "Cream ground and quiet grid",
+        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
       },
@@ -462,7 +462,7 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate."
+        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -506,10 +506,10 @@
           184
         ],
         "source_region": [
-          72,
-          1755,
-          520,
-          110
+          180,
+          1205,
+          740,
+          55
         ],
         "hold_seconds": 1.2
       },

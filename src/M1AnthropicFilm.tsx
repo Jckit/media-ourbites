@@ -4,10 +4,12 @@ import {OurbitesHost} from './OurbitesHost';
 import episode from '../episodes/002/m1-episode.json';
 import {WordCaptionOverlay} from './framework/captions/WordCaptionOverlay';
 import type {WordCaptionCue} from './framework/captions/word-captions';
+import {EditorialGrid, type EditorialGridTone} from './framework/motion/EditorialGrid';
+import {scenePalette} from './framework/scene-kit';
 
-const ink = '#142B38';
-const teal = '#087E83';
-const cream = '#F4F0E6';
+const ink = scenePalette.ink;
+const teal = scenePalette.teal;
+const cream = scenePalette.paper;
 const orange = '#D8503D';
 const motion = Easing.bezier(.22, .05, .25, 1);
 const arrive = Easing.bezier(.16, .75, .22, 1);
@@ -43,7 +45,7 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
   const actor = {x: 730, y: 1080, width: 250};
   const machineX = -850 * s.retreat;
   const ledgerX = 400 * (1-s.ledger);
-  return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
+  return <AbsoluteFill style={{backgroundColor: integrated ? 'transparent' : cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
     <svg viewBox="0 0 1080 1920" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}}>
       <defs>
         <pattern id="m1-grid" width="72" height="72" patternUnits="userSpaceOnUse">
@@ -51,7 +53,7 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
         </pattern>
         <clipPath id="m1-output"><rect x="0" y={t<3.4 ? 950 : 0} width="1080" height="1920"/></clipPath>
       </defs>
-      <rect width="1080" height="1920" fill="url(#m1-grid)"/>
+      {!integrated && <rect width="1080" height="1920" fill="url(#m1-grid)"/>}
       <g opacity={integrated ? 0 : 1}>
       <text x="72" y="110" fontSize="30" fontWeight="800" letterSpacing="3">OURBITES / ANTHROPIC</text>
       <text x="72" y="170" fontSize="27">Nine months ended September 30, 2026</text>
@@ -103,6 +105,7 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
         <path d="M515 815Q740 837 965 815V890H515Z" fill="#DBE8DF" stroke={teal} strokeWidth="3"/>
         <text x="740" y="870" textAnchor="middle" fontSize="25" fontWeight="700">Other entries also contribute</text>
       </g>
+      {integrated && <text x="520" y="940" fontSize="22" fill={ink} opacity={s.retreat}>SEC S-1/A · p. 27 + cash flows</text>}
       <g opacity={s.caveat}>
         <path d="M72 1200H660" stroke={teal} strokeWidth="5"/>
         <text x="72" y="1270" fontSize="36" fontWeight="800">This charge</text>
@@ -144,9 +147,10 @@ const Slip: React.FC<{x: number; y: number; scale?: number; angle?: number; char
     <text y="-50" textAnchor="middle" fontSize="27" fontWeight="800">{charged ? 'FAIR-VALUE CHARGE' : 'FINANCING'}</text>
     <text y="25" textAnchor="middle" fontSize={charged ? 73 : 37} fontWeight="900" fill={charged ? orange : teal}>{charged ? '$94.32B' : 'Outstanding notes'}</text>
     <text y="80" textAnchor="middle" fontSize="24">{charged ? 'Convertible financing' : 'Fair value can change'}</text>
+    <text y="145" textAnchor="middle" fontSize="22" fill={ink}>SEC S-1/A · MD&amp;A</text>
   </g>;
 
-const Binder: React.FC<{children: React.ReactNode; angle?: number}> = ({children, angle = 0}) =>
+const Binder: React.FC<{children: React.ReactNode; angle?: number; source?: boolean}> = ({children, angle = 0, source = true}) =>
   <g transform={`rotate(${angle} 540 820)`}>
     <path d="M100 440L950 420L980 1250L130 1280Z" fill={ink} opacity=".12" transform="translate(14 18)"/>
     <path d="M100 440L950 420L980 1250L130 1280Z" fill="#D5DCCE" stroke={ink} strokeWidth="5"/>
@@ -154,6 +158,7 @@ const Binder: React.FC<{children: React.ReactNode; angle?: number}> = ({children
     <path d="M187 465V1195" stroke={ink} strokeWidth="14"/>
     {[560, 810, 1060].map(y => <ellipse key={y} cx="187" cy={y} rx="33" ry="14" fill="none" stroke="#91A69F" strokeWidth="10"/>)}
     {children}
+    {source && <text x="250" y="1320" fontSize="22" fill={ink}>SEC S-1/A · p. 27 + MD&amp;A</text>}
   </g>;
 
 type FilmProps = {audioSrc?: string | null; cues?: number[]; captionWords?: WordCaptionCue[]};
@@ -174,13 +179,14 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
     1, 1.08-.04*beat(0,2.2), 1.06];
   const zoom = zooms[n];
   const hostPose = n===0 ? (s<2.8?'react':'think') : n===2 && s>2.8 ? 'react' : n===4 ? 'react' : n===5 ? 'think' : 'explain';
+  const tones: EditorialGridTone[] = ['red','teal','teal','teal','electric-blue','amber'];
   return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
+    <EditorialGrid tone={tones[n]} travel={p}/>
     <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
       <defs>
         <pattern id="film-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke={ink} strokeWidth="1" opacity=".045"/></pattern>
         <clipPath id="film-page"><rect x="215" y="480" width="680" height="690"/></clipPath>
       </defs>
-      <rect width="1080" height="1920" fill="url(#film-grid)"/>
       <path d="M0 1190L1080 1160V1220H0Z" fill="#D7DCD0"/>
       <g transform={`translate(540 680) scale(${zoom}) translate(-540 -800)`}>
 
@@ -202,7 +208,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
 
       {n === 1 && <>
         <g transform={`translate(${-310*beat(.1,1.2)} ${90*beat(.1,1.2)}) rotate(${-8*beat(.1,1.2)} 500 850)`}>
-          <Binder><text x="250" y="600" fontSize="39" fontWeight="800">FINANCING</text><path d="M250 680H820M250 760H820M250 840H820" stroke={ink} opacity=".15" strokeWidth="18"/></Binder>
+          <Binder source={false}><text x="250" y="600" fontSize="39" fontWeight="800">FINANCING</text><path d="M250 680H820M250 760H820M250 840H820" stroke={ink} opacity=".15" strokeWidth="18"/></Binder>
         </g>
         <path d="M180 1120Q380 1260 660 970" fill="none" stroke={teal} strokeWidth="5" strokeDasharray="12 14" opacity={.5*beat(.3,1)}/>
         <Slip x={820-280*beat(.1,1.4)} y={955-135*beat(.1,1.4)} scale={.82+.32*beat(.1,1.4)} angle={-8*(1-beat(.1,1.4))}/>
@@ -221,7 +227,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <path d="M275 740C400 590 490 590 625 650" fill="none" stroke={ink} strokeWidth="5" strokeDasharray="10 12" opacity={beat(.8,1.3)}/>
         <text x="100" y="1100" fontSize="31" fill={teal}>Direction only · no scale</text>
         </g>
-        <Slip x={540-100*beat(4.1,5.5)} y={820+380*beat(0,.8)-660*beat(4.1,5.5)}
+        <Slip x={540-100*beat(4.1,5.5)} y={820+330*beat(0,.8)-610*beat(4.1,5.5)}
           scale={1.14-.24*beat(0,.8)-.1*beat(4.1,5.5)} charged={s>=2.8}/>
       </>}
 
@@ -249,6 +255,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
           <text x="130" y="1055" fontSize="27" fontWeight="800">COMPUTE + INFRASTRUCTURE</text>
           <text x="130" y="1155" fontSize="94" fontWeight="900" fill={orange}>$18.81B</text>
           <text x="130" y="1195" fontSize="24">Expense · same nine-month period</text>
+          <text x="130" y="1262" fontSize="22" fill={ink} opacity={beat(1.7,1.9)}>SEC S-1/A · p. 27</text>
         </g>
       </>}
 
@@ -273,7 +280,6 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
     {n===3 && <div style={{position:'absolute',inset:0,transform:'translateY(-160px)'}}>
       <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/>
     </div>}
-    <div style={{position:'absolute',left:0,top:1215,width:1080,height:705,background:cream}}/>
     <div style={{position:'absolute',left:620,top:1420,width:440}}>
       <OurbitesHost width={440} height={440*520/360} pose={hostPose}
         gazeX={(n===0 && s>=2.8)||(n===5 && p>.7)?0:-6} gazeY={n===5 && p>.7?0:-8}
@@ -281,9 +287,6 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         poseBlend={(n===0||n===2)&&s>=2.8?beat(2.8,3.2):beat(0,.4)}/>
     </div>
     <div style={{position:'absolute',left:72,top:70,fontSize:36,fontWeight:900,letterSpacing:3}}>OURBITES</div>
-    <div style={{position:'absolute',left:72,top:1755,width:520,fontSize:30,lineHeight:1.5,color:teal}}>
-      9 MONTHS · SEP 30, 2026<br/>SEC S-1/A · p. 27 + MD&amp;A
-    </div>
     <WordCaptionOverlay track={{words:captionWords}} sourceTimeSeconds={t} top={1280}/>
     {audioSrc && <Audio src={staticFile(audioSrc)}/>}
   </AbsoluteFill>;

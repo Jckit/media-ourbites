@@ -105,3 +105,7 @@ For authoring editorial-paper scenes, route to [ourbites-paper-collage](../ourbi
 ## Phone-scale text and presenter · November 30 feedback
 
 Use one narration-caption layer rather than upper headlines plus lower explanatory sentences. Shared caption grouping defaults to about 24 characters per line, preserving words, numbers, measured times and authored beat breaks. Use an 864px maximum box and 80px caption type on a 1080px canvas; prefer one line, allowing an exceptional long word or physical overflow to wrap. Keep source/period evidence separate. For M1, the enlarged lower-right host reacts to key reveals and returns gaze to the viewer; it never operates the graphics. Caption timing from local ASR remains unreviewed until checked by listening, and audio/profile changes require alignment against the new processed WAV.
+
+## Source placement and supplied backgrounds · November 30 correction
+
+Place a small source citation directly beneath the factual graphic it supports. Do not retain a global date/source footer. Keep reporting-period context inside the relevant data graphic when it defines the figures. Reuse the six supplied `public/ourbites-grids` assets through `EditorialGrid`, choosing color by scene meaning, and the existing shared scene palette. Do not replace these with an invented faint grid or hide the lower background under a large cream panel. Background restoration does not by itself satisfy the reference motion/depth standard.
