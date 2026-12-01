@@ -295,11 +295,11 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
     </>)}
     {/* Observer framing crops at SVG-local y=350 (waist) on the screen edge.
         Keep the same corner and proportions across shots; no separate bust art. */}
-    <div style={style(observing?-150:65,observing?1920-350*760/360:1090,{width:observing?760:300,height:observing?760*520/360:405,zIndex:70,
+    <div style={style(observing?-127.5:65,observing?1920-350*646/360:1090,{width:observing?646:300,height:observing?646*520/360:405,zIndex:70,
       pointerEvents:'none',transformOrigin:'50% 96%',
       transform:observing?'none':'rotate('+lerp(-4,3,ease(t,4.3,5.0,move))+'deg)'})}>
       {hostVariant==='concept-c'
-        ? observing?<OurbitesHostConceptC pose="neutral" width={760} height={760*520/360} {...observer}/>
+        ? observing?<OurbitesHostConceptC pose="neutral" width={646} height={646*520/360} {...observer}/>
           : <OurbitesHostConceptC pose="point" width={278} height={278*520/360}
             pointTarget={balanceGrip.handTarget} pointProgress={pointReach}
             gazeX={eyeX} gazeY={eyeY} insight={recognition}

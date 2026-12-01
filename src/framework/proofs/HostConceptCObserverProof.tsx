@@ -43,8 +43,8 @@ export const HostConceptCObserverProof:React.FC=()=>{
         before={{amount:'€20',label:'BEFORE FEE'}} after={{amount:'€32',label:'TOTAL INCLUDING FEE'}}
         ink={ink} afterInk={teal} paperColor="#FFFCF4" updatedPaperColor="#FFFCF4"/>
     </div>
-    <div style={{position:'absolute',right:-150,top:1920-350*760/360}}>
-      <OurbitesHostConceptC width={760} height={760*520/360} pose="neutral"
+    <div style={{position:'absolute',right:-127.5,top:1920-350*646/360}}>
+      <OurbitesHostConceptC width={646} height={646*520/360} pose="neutral"
         {...observerAt(seconds,receiptObserverPerformance)}/>
     </div>
     <div style={{position:'absolute',left:80,top:1540,width:540,fontSize:49,fontWeight:750,

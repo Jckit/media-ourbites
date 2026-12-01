@@ -169,3 +169,18 @@ Anthropic keeps the lower-left crop and places the unchanged word-fade renderer 
 Acceptance for this revision: visibly larger face/torso; lower body genuinely offscreen; no head clipping; clear caption, financial-figure and takeaway regions in both corner cases; unchanged narration and identity. The first export exposed a partly hidden takeaway during its entrance; its final position reserves the full motion envelope. Encoded checks include the longest caption (f266), payoff entrance (f408/414/420), all four main story beats, receipt f165 and adjacent blink frames. Re-exported the same three review MP4s and refreshed matched before/after evidence. TypeScript, 20 Anthropic regressions, observer tests and diff checks pass; film and excerpt PCM are unchanged. Dimensions/frame counts remain 432x768, 30 fps, 475/213/240.
 
 This remains a draft for human playback review. Coverage is sampled encoded frames and adjacent frames, not continuous watching/listening; no creative approval or canonical promotion is claimed.
+
+### Follow-up — exact 15% reduction and composition critique
+
+Justin found the presenter blocking content and requested a 15% reduction, followed by a critique through his established preferences. Starting at `bc1b669`, both observer proofs change from 760px to 646px width (760 × 0.85). The corner offset also scales from -150px to -127.5px; the waist remains at the bottom edge through the existing crop formula. Graphics, acting, caption layout and narration are unchanged. Re-rendered all three MP4s; TypeScript, diff checks, protected-source hashes, expected dimensions/frame counts and matching film/excerpt narration PCM pass.
+
+Inspected encoded film f30/150/240/266/370/408/414/420/430 and receipt f165 against the prior export. The smaller face remains readable while giving the graphics and payoff more separation. No new overlap with figures or captions is visible in those samples. This is a sampled composition review, not continuous playback or a claim that the motion matches the references.
+
+**Critique against Justin's stated preferences (recommendations, not creative approval):**
+
+1. Keep this presenter scale for now. It reads as a corner observer and has more breathing room; further resizing would not address the main remaining composition weaknesses.
+2. Highest priority: the fixed white caption card still reads like slide/UI furniture. At f150, two small words occupy a large white rectangle. Test an unobtrusive caption treatment that preserves contrast and word fades without masking so much of the grid.
+3. Reduce redundant editorial text without removing factual safeguards: f150 repeats the net-loss/cash distinction in the headline, central diagram and italic annotation. The payoff at f430 repeats the same phrase in the graphic and captions. Establish one dominant explanatory graphic while retaining the verbatim captions.
+4. Dario's small full-body insert beside the large cropped presenter reads as a separate sticker, not a deliberately framed second character. Revisit his framing only in the relevant explanation; do not make him another oversized foreground presenter or imply he spoke.
+
+No additional style changes were made in this size-only revision. PR #1 remains draft; normal-speed human review is still required.
