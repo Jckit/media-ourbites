@@ -1,0 +1,109 @@
+{
+  "owner": "Sam",
+  "date": "2026-11-30",
+  "base_pr_head": "bdb0fd823c4189f62fb6b237e16de40457d434b7",
+  "main_inspected": "66e93d979fcf1689ed33c630d0659f1dafe20db2",
+  "input_output_sha256": {
+    "src/framework/characters/OurbitesHostConceptC.tsx": "462ec7804904bb07d6c783bd1aeca71061c0adf8f207439518a32bb7bdc55e0a",
+    "src/framework/characters/concept-c-observer.ts": "a0e03b7a7e7dab11f6ab85c075f41a79aeb715cc3f4d9be9b7a5088bddc7cd0f",
+    "src/framework/proofs/anthropic-observer-performance.ts": "8c59e2076aa71a79093386dd12088c6e67c5e1130d53cdc9dd10906aed3ff8dc",
+    "src/framework/proofs/HostConceptCObserverProof.tsx": "46ed6de60e3c2c19ffdbb2af6bda66394f3232e99279202dd895458f3fc9f9ab",
+    "src/framework/AnthropicEditorialDepth.tsx": "193c66a1972b1d130c6bd4c338132f6a6d72d7fe3bae1854d740244635b3d549",
+    "src/framework/proofs/HostConceptCEpisodeProof.tsx": "4e88bebfdc823add11592db0be89f460f0a845ae40ebb447b0c2950883620a1f",
+    "src/index.tsx": "9c0129ab14c3d927fe688087d7b2987dacf9206e05bb8216c2c0e22db32d367c",
+    "src/OurbitesHost.tsx": "3785de928ca922dc50af193556c5128475a8e52e174da91c446dd5293258c1c2",
+    "src/CharacterStage.tsx": "8f97c4dd3ecdf494bb138bfc77fcc0b5379c3f73f210369d06752c059c45099e",
+    "src/anthropic-character-audio.json": "21192ac00ff4ac211535df18c3c45be21c5cf4bf88edc58592c586162c3f4a9c",
+    "episodes/002/financials.json": "09517bd85d6bc734a967f68071d2928ec3f995b7c2beeddf4152bbe2ee6ef104",
+    "tests/concept-c-observer.test.mjs": "57321553c3fdc14e5ec516861346af983902b1a6d7c50e1459f1dee2f7cd208c"
+  },
+  "media_sha256": {
+    "reviews/media/concept-c-observer-film.mp4": "dd1ee483cc47fd28c902cfb9dd090d17fc17c14ba19e46eb8716495197849132",
+    "reviews/media/concept-c-observer-receipt.mp4": "550a75b444ed8f0f17a3b57cfe0cc6e577b16056c4fd545f3861a9f6ffc4fe5c",
+    "reviews/media/concept-c-observer-excerpt.mp4": "853bc0078c870e85065fe73061a7d6bb6a766960172b6d4c0f788bcd10e8116f",
+    "reviews/media/concept-c-observer-expressions.png": "100c4d8624939002465ad98f168d03fb62f644ec7522716646285d2418108f11",
+    "reviews/media/concept-c-observer-adjacent.png": "8559d535a94e168c179093eff22d652bbf1f2246f3c22efc00e47517c7f7433a"
+  },
+  "verification": {
+    "pcm_sha256": {
+      "current": "6ffb0d7981198d0a6f2c3cfc74af4ecbc8d0d84e039ff9be84ea2cbddfcc5487",
+      "observer": "6ffb0d7981198d0a6f2c3cfc74af4ecbc8d0d84e039ff9be84ea2cbddfcc5487"
+    },
+    "non_actor_mae": [
+      0.6014419367283951,
+      0.530469352816358,
+      0.6348017939814815
+    ],
+    "frame": 139,
+    "mask": [
+      10,
+      415,
+      170,
+      608
+    ],
+    "continuous_playback": "not verified; Studio browser timeout",
+    "protected_sources": "unchanged"
+  },
+  "render": {
+    "resolution": [
+      432,
+      768
+    ],
+    "fps": 30,
+    "film_frames": 475,
+    "excerpt_frames": 213,
+    "receipt_frames": 240
+  },
+  "inspected_frames": {
+    "film": [
+      30,
+      150,
+      240,
+      300,
+      370,
+      430,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98
+    ],
+    "excerpt": [
+      131,
+      139,
+      164,
+      206
+    ],
+    "receipt": [
+      25,
+      65,
+      112,
+      140,
+      165,
+      220
+    ]
+  },
+  "checks": [
+    "TypeScript",
+    "20 Anthropic Python tests",
+    "observer timing/deterministic seek/boundary tests",
+    "existing rig, balance-contact and paper-hinge tests",
+    "framework layout",
+    "canonical source/dependency hashes unchanged",
+    "matching decoded narration PCM"
+  ],
+  "limitations": [
+    "No continuous 1x playback or listening verified; Studio browser timeout",
+    "Historical H1 financial fixture; no refreshed claims",
+    "Provisional captions retained; not measured word alignment",
+    "Receipt is a synthetic silent layout test, not M2",
+    "Human character and final-media acceptance outstanding"
+  ]
+}

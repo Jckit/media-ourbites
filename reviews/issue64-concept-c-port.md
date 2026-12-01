@@ -92,3 +92,54 @@ The real-scene integration review found the host pointed beside the comparison b
 ### 2026-11-15 — physically coupled balance animation validated
 
 Exact code head `c5b34be8`; CI run `43734563232` passed, render artifact `14170395824`. One target-specific shared `balance-contact.ts` makes the actual fingertip press a 44×34 world-pixel teal control tethered beneath the existing balance, then tilts and settles the existing beam. Same source facts, captions, Voice A WAVs and original host. Matched encoded frames f124/131/139/146/156/172/188/206 confirm the approach/contact/responsive tilt/release without new number/label occlusion at 432×768. This is a local readability and agency improvement, not final professional quality or measurable retention. Details in `reviews/viewer/20261115-ConceptC-real-episode-gate.md`.
+
+
+## 2026-11-30 — Sam takeover: observer-ready production draft
+
+**Authority / scope:** Justin requested completion of the protagonist remodel. Original issue #64's November 11 amendment selected Concept C after the full reset; later workwear decisions preserve that design. The November 26 M1 direction supersedes mandatory prop interaction: the host observes. This batch finishes an opt-in acting draft; it does not replace the canonical host, alter Alex's M1 film/audio or unlock M2/M3.
+
+**Frozen finding:** PR head `bdb0fd8` had readable selected artwork but its neutral face could not express skepticism or recognition independently of a pointing body pose. Its real-story proof pressed a tiny scale control, contrary to the current observer direction. Acceptance for this batch: at least three distinguishable facial states without captions; eyes/head/expression timed independently; no contact or floating body in observer mode; reuse with the host on the opposite side; unchanged original host/legacy contact proofs/narration; real MP4 evidence.
+
+### Delivered
+
+- Four morphable facial states: neutral, skeptical, concerned and understood. A single mouth and brow geometry interpolates; no duplicate-face crossfade. Eye masks keep pupils inside the white through sideward glances/blinks.
+- Authored gaze arrives before head inclination and facial recognition. Blinks are explicitly timed; no idle loop, randomness, continuous bobbing or fabricated lip sync. Feet/hands stay planted in observer mode.
+- Full historical Anthropic sequence with Concept C observing: [narrated draft](media/concept-c-observer-film.mp4), 475 frames / 15.83s, 432x768 at 30fps. Fire, figures, Dario, caveats, original Voice A and 1.1x source clock remain intact. This is a character integration fixture, **not Alex's new nine-month M1 film**.
+- [Matched observer excerpt](media/concept-c-observer-excerpt.mp4), 213 frames / 7.1s, for comparison with the previous contact version from artifact 14170395824.
+- [Opposite-side receipt scenario](media/concept-c-observer-receipt.mp4), 240 frames / 8s: different leftward targets, medium host framing, synthetic fee/total reveal and slower reaction timing. Clearly silent/fictional, not a second sourced episode or M2 proof.
+- [Expression sheet](media/concept-c-observer-expressions.png), [adjacent blink frames](media/concept-c-observer-adjacent.png) and [input/output hashes](media/concept-c-observer-evidence.json).
+
+### Small production interface
+
+`OurbitesHostConceptC` keeps its existing five poses, proportions, costume and optional contact rig. New optional `expression`, `expressionFrom`, `expressionMix` affect only the face. Omit them to retain the legacy face.
+
+```tsx
+const acting = defineObserverPerformance({
+  cues: [
+    {at: 0, gaze: [0, 0], expression: 'neutral', headTilt: 0},
+    {at: 1, gaze: [0, 0], expression: 'neutral', headTilt: 0}, // hold
+    {at: 2, gaze: [-8, -4], expression: 'skeptical', headTilt: -2},
+    {at: 3, gaze: [-8, -4], expression: 'skeptical', headTilt: -2},
+    {at: 4, gaze: [0, 0], expression: 'understood', headTilt: 0},
+  ],
+  blinks: [1.3],
+});
+// Define the performance once, outside the render component.
+<OurbitesHostConceptC pose="neutral" {...observerAt(frame / fps, acting)} />
+```
+
+Cue times are **settled endpoints in seconds**, strictly increasing; repeat a state to hold it. Gaze uses actor-local eye offsets (x +/-8, y +/-5), tilt +/-5 degrees. Keep cues at least ~0.6s apart for this restrained acting style; the helper does not infer a story or choose reading holds. Existing Anthropic cues live in its proof module and consume its **source-audio clock** (`frame/fps*1.1`); the receipt consumes composition seconds. Do not mix those clocks. Do not mirror the artwork to change its screen side: author the gaze direction instead. Preserve the 360:520 aspect ratio and test at actual placement/phone size. No source facts, company names or narration live in the shared controller.
+
+Opt in with `hostVariant="concept-c" hostPerformance="observer"`. Both props are required on the existing Anthropic component; default/canonical and legacy Concept C contact behavior are preserved. New compositions: `AnthropicConceptCObserver`, `AnthropicSceneConceptCObserver`, `HostConceptCObserverReceipt`, `HostConceptCExpressionSheet`.
+
+### Actual verification and remaining gate
+
+Passed TypeScript, 20 Anthropic regression tests, new invalid-cue/seek/fps/boundary tests, existing rig/contact/hinge tests and framework layout. Canonical host/stage and package/lockfile hashes remain unchanged. Current-host and observer excerpts decode to the identical PCM SHA256 `6ffb0d7981198d0a6f2c3cfc74af4ecbc8d0d84e039ff9be84ea2cbddfcc5487`, also matching the prior CI export. Matched encoded f139 differs outside the actor mask by <0.64/255 mean per channel (H264 encoding variation); the observer removes the opt-in button and uses the canonical scale choreography.
+
+Viewed the expression sheet and decoded film f30/150/240/300/370/430, all f87-98 around the blink, excerpt f131/139/164/206 and receipt f25/65/112/140/165/220. Distinct concerned/skeptical/recognition states read at phone scale; no sampled hand/text collision or blink ghosting. The opposing-side performance preserves the artwork and keeps hands clear of the receipt. This is a useful acting improvement, not a redesign or proof of reference-level film editing. Anthropic's small cameo still limits facial subtlety; the receipt's medium framing reads more strongly.
+
+**Coverage limit:** encoded frames/probes/audio hashes, not attentive continuous 1x playback or listening. Studio started but the in-app browser timed out. The local renderer required the installed Chrome and an explicit bundle because the sandbox temp path contains `!`; local rendering then required permission for its localhost browser connection. No code change was made to bypass these environment limits. No human acceptance, updated financial source approval, measured-caption approval or publication is claimed.
+
+Reproduce: `npm ci --ignore-scripts`, `npm run typecheck`, `node --experimental-strip-types tests/concept-c-observer.test.mjs`, then `npx remotion render src/index.tsx AnthropicConceptCObserver out/observer-film.mp4 --scale=0.4 --codec=h264 --concurrency=2` (replace composition for the other proofs). Existing Concept C workflow now renders all new proofs and checks audio parity alongside the retained legacy tests.
+
+**Disposition:** implementation-complete production candidate, pending Justin's normal-speed character acceptance. Keep PR #1 draft; no merge or canonical promotion. If accepted, Alex can opt into this character contract in his owned film as a separate coordinated integration.

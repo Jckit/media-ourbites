@@ -19,9 +19,9 @@ export const HOST_C_EPISODE_END_FRAME=
   Math.round((narration.clips[2].start+narration.clips[2].duration)*fps/playbackSpeed);
 export const HOST_C_EPISODE_FRAMES=HOST_C_EPISODE_END_FRAME-HOST_C_EPISODE_START_FRAME;
 
-export const HostConceptCEpisodeProof:React.FC<{variant:AnthropicHostVariant}>=
-({variant})=><AbsoluteFill>
+export const HostConceptCEpisodeProof:React.FC<{variant:AnthropicHostVariant;performance?:'contact'|'observer'}>=
+({variant,performance='contact'})=><AbsoluteFill>
   <Sequence from={-HOST_C_EPISODE_START_FRAME}>
-    <AnthropicEditorialDepth hostVariant={variant}/>
+    <AnthropicEditorialDepth hostVariant={variant} hostPerformance={performance}/>
   </Sequence>
 </AbsoluteFill>;

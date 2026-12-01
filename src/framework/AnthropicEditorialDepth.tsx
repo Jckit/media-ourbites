@@ -2,6 +2,8 @@ import React from 'react';
 import {AbsoluteFill,Audio,Easing,interpolate,Sequence,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
 import {StageActor} from '../CharacterStage';
 import {OurbitesHostConceptC} from './characters/OurbitesHostConceptC';
+import {observerAt} from './characters/concept-c-observer';
+import {anthropicObserverPerformance} from './proofs/anthropic-observer-performance';
 import {conceptCGazeForTarget} from './characters/ConceptCPointRig';
 import {balanceContact} from './motion/balance-contact';
 import {DarioIllustration} from '../DarioIllustration';
@@ -43,8 +45,8 @@ const Header:React.FC<{label:string;t:number;dark?:boolean}>=({label,t,dark})=><
 /** The default is the unchanged canonical protagonist. Concept C is permitted
  * only in the isolated review composition, never silently in the episode. */
 export type AnthropicHostVariant='canonical'|'concept-c';
-export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant}>=
-({hostVariant='canonical'})=>{
+export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant;hostPerformance?:'contact'|'observer'}>=
+({hostVariant='canonical',hostPerformance='contact'})=>{
   const frame=useCurrentFrame(),{fps}=useVideoConfig(),t=frame/fps*playbackSpeed;
   const a=view(t,0.0,0.13,3.12,3.38),b=view(t,3.23,3.49,6.79,7.04);
   const c=view(t,6.93,7.15,11.13,11.40),d=ease(t,11.24,11.52,fast);
@@ -61,6 +63,9 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
   // attached to the existing balance foot. The beam only begins tipping AFTER
   // contact. Source figures, words and all canonical-host art stay unchanged.
   const balanceGrip=balanceContact(t);
+  const observing=hostVariant==='concept-c'&&hostPerformance==='observer';
+  const physicalContact=hostVariant==='concept-c'&&!observing;
+  const observer=observerAt(t,anthropicObserverPerformance);
   const targetGaze=conceptCGazeForTarget(balanceGrip.handTarget);
   const notice=ease(t,7.08,7.64,fast);
   const release=ease(t,10.2,10.8,fast);
@@ -168,7 +173,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
         <path d="M540 272 L466 685 H613Z" fill="#C8E2D8"
           stroke={C.ink} strokeWidth={9}/>
         <rect x={364} y={663} width={352} height={29} rx={14} fill={C.ink}/>
-        <g style={{filter:'drop-shadow(8px 16px 5px #142B3826)'}} transform={'rotate('+(hostVariant==='concept-c'?
+        <g style={{filter:'drop-shadow(8px 16px 5px #142B3826)'}} transform={'rotate('+(physicalContact?
           balanceGrip.beamAngle:-14*Math.sin(Math.PI*compare*0.83))+' 540 272)'}>
           <path d="M140 276 H937" fill="none" stroke={C.ink}
             strokeWidth={18} strokeLinecap="round"/>
@@ -189,7 +194,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
       {/* A restrained physical input belongs to the SAME balance and the
           character's actual fingertip. It exists only in the Concept C
           *review* variant; canonical stage is pixel-for-pixel unchanged. */}
-      {hostVariant==='concept-c'&&<svg
+      {physicalContact&&<svg
         viewBox="0 0 1080 1920" width={1080} height={1920}
         aria-label="Illustrative comparison-scale push control"
         style={{position:'absolute',inset:0,pointerEvents:'none',zIndex:7}}>
@@ -288,9 +293,10 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
         Only body pose, lean and gaze change with the story. */}
     <div style={style(65,1090,{width:300,height:405,zIndex:70,
       pointerEvents:'none',transformOrigin:'50% 96%',
-      transform:'rotate('+lerp(-4,3,ease(t,4.3,5.0,move))+'deg)'})}>
+      transform:observing?'none':'rotate('+lerp(-4,3,ease(t,4.3,5.0,move))+'deg)'})}>
       {hostVariant==='concept-c'
-        ? <OurbitesHostConceptC pose="point" width={278} height={278*520/360}
+        ? observing?<OurbitesHostConceptC pose="neutral" width={278} height={278*520/360} {...observer}/>
+          : <OurbitesHostConceptC pose="point" width={278} height={278*520/360}
             pointTarget={balanceGrip.handTarget} pointProgress={pointReach}
             gazeX={eyeX} gazeY={eyeY} insight={recognition}
             headTilt={headAngle} blink={deliberateBlink}/>

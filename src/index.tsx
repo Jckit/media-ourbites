@@ -1,4 +1,5 @@
 import {HostConceptCReview,HostConceptCCameo,HOST_CONCEPT_C_REVIEW_FRAMES} from './framework/proofs/HostConceptCReview';
+import {HostConceptCObserverProof,HostConceptCExpressionSheet} from './framework/proofs/HostConceptCObserverProof';
 import {HostConceptCActingProof,HOST_CONCEPT_C_ACTING_FRAMES} from './framework/proofs/HostConceptCActingProof';
 import {HostConceptCReceiptProof,HOST_CONCEPT_C_RECEIPT_FRAMES} from './framework/proofs/HostConceptCReceiptProof';
 import {HostConceptCEpisodeProof,HOST_C_EPISODE_FRAMES} from './framework/proofs/HostConceptCEpisodeProof';
@@ -100,6 +101,14 @@ const Root: React.FC = () => <Composition id="BusinessShort" component={Explaine
 const AllCompositions:React.FC=()=> <><Root/><Composition id="AnthropicCharacter" component={AnthropicCharacter} width={1080} height={1920} fps={30} durationInFrames={CHARACTER_FRAMES}/><Composition id="AnthropicShort" component={AnthropicShort} width={1080} height={1920} fps={30} durationInFrames={ANTHROPIC_SHORT_FRAMES}/><Composition id="OwnershipProof" component={OwnershipProof} width={1080} height={1920} fps={30} durationInFrames={Math.ceil((proofAudio.duration+storyTiming.hook)*30/playbackSpeed)}/><Composition id="OwnershipSecondScenario" component={OwnershipProof} defaultProps={{variant:"second" as const}} width={1080} height={1920} fps={30} durationInFrames={Math.ceil((proofAudio.duration+storyTiming.hook)*30/playbackSpeed)}/></>;
 const FrameworkCompositions:React.FC=()=> <><AllCompositions/>
   <Composition id="HostConceptCReview" component={HostConceptCReview} width={1080} height={1920} fps={30} durationInFrames={HOST_CONCEPT_C_REVIEW_FRAMES}/>
+  <Composition id="HostConceptCExpressionSheet" component={HostConceptCExpressionSheet} width={1080} height={1920} fps={30} durationInFrames={1}/>
+  <Composition id="HostConceptCObserverReceipt" component={HostConceptCObserverProof} width={1080} height={1920} fps={30} durationInFrames={240}/>
+  <Composition id="AnthropicConceptCObserver" component={AnthropicEditorialDepth}
+    defaultProps={{hostVariant:'concept-c' as const,hostPerformance:'observer' as const}}
+    width={1080} height={1920} fps={30} durationInFrames={ANTHROPIC_DEPTH_FRAMES}/>
+  <Composition id="AnthropicSceneConceptCObserver" component={HostConceptCEpisodeProof}
+    defaultProps={{variant:'concept-c' as const,performance:'observer' as const}}
+    width={1080} height={1920} fps={30} durationInFrames={HOST_C_EPISODE_FRAMES}/>
   <Composition id="HostConceptCActingProof" component={HostConceptCActingProof} width={1080} height={1920} fps={30} durationInFrames={HOST_CONCEPT_C_ACTING_FRAMES}/>
   <Composition id="HostConceptCCameo" component={HostConceptCCameo} width={1080} height={1920} fps={30} durationInFrames={30}/>
   <Composition id="HostConceptCReceiptProof" component={HostConceptCReceiptProof} width={1080} height={1920} fps={30} durationInFrames={HOST_CONCEPT_C_RECEIPT_FRAMES}/>

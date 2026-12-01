@@ -5,6 +5,10 @@ on:
     paths:
       - 'src/framework/characters/OurbitesHostConceptC.tsx'
       - 'src/framework/characters/ConceptCPointRig.ts'
+      - 'src/framework/characters/concept-c-observer.ts'
+      - 'src/framework/proofs/HostConceptCObserverProof.tsx'
+      - 'src/framework/proofs/anthropic-observer-performance.ts'
+      - 'tests/concept-c-observer.test.mjs'
       - 'tests/concept-c-rig.test.mjs'
       - 'src/framework/motion/PaperHingeReveal.tsx'
       - 'src/framework/motion/paper-hinge-motion.ts'
@@ -40,6 +44,7 @@ jobs:
         run: |
           npm run typecheck
           node --experimental-strip-types tests/concept-c-rig.test.mjs
+          node --experimental-strip-types tests/concept-c-observer.test.mjs
           node --experimental-strip-types tests/paper-hinge-motion.test.mjs
           node --experimental-strip-types tests/balance-contact.test.mjs
           python3 scripts/check_framework_layout.py
@@ -186,6 +191,18 @@ jobs:
             out/host-concept-c/receipt.mp4 \
             out/host-concept-c/anthropic-current.mp4 \
             out/host-concept-c/anthropic-concept-c.mp4 > out/host-concept-c/sha256.txt
+      - name: Render observer draft and opposite-side reuse case
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx remotion render src/index.tsx AnthropicConceptCObserver out/host-concept-c/observer-film.mp4 --scale=0.4 --codec=h264 --concurrency=2
+          npx remotion render src/index.tsx AnthropicSceneConceptCObserver out/host-concept-c/observer-excerpt.mp4 --scale=0.4 --codec=h264 --concurrency=2
+          npx remotion render src/index.tsx HostConceptCObserverReceipt out/host-concept-c/observer-receipt.mp4 --scale=0.4 --codec=h264 --concurrency=2
+          npx remotion still src/index.tsx HostConceptCExpressionSheet out/host-concept-c/observer-expressions.png --scale=0.4
+          ffmpeg -y -i out/host-concept-c/observer-excerpt.mp4 -vn -acodec pcm_s16le -ar 22050 -ac 1 out/host-concept-c/observer-audio.wav
+          ffmpeg -y -i out/host-concept-c/anthropic-current.mp4 -vn -acodec pcm_s16le -ar 22050 -ac 1 out/host-concept-c/current-audio.wav
+          cmp out/host-concept-c/observer-audio.wav out/host-concept-c/current-audio.wav
+          sha256sum out/host-concept-c/observer-*.mp4 out/host-concept-c/observer-expressions.png > out/host-concept-c/observer-sha256.txt
       - name: Attach MP4, all poses and scene-scale cameo
         if: always()
         uses: actions/upload-artifact@v4

@@ -1,6 +1,7 @@
 import React from 'react';
 import type {HostPose} from '../../OurbitesHost';
 import {conceptCArmPath,conceptCPointRig} from './ConceptCPointRig';
+import {observerFaceAt,type ObserverExpression} from './concept-c-observer';
 
 /**
  * ISSUE #64 — CONCEPT C / complete character redesign, UNAPPROVED.
@@ -30,6 +31,10 @@ export type EditorialHostConceptProps = {
   /** Evidence target in the actor's 360x520 SVG coordinates. Optional for
    * scene-specific right-hand point contact; never a screen-space line. */
   pointTarget?: {x:number;y:number};
+  /** Optional facial performance, independent of body/hand pose. */
+  expression?: ObserverExpression;
+  expressionFrom?: ObserverExpression;
+  expressionMix?: number;
 };
 
 const C={
@@ -117,12 +122,16 @@ const Hand:React.FC<{at:P;angle:number;pose:HostPose;side:'left'|'right';extensi
   </g>;
 };
 
-const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blink:number}>=
-  ({pose,gazeX,gazeY,insight,blink})=>{
+const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blink:number} &
+  Pick<EditorialHostConceptProps,'expression'|'expressionFrom'|'expressionMix'>>=
+  ({pose,gazeX,gazeY,insight,blink,expression,expressionFrom,expressionMix=1})=>{
   const react=pose==='react',think=pose==='think',explain=pose==='explain',point=pose==='point';
   const gx=Math.max(-11,Math.min(11,gazeX));
   const gy=Math.max(-7,Math.min(7,gazeY));
   const eyeOpen=1-0.95*clamp01(blink);
+  const face=expression?observerFaceAt(expressionFrom??expression,expression,expressionMix):null;
+  const observerOpen=1-clamp01(blink);
+  const eyeId=React.useId().replace(/:/g,'');
   return <g>
     {/* A recognisably asymmetric face, not the previous circular disc. */}
     <path d="M124 84 Q150 58 193 64 Q237 62 254 91
@@ -144,23 +153,39 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
       strokeWidth={11} strokeLinecap="round" fill="none"/>
     {/* Dramatic, pose-driven brows and readable white eyes. */}
     <g fill="none" stroke={C.ink} strokeWidth={8} strokeLinecap="round">
-      <path d={react?'M128 116 Q147 99 166 118':
+      <path d={face?`M128 118 Q147 ${face.leftBrow} 167 117`:react?'M128 116 Q147 99 166 118':
         think?'M124 118 Q147 103 169 120':
         point?`M130 117 Q148 ${mix(102,114,clamp01(insight))} 165 116`:
         'M130 118 Q148 111 164 117'}/>
-      <path d={react?'M200 118 Q221 92 239 116':
+      <path d={face?`M199 117 Q220 ${face.rightBrow} 240 118`:react?'M200 118 Q221 92 239 116':
         think?'M199 115 Q222 126 240 116':
         point?`M198 118 Q220 ${mix(124,111,clamp01(insight))} 239 116`:
         explain?'M200 112 Q218 101 237 114':
         'M200 118 Q218 110 236 118'}/>
     </g>
+    {face?<g>
+      {[151,220].map(cx=><g key={cx}>
+        <defs><clipPath id={`${eyeId}-${cx}`}>
+          <ellipse cx={cx} cy={151} rx={16} ry={face.eyeHeight*observerOpen}/>
+        </clipPath></defs>
+        <ellipse cx={cx} cy={151} rx={16} ry={face.eyeHeight*observerOpen} fill={C.white}/>
+        <ellipse cx={cx+Math.max(-8,Math.min(8,gazeX))}
+          cy={151+Math.max(-5,Math.min(5,gazeY))*observerOpen}
+          rx={6} ry={9*observerOpen} fill={C.ink} clipPath={`url(#${eyeId}-${cx})`}/>
+        <path d={`M${cx-14} 151 Q${cx} 156 ${cx+14} 151`}
+          stroke={C.ink} strokeWidth={4} fill="none" strokeLinecap="round"
+          opacity={clamp01((blink-0.65)/0.35)}/>
+      </g>)}
+    </g>:<>
     <ellipse cx={151} cy={151} rx={16} ry={19*eyeOpen} fill={C.white}/>
     <ellipse cx={220} cy={151} rx={16} ry={19*eyeOpen} fill={C.white}/>
     <ellipse cx={151+gx} cy={152+gy*eyeOpen} rx={7} ry={10*eyeOpen} fill={C.ink}/>
     <ellipse cx={220+gx} cy={152+gy*eyeOpen} rx={7} ry={10*eyeOpen} fill={C.ink}/>
+    </>}
     <path d="M186 149 L181 176 Q185 183 194 179" stroke={C.ink}
       strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-    {react?
+    {face?<path d={`M172 ${face.mouthStart} Q190 ${face.mouthControl} 209 ${face.mouthEnd}`}
+      fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round"/>:react?
       <g>
         <ellipse cx={190} cy={201} rx={21} ry={24} fill={C.ink}/>
         <ellipse cx={190} cy={213} rx={10} ry={7} fill={C.orange}/>
@@ -173,7 +198,7 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
         strokeWidth={6} strokeLinecap="round"/>:
       <path d={point?`M174 204 Q189 ${mix(200,217,clamp01(insight))} 208 ${mix(206,200,clamp01(insight))}`:'M172 200 Q190 216 208 200'}
         fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round"/>}
-    {(react||explain)&&<g fill={C.orange} opacity={react ? 0.24 : 0.12}>
+    {!face&&(react||explain)&&<g fill={C.orange} opacity={react ? 0.24 : 0.12}>
       <ellipse cx={126} cy={189} rx={13} ry={8}/>
       <ellipse cx={243} cy={190} rx={12} ry={8}/>
     </g>}
@@ -183,6 +208,7 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
 export const OurbitesHostConceptC:React.FC<EditorialHostConceptProps>=({
   pose='neutral',width=330,height=477,gazeX=0,gazeY=0,
   pointProgress=1,insight=1,blink=0,headTilt=0,pointTarget,
+  expression,expressionFrom,expressionMix,
 })=>{
   const a=armPlan[pose];
   const p=clamp01(pointProgress);
@@ -299,7 +325,8 @@ export const OurbitesHostConceptC:React.FC<EditorialHostConceptProps>=({
     <path d="M166 215 H206 L211 251 Q188 266 164 251Z"
       fill={C.skinShade} stroke={C.ink} strokeWidth={5}/>
     <g transform={`rotate(${headTilt} 185 235)`}>
-      <Face pose={pose} gazeX={gazeX} gazeY={gazeY} insight={insight} blink={blink}/>
+      <Face pose={pose} gazeX={gazeX} gazeY={gazeY} insight={insight} blink={blink}
+        expression={expression} expressionFrom={expressionFrom} expressionMix={expressionMix}/>
     </g>
 
     {/* Gloves avoided: hands belong to the same human-like design. */}
