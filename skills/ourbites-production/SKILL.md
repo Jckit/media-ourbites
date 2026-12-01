@@ -5,6 +5,10 @@ description: Produce and refine Ourbites business explainer scripts, sourced epi
 
 # Ourbites production
 
+## Music and effects handoff
+
+The Creative Director owns the episode's music/SFX direction and cue sheet. Justin's current brief calls for a restrained background bed and selective event/material effects. Production must implement the cue-clock-bound mix, duck music beneath speech, preserve narration/caption timing, verify sound provenance and provide the complete audible cut. Viewer must assess intelligibility, taste, sync, fades and tails at 1×. Do not silently deliver narration-only media as a completed sound pass; intentional silence needs an explicit editorial reason. An original procedural review bed is a candidate until listened to, not an accepted channel soundtrack. See `episodes/002/audio-cues.md` and `scripts/build_sound_design.py` for the current implemented pass.
+
 ## Visual handoff
 
 After the current research/script, invoke the Creative Director skill to author [validated animation tickets](../ourbites-creative-director/references/animation-tickets.md) under the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md). Run the validator before handing tickets to motion/Codex, and give the same ticket to the viewer. This is a documented agent workflow, not an automated director/downloader; executable orchestration belongs to issue43.

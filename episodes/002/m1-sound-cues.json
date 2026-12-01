@@ -1,0 +1,12 @@
+{
+  "status": "review-candidate-awaiting-listening",
+  "music": {"asset": "curious-bed.wav", "rms": 0.024},
+  "effects": [
+    {"shot": 1, "offset_seconds": 0.3, "asset": "paper-lift.wav", "gain_db": -18, "event": "Financing slip lifts from the binder"},
+    {"shot": 2, "offset_seconds": 2.8, "asset": "value-mark.wav", "gain_db": -24, "event": "Charge lettering replaces the note label; precedes the spoken decimal amount"},
+    {"shot": 3, "shot_progress": 0.18, "asset": "press.wav", "gain_db": -20, "event": "Accounting press print stroke, local press time 1.8s"},
+    {"shot": 3, "shot_progress": 0.58, "asset": "ledger-land.wav", "gain_db": -18, "event": "Charge sheet settles in the ledger, local press time 5.8s"},
+    {"shot": 4, "offset_seconds": 0.15, "asset": "server-start.wav", "gain_db": -24, "event": "Server rack starts operating"},
+    {"shot": 5, "offset_seconds": 1.5, "asset": "paper-turn.wav", "gain_db": -20, "event": "Binder page starts revealing the lasting-profit question"}
+  ]
+}

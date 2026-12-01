@@ -5,6 +5,10 @@ description: Critically review an Ourbites video draft as a new business-curious
 
 # Ourbites critical viewer
 
+## Audible film check
+
+For new narrated drafts, verify that the Creative Director's music/SFX cue sheet was implemented or intentional silence was explicitly recorded. Listen to the complete mix at 1× for voice priority, music ducking, number/caveat intelligibility, event sync, sparse effects, fades and clean tails. Inspect the mix's technical checks and provenance separately. Never infer sound quality from a silent export, waveform, ASR result or loudness meter. If listening is unavailable, state that coverage gap and retain the human sound gate.
+
 Use the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md) and selected [animation ticket](../ourbites-creative-director/references/animation-tickets.md). Validate its structural completeness, then compare its promised observable change with actual previous/new media at 1x. Report timestamped preserve/improve/replace evidence and coverage gaps. A ticket validation pass never approves rendered style. Current Anthropic anchor and original narrator remain protected.
 
 ## Inspect before judging

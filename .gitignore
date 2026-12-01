@@ -12,6 +12,7 @@ models/
 auditions/*.wav
 .venv-chatterbox/
 public/approved/
+public/private-review-audio/
 
 # Local Windows Task Scheduler / Codex exclusive lock; never commit an active owner.
 reviews/viewer-loop.lock

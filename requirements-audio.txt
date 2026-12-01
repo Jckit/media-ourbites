@@ -1,0 +1,2 @@
+# Optional original sound-authoring and local mixing environment.
+numpy==2.5.0

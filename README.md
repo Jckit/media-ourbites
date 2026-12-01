@@ -301,3 +301,20 @@ python -m venv .venv-captions
 ```
 
 The first run downloads the small English recognition model; processing is local on CPU. The output receipt includes the exact private WAV hash and **unreviewed ASR word timestamps**. Correct recognition errors and inspect timing against the audio before final use. Supply the reviewed word array as the composition's `captionWords` prop and seven shot boundaries as `cues`; composition duration follows the last boundary. Keep private audio/receipts under ignored `out/`. No automatic listening, voice acceptance, final caption approval or publication is implied.
+
+
+### Music and event sound pass
+
+Creative Director owns music/SFX direction and `episodes/002/audio-cues.md`; Production implements the timed mix; Viewer checks the audible cut. Current Ourbites drafts need a restrained music bed and selected action/material effects unless silence was explicitly chosen. Original review sounds and provenance are under `public/ourbites-audio/`; no reference soundtrack or third-party samples are used.
+
+```powershell
+# Reuse a local environment with NumPy, or install requirements-audio.txt.
+.venv-captions/Scripts/python -m pip install -r requirements-audio.txt
+# Author assets only in a fresh directory; existing takes/assets are never overwritten.
+.venv-captions/Scripts/python scripts/build_sound_design.py assets --assets out/new-original-sounds
+# Mix against the exact narration and scene cue clock; outputs stay private in out/.
+.venv-captions/Scripts/python scripts/build_sound_design.py mix --narration out/new-take.wav --props out/episode-props.json --cues episodes/002/m1-sound-cues.json --output out/new-review-mix.wav --ffmpeg C:/path/to/ffmpeg.exe --stage-for-remotion
+.venv-captions/Scripts/python -m unittest discover -s tests -p test_sound_design.py -v
+```
+
+The helper validates asset hashes, cue bounds/tails and narration duration, loops/fades the original bed, ducks music under detected speech and adds only the authored events. Press cues use the same normalized local clock as the graphics. It preserves narration timing and does not pitch-shift or resynthesize the voice. The mixed WAV, separate soundtrack and private hash-bound receipt remain under ignored `out/`. `--stage-for-remotion` also writes a private render-props file pointing to the mixed WAV staged under ignored `public/private-review-audio/`. This prevents a repeat render from accidentally using narration-only props. Alternatively, mux the mixed WAV onto the identical encoded visual cut. Review the actual full film at 1x; a peak/RMS check is not listening approval.
