@@ -43,15 +43,15 @@ export const HostConceptCObserverProof:React.FC=()=>{
         before={{amount:'€20',label:'BEFORE FEE'}} after={{amount:'€32',label:'TOTAL INCLUDING FEE'}}
         ink={ink} afterInk={teal} paperColor="#FFFCF4" updatedPaperColor="#FFFCF4"/>
     </div>
-    <div style={{position:'absolute',right:-15,bottom:430}}>
-      <OurbitesHostConceptC width={450} height={450*520/360} pose="neutral"
+    <div style={{position:'absolute',right:-150,top:1920-350*760/360}}>
+      <OurbitesHostConceptC width={760} height={760*520/360} pose="neutral"
         {...observerAt(seconds,receiptObserverPerformance)}/>
     </div>
-    <div style={{position:'absolute',left:80,top:1540,width:900,fontSize:49,fontWeight:750,
+    <div style={{position:'absolute',left:80,top:1540,width:540,fontSize:49,fontWeight:750,
       opacity:interpolate(seconds,[4.9,5.25],[0,1],{extrapolateLeft:'clamp',extrapolateRight:'clamp'})}}>
       The order stayed €20.<br/><span style={{color:red}}>The fee changed the total.</span>
     </div>
-    <div style={{position:'absolute',left:80,bottom:112,fontSize:24,color:'#657477'}}>
+    <div style={{position:'absolute',left:80,bottom:60,width:470,fontSize:24,color:'#657477'}}>
       SYNTHETIC SCENARIO · SILENT · NO REAL COMPANY CLAIM
     </div>
   </AbsoluteFill>;

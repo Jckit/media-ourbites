@@ -224,7 +224,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
       <div style={style(385,1313,{fontSize:45,color:C.teal,
         fontStyle:'italic',fontFamily:'Georgia,serif',
         opacity:ease(t,9.9,10.25,fast)})}>Still serious. Not eighty billion.</div>
-      {observing&&<div style={style(400,1275,{fontSize:26,color:C.muted,opacity:bar})}>Source: Anthropic S-1 · H1 2026</div>}
+      {observing&&<div style={style(440,1275,{fontSize:26,color:C.muted,opacity:bar})}>Source: Anthropic S-1 · H1 2026</div>}
       
     </>)}
     {/* 4 — Accounting charge and payoff, actor comments on the actual mechanism. */}
@@ -270,7 +270,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
         letterSpacing:1.2,color:C.muted,opacity:1-payoff})}>
         CONVERTIBLE FINANCING · FAIR-VALUE REVALUATION
       </div>
-      <div style={style(376,1134,{opacity:payoff,
+      <div style={style(376,observing?920:1134,{opacity:payoff,
         transform:'translateY('+(1-payoff)*100+'px)'})}>
         <div style={{fontSize:70,fontWeight:950,letterSpacing:-3}}>READ THE</div>
         <div style={{fontSize:88,fontFamily:'Georgia,serif',fontStyle:'italic',
@@ -293,13 +293,13 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
           letterSpacing:1,textAlign:'center'}}>DARIO · ILLUSTRATION</div>
       </div>
     </>)}
-    {/* The protagonist occupies the identical home position across shots.
-        Only body pose, lean and gaze change with the story. */}
-    <div style={style(observing?-35:65,observing?992:1090,{width:observing?400:300,height:observing?400*520/360:405,zIndex:70,
+    {/* Observer framing crops at SVG-local y=350 (waist) on the screen edge.
+        Keep the same corner and proportions across shots; no separate bust art. */}
+    <div style={style(observing?-150:65,observing?1920-350*760/360:1090,{width:observing?760:300,height:observing?760*520/360:405,zIndex:70,
       pointerEvents:'none',transformOrigin:'50% 96%',
       transform:observing?'none':'rotate('+lerp(-4,3,ease(t,4.3,5.0,move))+'deg)'})}>
       {hostVariant==='concept-c'
-        ? observing?<OurbitesHostConceptC pose="neutral" width={400} height={400*520/360} {...observer}/>
+        ? observing?<OurbitesHostConceptC pose="neutral" width={760} height={760*520/360} {...observer}/>
           : <OurbitesHostConceptC pose="point" width={278} height={278*520/360}
             pointTarget={balanceGrip.handTarget} pointProgress={pointReach}
             gazeX={eyeX} gazeY={eyeY} insight={recognition}
@@ -313,15 +313,17 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
             gazeX={t<3.23?12:-6} gazeY={-4}/>}
     </div>
     {/* Caption overlay stays in screen space, while scenes move independently. */}
-    <div style={style(65,observing?1570:1490,{width:950,height:241,
+    <div style={style(observing?470:65,1490,{width:observing?545:950,height:observing?315:241,
       background:'rgba(251,250,245,0.97)',borderTop:'3px solid #DBE1DE',
       borderRadius:12,zIndex:90})}/>
-    <WordCaptionOverlay track={anthropicProvisionalWordTrack} sourceTimeSeconds={t} top={observing?1618:1538}/>
+    <div style={{position:'absolute',inset:0,left:observing?405:0}}>
+      <WordCaptionOverlay track={anthropicProvisionalWordTrack} sourceTimeSeconds={t} top={1538}/>
+    </div>
     {!observing&&<div style={style(72,1812,{fontSize:22,color:C.muted,
       fontWeight:850,zIndex:110})}>
       ANTHROPIC S-1 · H1 2026 · CASH FIRE IS A METAPHOR · ORIGINAL GRAPHICS
     </div>}
-    <div style={style(72,1855,{fontSize:20,color:C.muted,zIndex:110})}>
+    <div style={style(observing?500:72,1855,{fontSize:20,color:C.muted,zIndex:110,width:observing?515:undefined})}>
       PREVIEW ONLY · WORD CUES PROVISIONAL · NOT WORD-ALIGNED
     </div>
     {narration.clips.map(clip=><Sequence key={clip.file}
