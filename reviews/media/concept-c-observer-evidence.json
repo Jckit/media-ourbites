@@ -1,14 +1,14 @@
 {
   "owner": "Sam",
-  "date": "2026-11-30",
-  "base_pr_head": "bdb0fd823c4189f62fb6b237e16de40457d434b7",
+  "date": "2026-12-01",
+  "base_pr_head": "7eb974770337b0cdf4f7247f770b5ed972013f32",
   "main_inspected": "66e93d979fcf1689ed33c630d0659f1dafe20db2",
   "input_output_sha256": {
     "src/framework/characters/OurbitesHostConceptC.tsx": "462ec7804904bb07d6c783bd1aeca71061c0adf8f207439518a32bb7bdc55e0a",
     "src/framework/characters/concept-c-observer.ts": "a0e03b7a7e7dab11f6ab85c075f41a79aeb715cc3f4d9be9b7a5088bddc7cd0f",
     "src/framework/proofs/anthropic-observer-performance.ts": "8c59e2076aa71a79093386dd12088c6e67c5e1130d53cdc9dd10906aed3ff8dc",
-    "src/framework/proofs/HostConceptCObserverProof.tsx": "46ed6de60e3c2c19ffdbb2af6bda66394f3232e99279202dd895458f3fc9f9ab",
-    "src/framework/AnthropicEditorialDepth.tsx": "193c66a1972b1d130c6bd4c338132f6a6d72d7fe3bae1854d740244635b3d549",
+    "src/framework/proofs/HostConceptCObserverProof.tsx": "8960a09a008a9da49e764da1e34037e934014f687de5ab8269a652de6593fa73",
+    "src/framework/AnthropicEditorialDepth.tsx": "255c067f4b826c3239e105ff02dd1677af02efeb8fef6050f7d5e332754cb840",
     "src/framework/proofs/HostConceptCEpisodeProof.tsx": "4e88bebfdc823add11592db0be89f460f0a845ae40ebb447b0c2950883620a1f",
     "src/index.tsx": "9c0129ab14c3d927fe688087d7b2987dacf9206e05bb8216c2c0e22db32d367c",
     "src/OurbitesHost.tsx": "3785de928ca922dc50af193556c5128475a8e52e174da91c446dd5293258c1c2",
@@ -18,31 +18,23 @@
     "tests/concept-c-observer.test.mjs": "57321553c3fdc14e5ec516861346af983902b1a6d7c50e1459f1dee2f7cd208c"
   },
   "media_sha256": {
-    "reviews/media/concept-c-observer-film.mp4": "dd1ee483cc47fd28c902cfb9dd090d17fc17c14ba19e46eb8716495197849132",
-    "reviews/media/concept-c-observer-receipt.mp4": "550a75b444ed8f0f17a3b57cfe0cc6e577b16056c4fd545f3861a9f6ffc4fe5c",
-    "reviews/media/concept-c-observer-excerpt.mp4": "853bc0078c870e85065fe73061a7d6bb6a766960172b6d4c0f788bcd10e8116f",
+    "reviews/media/concept-c-observer-film.mp4": "a83af9255bb368bd0fa5f172fb89af5b78a062d06c76fc7305b77db0826b01fc",
+    "reviews/media/concept-c-observer-receipt.mp4": "fa4fecebd3bd9d22825135b11ad745170b73668f7e4062843fe18bddde231f3e",
+    "reviews/media/concept-c-observer-excerpt.mp4": "a86c3973e9583bc29669019808ebeafdd00bbeda394715f958a37e5e8abf1a67",
     "reviews/media/concept-c-observer-expressions.png": "100c4d8624939002465ad98f168d03fb62f644ec7522716646285d2418108f11",
-    "reviews/media/concept-c-observer-adjacent.png": "8559d535a94e168c179093eff22d652bbf1f2246f3c22efc00e47517c7f7433a"
+    "reviews/media/concept-c-observer-adjacent.png": "9443e92c4e07dd576cf9ea1836ba1603ccf1a880aa00aab9ae8eb44890729f29",
+    "reviews/media/concept-c-corner-comparison.png": "eea2cf20da49a9ccd8f63e9512380a3fc637efc1e0d359ac6bf6069aad1d24f2"
   },
   "verification": {
     "pcm_sha256": {
-      "current": "6ffb0d7981198d0a6f2c3cfc74af4ecbc8d0d84e039ff9be84ea2cbddfcc5487",
-      "observer": "6ffb0d7981198d0a6f2c3cfc74af4ecbc8d0d84e039ff9be84ea2cbddfcc5487"
+      "before-film": "753b24eda96a1f32f22718e57b204876d6c7ec807e5d01237ce75c85be869ed0",
+      "film": "753b24eda96a1f32f22718e57b204876d6c7ec807e5d01237ce75c85be869ed0",
+      "before-excerpt": "6ffb0d7981198d0a6f2c3cfc74af4ecbc8d0d84e039ff9be84ea2cbddfcc5487",
+      "excerpt": "6ffb0d7981198d0a6f2c3cfc74af4ecbc8d0d84e039ff9be84ea2cbddfcc5487"
     },
-    "non_actor_mae": [
-      0.6014419367283951,
-      0.530469352816358,
-      0.6348017939814815
-    ],
-    "frame": 139,
-    "mask": [
-      10,
-      415,
-      170,
-      608
-    ],
-    "continuous_playback": "not verified; Studio browser timeout",
-    "protected_sources": "unchanged"
+    "protected_sources": "unchanged",
+    "continuous_playback": "not assessed in this layout revision; encoded frames only",
+    "source_concurrency": "implemented hashes match before staging"
   },
   "render": {
     "resolution": [
@@ -59,7 +51,6 @@
       30,
       150,
       240,
-      300,
       370,
       430,
       87,
@@ -75,35 +66,44 @@
       97,
       98
     ],
-    "excerpt": [
-      131,
-      139,
-      164,
-      206
-    ],
     "receipt": [
-      25,
-      65,
-      112,
-      140,
-      165,
-      220
+      165
     ]
   },
   "checks": [
     "TypeScript",
     "20 Anthropic Python tests",
     "observer timing/deterministic seek/boundary tests",
-    "existing rig, balance-contact and paper-hinge tests",
     "framework layout",
-    "canonical source/dependency hashes unchanged",
-    "matching decoded narration PCM"
+    "git diff --check",
+    "canonical host, figures and narration manifests unchanged",
+    "full film and excerpt PCM unchanged",
+    "432x768 / 30fps / 475,213,240 frame counts"
   ],
   "limitations": [
-    "No continuous 1x playback or listening verified; Studio browser timeout",
+    "Encoded stills and adjacent frames inspected; no continuous 1x playback or listening assessment in this revision",
     "Historical H1 financial fixture; no refreshed claims",
     "Provisional captions retained; not measured word alignment",
     "Receipt is a synthetic silent layout test, not M2",
     "Human character and final-media acceptance outstanding"
+  ],
+  "input_sha256": {
+    "src/framework/AnthropicEditorialDepth.tsx": "193c66a1972b1d130c6bd4c338132f6a6d72d7fe3bae1854d740244635b3d549",
+    "src/framework/proofs/HostConceptCObserverProof.tsx": "46ed6de60e3c2c19ffdbb2af6bda66394f3232e99279202dd895458f3fc9f9ab",
+    "src/OurbitesHost.tsx": "3785de928ca922dc50af193556c5128475a8e52e174da91c446dd5293258c1c2",
+    "src/CharacterStage.tsx": "8f97c4dd3ecdf494bb138bfc77fcc0b5379c3f73f210369d06752c059c45099e",
+    "src/anthropic-character-audio.json": "21192ac00ff4ac211535df18c3c45be21c5cf4bf88edc58592c586162c3f4a9c",
+    "episodes/002/financials.json": "09517bd85d6bc734a967f68071d2928ec3f995b7c2beeddf4152bbe2ee6ef104"
+  },
+  "input_media_sha256": {
+    "film": "dd1ee483cc47fd28c902cfb9dd090d17fc17c14ba19e46eb8716495197849132",
+    "excerpt": "853bc0078c870e85065fe73061a7d6bb6a766960172b6d4c0f788bcd10e8116f",
+    "receipt": "550a75b444ed8f0f17a3b57cfe0cc6e577b16056c4fd545f3861a9f6ffc4fe5c"
+  },
+  "changes": [
+    "400px lower-left Anthropic observer (+44%)",
+    "450px lower-right receipt observer (+36%)",
+    "80px lower caption region; 65px raised distinction graphic",
+    "26px per-graphic source credits replace observer source footer"
   ]
 }

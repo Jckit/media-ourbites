@@ -100,6 +100,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
         <div style={{width:(ease(t,1.45,2.25,fast)*100)+'%',
           height:11,background:C.red}}/>
       </div>
+      {observing&&<div style={style(89,602,{fontSize:26,color:'#BDD2D1'})}>Source: Anthropic S-1 · H1 2026</div>}
       {/* Original animated money pile: an intentionally misleading visual
           metaphor, explicitly disproved in the next beat. */}
       <DepthPlane camera={hookCamera} z={-120*exit} tiltX={3*exit} tiltY={-5*exit}>
@@ -127,7 +128,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
       <div style={style(89,501,{height:12,width:790*underline,background:C.red})}/>
       {/* The cash metaphor gives way to animated accounting vocabulary.
           No generic paper-card reveal. */}
-      <DepthPlane camera={{x:-18*(1-filing),y:0,zoom:1}} z={-80*(1-filing)} tiltY={-7*(1-filing)}>
+      <DepthPlane camera={{x:-18*(1-filing),y:observing?65:0,zoom:1}} z={-80*(1-filing)} tiltY={-7*(1-filing)}>
       <svg style={{position:'absolute',left:0,top:540,width:1080,height:760}}
         viewBox="0 0 1080 760">
         <path d="M147 265 C360 153 650 251 885 172"
@@ -142,6 +143,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
           strokeDasharray={830} strokeDashoffset={830*(1-distinction)}/>
       </svg>
       </DepthPlane>
+      {observing&&<div style={style(360,1150,{fontSize:26,color:C.muted,opacity:distinction})}>Source: Anthropic S-1 · H1 2026</div>}
       {/* Editorial ink annotation instead of a slide-like opaque bar that
           would obscure the protagonist's torso and arm. */}
       <div style={style(464,1239,{opacity:distinction,
@@ -222,6 +224,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
       <div style={style(385,1313,{fontSize:45,color:C.teal,
         fontStyle:'italic',fontFamily:'Georgia,serif',
         opacity:ease(t,9.9,10.25,fast)})}>Still serious. Not eighty billion.</div>
+      {observing&&<div style={style(400,1275,{fontSize:26,color:C.muted,opacity:bar})}>Source: Anthropic S-1 · H1 2026</div>}
       
     </>)}
     {/* 4 — Accounting charge and payoff, actor comments on the actual mechanism. */}
@@ -238,6 +241,7 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
       <div style={style(90,548,{fontSize:70,color:C.red,
         fontFamily:'Georgia,serif',fontStyle:'italic',
         opacity:fair})}>a fair-value change.</div>
+      {observing&&<div style={style(90,637,{fontSize:26,color:C.muted,opacity:fair})}>Source: Anthropic S-1 · H1 2026</div>}
       {/* Original valuation curve with animated dash and endpoint.
           Conceptually follows the balance, not another fullscreen card. */}
       <DepthPlane camera={accountingCamera} z={-65} tiltX={lerp(22,9,charge)} tiltY={lerp(-14,4,charge)} origin={{x:540,y:1100}}>
@@ -291,11 +295,11 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
     </>)}
     {/* The protagonist occupies the identical home position across shots.
         Only body pose, lean and gaze change with the story. */}
-    <div style={style(65,1090,{width:300,height:405,zIndex:70,
+    <div style={style(observing?-35:65,observing?992:1090,{width:observing?400:300,height:observing?400*520/360:405,zIndex:70,
       pointerEvents:'none',transformOrigin:'50% 96%',
       transform:observing?'none':'rotate('+lerp(-4,3,ease(t,4.3,5.0,move))+'deg)'})}>
       {hostVariant==='concept-c'
-        ? observing?<OurbitesHostConceptC pose="neutral" width={278} height={278*520/360} {...observer}/>
+        ? observing?<OurbitesHostConceptC pose="neutral" width={400} height={400*520/360} {...observer}/>
           : <OurbitesHostConceptC pose="point" width={278} height={278*520/360}
             pointTarget={balanceGrip.handTarget} pointProgress={pointReach}
             gazeX={eyeX} gazeY={eyeY} insight={recognition}
@@ -309,14 +313,14 @@ export const AnthropicEditorialDepth:React.FC<{hostVariant?:AnthropicHostVariant
             gazeX={t<3.23?12:-6} gazeY={-4}/>}
     </div>
     {/* Caption overlay stays in screen space, while scenes move independently. */}
-    <div style={style(65,1490,{width:950,height:241,
+    <div style={style(65,observing?1570:1490,{width:950,height:241,
       background:'rgba(251,250,245,0.97)',borderTop:'3px solid #DBE1DE',
       borderRadius:12,zIndex:90})}/>
-    <WordCaptionOverlay track={anthropicProvisionalWordTrack} sourceTimeSeconds={t} top={1538}/>
-    <div style={style(72,1812,{fontSize:22,color:C.muted,
+    <WordCaptionOverlay track={anthropicProvisionalWordTrack} sourceTimeSeconds={t} top={observing?1618:1538}/>
+    {!observing&&<div style={style(72,1812,{fontSize:22,color:C.muted,
       fontWeight:850,zIndex:110})}>
       ANTHROPIC S-1 · H1 2026 · CASH FIRE IS A METAPHOR · ORIGINAL GRAPHICS
-    </div>
+    </div>}
     <div style={style(72,1855,{fontSize:20,color:C.muted,zIndex:110})}>
       PREVIEW ONLY · WORD CUES PROVISIONAL · NOT WORD-ALIGNED
     </div>

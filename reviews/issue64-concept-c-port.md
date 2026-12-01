@@ -143,3 +143,19 @@ Viewed the expression sheet and decoded film f30/150/240/300/370/430, all f87-98
 Reproduce: `npm ci --ignore-scripts`, `npm run typecheck`, `node --experimental-strip-types tests/concept-c-observer.test.mjs`, then `npx remotion render src/index.tsx AnthropicConceptCObserver out/observer-film.mp4 --scale=0.4 --codec=h264 --concurrency=2` (replace composition for the other proofs). Existing Concept C workflow now renders all new proofs and checks audio parity alongside the retained legacy tests.
 
 **Disposition:** implementation-complete production candidate, pending Justin's normal-speed character acceptance. Keep PR #1 draft; no merge or canonical promotion. If accepted, Alex can opt into this character contract in his owned film as a separate coordinated integration.
+
+## 2026-12-01 — larger corner presenter, sources beside the evidence
+
+Justin requested removal of the bottom source strip, small citations directly below the relevant graphic, and a larger protagonist in a lower corner. Starting from `7eb9747`, Sam changed only the opt-in observer compositions. Acceptance: readable larger face, left/right corner reuse, clear figures and captions, local source attribution and unchanged narration/canonical/contact variants.
+
+The Anthropic observer grows from 278 to 400 source pixels wide (+44%) and sits nearer the lower-left edge. Captions move down 80 source pixels to preserve the full-body silhouette. The distinction graphic moves up 65 pixels to clear the enlarged head. The receipt proof uses a 450-pixel actor (+36%) in the lower-right corner. Costume, facial performance and body proportions are unchanged.
+
+The detached financial-source footer is removed in observer mode. A 26-pixel citation now sits beneath each relevant financial figure or explanatory graphic. The separate provisional-caption preview disclosure remains; the cash-metaphor caveat remains next to the cash. The synthetic receipt keeps its explicit fictional label.
+
+**Reusable placement rule:** use the existing character `width`/`height` props at the original 360:520 aspect ratio; choose one lower corner and keep it stable across shots. Reserve caption space below the feet and check the enlarged head against nearby graphics at phone size. Put source credits underneath the specific evidence, with quieter typography than the figure. These are authoring rules, not a new layout engine or permission to replace the canonical character.
+
+Re-exported the [full film](media/concept-c-observer-film.mp4), [excerpt](media/concept-c-observer-excerpt.mp4), and [receipt](media/concept-c-observer-receipt.mp4). [Matched before/after frames](media/concept-c-corner-comparison.png) and the refreshed adjacent-frame strip document the change. Inspected encoded 432x768 frames at film f30/150/240/370/430, receipt f165 and film f87–98; the first still pass exposed a distinction/head collision, corrected before final encoding. The financial values, Dario, payoff and captions remain readable in these samples. The presenter still intentionally occludes the decorative curve's lower tail; numeric evidence is clear.
+
+TypeScript, 20 Anthropic regressions, observer timing tests, framework geometry checks and `git diff --check` pass. Full film and excerpt decoded narration PCM each match their prior export exactly. Output dimensions, 30 fps and 475/213/240 frame counts verified. Protected canonical-host, financial-data and audio-manifest hashes match. Source hashes were rechecked before staging. See the [updated evidence](media/concept-c-observer-evidence.json).
+
+Coverage is encoded stills and adjacent frames, not a new continuous playback/listening assessment. Human normal-speed acceptance is outstanding; this feedback is layout direction, not final-media approval. The previous `7eb9747` CI passed all seven workflows; this revision's CI is reported separately. PR #1 stays draft.
