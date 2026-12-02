@@ -15,6 +15,7 @@ SHARED = {
     "production_skill": "skills/ourbites-production/SKILL.md",
     "director_skill": "skills/ourbites-creative-director/SKILL.md",
     "viewer_skill": "skills/ourbites-viewer/SKILL.md",
+    "production_checklist": "skills/ourbites-production/references/production-checklist.md",
 }
 MEDIA = ("assets/originals", "assets/working", "audio", "captions", "renders", "reviews")
 
@@ -93,7 +94,7 @@ Empty draft workspace. Paths in workspace.json are repository-relative.
 5. Motion/narration: reference existing src/framework and character components;
    keep episode facts, geometry and timing in episode-owned inputs. Consult
    motion-library/catalog.json: candidates are not human-accepted recipes.
-   Preserve selected am_puck Voice A, original pitch and 1.1x playback;
+   Use this episode's selected narration contract and approved playback settings;
    estimated caption timings must remain marked provisional.
 6. Render/review: save working exports, audio, captions and review evidence under
    out/episodes/{episode_id}; inspect actual media before human Gate C.
@@ -114,6 +115,7 @@ do not claim those stages execute automatically. See ../../WORKFLOW.md and
 def create_workspace(root: Path, episode_id: str, slug: str, dry_run: bool = False) -> dict:
     root = root.resolve(strict=True)
     workspace = plan_workspace(root, episode_id, slug)
+    checklist = (root / SHARED["production_checklist"]).read_text(encoding="utf-8")
     if dry_run:
         return workspace
     episode = safe_path(root, f"episodes/{episode_id}")
@@ -131,7 +133,7 @@ def create_workspace(root: Path, episode_id: str, slug: str, dry_run: bool = Fal
     with (episode / "workspace.json").open("x", encoding="utf-8", newline="\n") as output:
         output.write(json.dumps(workspace, indent=2) + "\n")
     with (episode / "PRODUCTION.md").open("x", encoding="utf-8", newline="\n") as output:
-        output.write(production_notes(workspace))
+        output.write(production_notes(workspace) + "\n" + checklist)
     for name in MEDIA:
         (media / name).mkdir(parents=True, exist_ok=True)
     return workspace

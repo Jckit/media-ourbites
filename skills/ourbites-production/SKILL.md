@@ -5,6 +5,14 @@ description: Produce and refine Ourbites business explainer scripts, sourced epi
 
 # Ourbites production
 
+## During production
+
+Use the [live production checklist](references/production-checklist.md) in the
+episode's existing handoff/`PRODUCTION.md`. Read it on resume; update each step as
+it is done, including per-shot backgrounds, real-world assets/fallbacks and actual
+rendered inclusion. New episode shells include the template. Keep gaps and reasons
+visible when handing over a partial draft; checklist completion is not human approval.
+
 ## Music and effects handoff
 
 The Creative Director owns the episode's music/SFX direction and cue sheet. Justin's current brief calls for a restrained background bed and selective event/material effects. Production must implement the cue-clock-bound mix, duck music beneath speech, preserve narration/caption timing, verify sound provenance and provide the complete audible cut. Viewer must assess intelligibility, taste, sync, fades and tails at 1×. Do not silently deliver narration-only media as a completed sound pass; intentional silence needs an explicit editorial reason. An original procedural review bed is a candidate until listened to, not an accepted channel soundtrack. See `episodes/002/audio-cues.md` and `scripts/build_sound_design.py` for the current implemented pass.

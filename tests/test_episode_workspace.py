@@ -23,6 +23,7 @@ class EpisodeWorkspaceTests(unittest.TestCase):
                 target.mkdir()
             else:
                 target.write_text("shared fixture\n", encoding="utf-8")
+        shutil.copyfile(REPO / SHARED["production_checklist"], self.root / SHARED["production_checklist"])
         (self.root / ".gitignore").write_text("out/\n", encoding="utf-8")
 
     def snapshot(self):
@@ -48,6 +49,10 @@ class EpisodeWorkspaceTests(unittest.TestCase):
             self.assertEqual({p.name for p in episode.iterdir()}, {"workspace.json", "PRODUCTION.md"})
             self.assertEqual(json.loads((episode / "workspace.json").read_text()), workspace)
             self.assertEqual(workspace["stage"], "draft")
+            handoff = (episode / "PRODUCTION.md").read_text(encoding="utf-8")
+            self.assertIn((self.root / SHARED["production_checklist"]).read_text(encoding="utf-8"), handoff)
+            self.assertIn("| Real-world media |", handoff)
+            self.assertNotIn("| DONE |", handoff)
             for relative in workspace["planned_inputs"].values():
                 self.assertFalse((self.root / relative).exists())
             for relative in workspace["local_media"].values():

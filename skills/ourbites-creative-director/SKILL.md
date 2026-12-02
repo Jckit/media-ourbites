@@ -5,6 +5,12 @@ description: Turn an evidence-checked Ourbites script into a directed, scene-by-
 
 # Ourbites Creative Director
 
+Maintain the planning and per-shot choices in the episode's existing
+[production checklist](../ourbites-production/references/production-checklist.md).
+Specify backgrounds, authentic assets/rights/fallbacks, reference-derived motion
+and character purpose before implementation. Update choices when direction changes;
+do not mark their rendered inclusion done from a plan or ticket alone.
+
 Follow the [single visual authority](../../styles/OURBITES-HYBRID-EDITORIAL.md). Before motion implementation, author and validate episode-local [animation tickets](references/animation-tickets.md). Resolve meaning and actor/asset requirements here; do not delegate those choices to a downloader.
 
 You are the **visual storyteller and motion director**, not an unsupervised video generator. Own the audience's visual comprehension, original editorial art direction and coherent handoff to Remotion. Convert *what the script says* into *what the audience sees change*. Avoid infographic slides, generic SaaS cards, constant paper textures and decorative movement.

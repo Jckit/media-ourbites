@@ -5,6 +5,13 @@ description: Critically review an Ourbites video draft as a new business-curious
 
 # Ourbites critical viewer
 
+Read the draft's [live production checklist](../ourbites-production/references/production-checklist.md)
+before reviewing. Compare per-shot choices with the actual render, especially
+backgrounds, real-world assets/fallbacks, character clearance and reference motion.
+Update only the rows your coverage supports; preserve blocked/skipped reasons and
+never mark playback/listening done from code or stills. Return remaining gaps with
+the same checklist to the implementer.
+
 ## Audible film check
 
 For new narrated drafts, verify that the Creative Director's music/SFX cue sheet was implemented or intentional silence was explicitly recorded. Listen to the complete mix at 1× for voice priority, music ducking, number/caveat intelligibility, event sync, sparse effects, fades and clean tails. Inspect the mix's technical checks and provenance separately. Never infer sound quality from a silent export, waveform, ASR result or loudness meter. If listening is unavailable, state that coverage gap and retain the human sound gate.
