@@ -45,9 +45,42 @@ python scripts/validate_animation_tickets.py episodes/002/m1-animation-tickets.j
 
 Render `M1FullFilmReview` with the current private M1 cue/caption props and `hostVariant: "concept-c"`. `hostVariant: "classic"` retains a classic-host comparison; `M1PressLedgerReview` retains the isolated accepted mechanism. The full-review default selects the requested Concept C integration without changing unrelated historical compositions. Supply the existing mixed audio as documented in the sound-pass report, or mux the unchanged audio stream onto the silent visual cut.
 
-## Public input/output hashes
+## Baseline 5ee727f public input/output hashes
 
 - reviews/media/m1-observer-integrated-silent.mp4: SHA-256 67df82fc13d7b72785681eb571b6ea828d5cf3793665bd63bfb4f50a2988498e.
 - reviews/media/m1-observer-press-before-after.mp4: SHA-256 e29a9a60df8e031de2c45825835e0d3264501deb7e6181c55e31cea9068a9ee2.
 - src/M1AnthropicFilm.tsx: SHA-256 75ffef8b1ef5d37ffe0c1f130d6ab36ffe4267c7dc1b0fad58040cea1103944b.
 - src/m1-observer.ts: SHA-256 7f6c2c67f954aef7cfcac886ee2d3835e3709b2fffb58992b7b3ebe2f53a8bca.
+
+
+## Direct comparison with the actual supplied clips · December 2 follow-up
+
+Sam supplied the actual local paths and verification hashes after the earlier integration. Both original files were located, verified and sampled directly: `ourbites_sample_2.mp4` (6.84s train/ticket recording) and `WhatsApp Video 2026-10-29 at 17.29.53.mp4` (9.62s editorial-collage recording). They are available on this machine; the earlier missing-reference qualification described the prior lookup, not permanent absence. Source recordings and extracted reference frames remain local and are not committed or reused as production media.
+
+This comparison uses encoded samples at roughly half-second/one-second intervals and adjacent M1 cut frames. Times below are approximate clip-local landmarks, not a measured easing fit or a claim of attentive 1× playback/listening.
+
+| Actual sample technique | M1 implementation / remaining gap |
+| --- | --- |
+| Train/ticket, about 0–2s: the ticket remains readable while the train moves independently along the lower rail. | M1's sheet, receiving ledger and separate camera already have independent timing. The accepted landed-charge and cash reading hold is retained rather than adding constant movement. |
+| Train/ticket, about 4–6s: the ticket tilts, shrinks and moves into the next composition while the train returns at another scale. The recognizable object survives the reframe. | Found a concrete M1 defect at 16.72s: the charge card changed footprint, angle and position slightly at the valuation→press cut. Fixed this one handoff with camera-aware end/start pose matching and the same reusable card artwork. Source context remains local to the graphic. |
+| Editorial collage, about 0–3s: rear board, paper exhibits and foreground focus move on separate layers, with the presenter in its own space. | The merged observer and M1 retain separate rear grid, world camera, hero and screen-space presenter/captions. Richer contextual layering/occlusion remains limited; this correction does not claim that broader reference-quality gap is closed. |
+| Editorial collage, about 4–5.5s: a large note and the envelope handoff change the composition around the explanatory thought. | M1 has a motivated press→compute cut and a binder callback, but not the sample's broader object-led composition transformation. This remains a direction gap rather than a reason to copy its envelope or artwork. |
+| Editorial collage, about 6–7.5s: staggered tiles settle, then selective red emphasis directs reading. | M1's post-landing underline follows the sheet settlement while the figure stays readable. It is a useful implemented focus cue; the timeline and soundtrack are retained. |
+| Merged Ourbites observer implementation, inspected at 1/5/8/12.3/14.3s: corner framing, timed gaze/head/facial response, separate graphic motion and restrained colored rear grids. | Used as the actual implementation baseline via merged main 1006c00, the same character/performance APIs and M1-owned scene cues. Its old H1 financial values, soundtrack and provisional word cues are not transplanted. |
+
+### Bounded evidenced fix
+
+`m1ChargeApproach`, `m1PressInputPose` and `m1PressFraming` now share the actual incoming-card target. The last valuation frame and first press frame match screen position, rotated footprint, scale and angle through both world-camera transforms. The press's integrated input uses the same `Slip` artwork; the isolated classic proof remains unchanged. Feed, print, output-sheet flight, ledger arrival, current facts, caption/narration clock and soundtrack retain their previous behavior.
+
+The new regression checks camera-transformed position, scale and angle at the seam in addition to the existing accepted press-path and landing checks. This is one sample-evidenced continuity correction on top of 5ee727f, not a restarted integration or new full-film redesign. No external reference art, wording, claims or soundtrack is used in the film. Integrated human review and the existing final-media gates remain open.
+
+
+### Direct-sample follow-up output and validation
+
+[Complete sample-checked silent film](media/m1-sample-checked-silent.mp4) and [handoff before/after, left 5ee727f / right corrected](media/m1-sample-handoff-before-after.mp4) preserve the earlier integrated deliverable as the baseline. The latter compares 14.5–23.5s, including the matched seam at 16.72s. The full audible counterpart remains local in Alex's chat.
+
+Actual old/new adjacent frames at f501/f502 show the prior rectangular-to-tilted-card typography/footprint change and the corrected shared-card pose. Updated full-film encoding and decode pass; decoded complete audio remains identical to the earlier integration. TypeScript, the existing all-frame mechanism checks, the new camera-aware seam regression and ticket validation pass. Previous full-suite results remain attributed to 5ee727f; unchanged checks were not repeated for this bounded follow-up. Coverage remains sampled/adjacent encoded frames, not attentive 1× playback/listening of the original samples or finished film. PR #25 remains draft for human integrated-result review.
+
+- reviews/media/m1-sample-checked-silent.mp4: SHA-256 ea5533278dd1d5244f7b155498d13fa0c53be4532af0db3ec08caa1691cd647f.
+
+- reviews/media/m1-sample-handoff-before-after.mp4: SHA-256 f3acc752de0195c6805180670d43ba2979ceca5a505b1f136b513e3a8e10db61.

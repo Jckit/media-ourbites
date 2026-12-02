@@ -40,11 +40,34 @@ export const m1PressPose = (t: number) => {
   };
 };
 
+export const m1PressFraming = (seconds: number) => {
+  const pan = phase(seconds,3.3,5.9);
+  return {zoom:1.06-.06*pan,x:18*(1-pan),y:24*(1-pan)};
+};
+export const m1PressInputPose = (feed: number) => ({
+  x:440-25*Math.sin(feed*Math.PI),y:540+380*feed,scale:.8,angle:-7*(1-feed),
+});
+
+/** Match the same charge card across the cut, including both world cameras.
+ * The following scene retains its accepted feed/print/flight mechanism.
+ */
+export const m1ChargeApproach = (seconds: number) => {
+  const entry=m1PressInputPose(0), camera=m1PressFraming(0);
+  const screenX=540+(entry.x+camera.x-540)*camera.zoom;
+  const screenY=780+(entry.y+camera.y-780)*camera.zoom-300;
+  const end={x:540+(screenX-540)/1.08,y:800+(screenY-540)/1.08,
+    scale:entry.scale*camera.zoom/1.08};
+  const travel=phase(seconds,4.1,5.5),settle=phase(seconds,0,.8);
+  return {x:540+(end.x-540)*travel,y:820+330*settle+(end.y-1150)*travel,
+    scale:1.14-.24*settle+(end.scale-.9)*travel,angle:entry.angle*travel};
+};
+
 export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: boolean}> = ({localSeconds, integrated = false}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = localSeconds ?? frame / fps;
   const s = m1PressPose(t);
+  const camera=m1PressFraming(t), input=m1PressInputPose(s.feed);
   const actor = {x: 730, y: 1080, width: 250};
   const machineX = -850 * s.retreat;
   const ledgerX = 400 * (1-s.ledger);
@@ -63,7 +86,7 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
       <text x="72" y="270" fontSize="58" fontWeight="900">Follow the accounting entry.</text>
       <text x="72" y="325" fontSize="27" fill={teal}>Illustrative mechanism</text>
       </g>
-      <g transform={integrated ? `translate(540 780) scale(${1.06-.06*phase(t,3.3,5.9)}) translate(-540 -780) translate(${18*(1-phase(t,3.3,5.9))} ${24*(1-phase(t,3.3,5.9))})` : undefined}>
+      <g transform={integrated ? `translate(540 780) scale(${camera.zoom}) translate(-540 -780) translate(${camera.x} ${camera.y})` : undefined}>
 
       <g transform={`translate(${ledgerX} 0)`} opacity={s.ledger}>
         <rect x="480" y="390" width="530" height="510" rx="10" fill="#142B3815" transform="translate(10 14)"/>
@@ -76,12 +99,12 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
       </g>
 
       <g opacity={(1-s.retreat)*(1-phase(t,2.1,2.4))} transform={`translate(${machineX} 0)`}>
-        <g transform={`translate(${440-25*Math.sin(s.feed*Math.PI)} ${540+380*s.feed}) rotate(${-7*(1-s.feed)})`}>
+        {integrated ? <Slip {...input} charged source={false}/> : <g transform={`translate(${440-25*Math.sin(s.feed*Math.PI)} ${540+380*s.feed}) rotate(${-7*(1-s.feed)})`}>
           <rect x="-180" y="-90" width="360" height="200" fill={integrated ? '#FFFEF9' : '#D8E5D4'} stroke={ink} strokeWidth="4"/>
           <text textAnchor="middle" y="-25" fontSize={integrated ? 27 : 33} fontWeight="800">{integrated ? 'FAIR-VALUE CHARGE' : 'FINANCING'}</text>
           <text textAnchor="middle" y="25" fontSize={integrated ? 45 : 29} fill={integrated ? orange : ink}>{integrated ? '$94.32B' : 'Fair value rises'}</text>
           <path d="M-130 65H130" stroke={teal} strokeWidth="4"/>
-        </g>
+        </g>}
       </g>
 
       <g clipPath="url(#m1-output)" opacity={phase(t,1.65,1.8)}>
@@ -147,14 +170,14 @@ export const m1FilmShotAt = (seconds: number, cues: readonly number[] = M1_REVIE
   return {index, seconds: Math.max(0, seconds - cues[index]), duration: cues[index + 1] - cues[index]};
 };
 
-const Slip: React.FC<{x: number; y: number; scale?: number; angle?: number; charged?: boolean}> =
-  ({x, y, scale = 1, angle = 0, charged = false}) => <g transform={`translate(${x} ${y}) scale(${scale}) rotate(${angle})`}>
+const Slip: React.FC<{x: number; y: number; scale?: number; angle?: number; charged?: boolean; source?: boolean}> =
+  ({x, y, scale = 1, angle = 0, charged = false, source = true}) => <g transform={`translate(${x} ${y}) scale(${scale}) rotate(${angle})`}>
     <rect x="-225" y="-105" width="450" height="210" rx="5" fill={ink} opacity=".12" transform="translate(9 12)"/>
     <rect x="-225" y="-105" width="450" height="210" rx="5" fill={charged ? '#FFFEF9' : '#D8E5D4'} stroke={ink} strokeWidth="4"/>
     <text y="-50" textAnchor="middle" fontSize="27" fontWeight="800">{charged ? 'FAIR-VALUE CHARGE' : 'FINANCING'}</text>
     <text y="25" textAnchor="middle" fontSize={charged ? 73 : 37} fontWeight="900" fill={charged ? orange : teal}>{charged ? '$94.32B' : 'Outstanding notes'}</text>
     <text y="80" textAnchor="middle" fontSize="24">{charged ? 'Convertible financing' : 'Fair value can change'}</text>
-    <text y="145" textAnchor="middle" fontSize="22" fill={ink}>SEC S-1/A · MD&amp;A</text>
+    {source && <text y="145" textAnchor="middle" fontSize="22" fill={ink}>SEC S-1/A · MD&amp;A</text>}
   </g>;
 
 const Binder: React.FC<{children: React.ReactNode; angle?: number; source?: boolean}> = ({children, angle = 0, source = true}) =>
@@ -235,8 +258,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <path d="M275 740C400 590 490 590 625 650" fill="none" stroke={ink} strokeWidth="5" strokeDasharray="10 12" opacity={beat(.8,1.3)}/>
         <text x="100" y="1100" fontSize="31" fill={teal}>Direction only · no scale</text>
         </g>
-        <Slip x={540-100*beat(4.1,5.5)} y={820+330*beat(0,.8)-610*beat(4.1,5.5)}
-          scale={1.14-.24*beat(0,.8)-.1*beat(4.1,5.5)} charged={s>=2.8}/>
+        <Slip {...m1ChargeApproach(s)} charged={s>=2.8}/>
       </>}
 
       {n === 4 && <>

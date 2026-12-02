@@ -35,7 +35,7 @@ for (const pose of ['neutral','explain','think','point','react']) {
   }
 }
 
-const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES} = loadTsx(fs.readFileSync('src/M1AnthropicFilm.tsx','utf8'),
+const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES, m1ChargeApproach, m1PressFraming, m1PressInputPose} = loadTsx(fs.readFileSync('src/M1AnthropicFilm.tsx','utf8'),
   'M1AnthropicFilm.tsx', {
     './OurbitesHost': {OurbitesHost:newHost},
     '../episodes/002/m1-episode.json': require('../episodes/002/m1-episode.json'),
@@ -127,3 +127,10 @@ assert.equal(m1Acting.m1ObserverLayout.top+350*646/360,1920);
 assert.ok(m1Acting.m1ObserverLayout.captionTop+184<m1Acting.m1ObserverLayout.top+60*646/360);
 assert.throws(()=>m1Acting.m1ObserverPerformance([0,2,1]),/Invalid/);
 console.log('Passed M1-owned observer clocks, 646px waist crop and caption/head spacing.');
+const charge=m1ChargeApproach(5.5), camera=m1PressFraming(0), entry=m1PressInputPose(0);
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`Handoff mismatch ${a} vs ${b}`);
+close(540+(charge.x-540)*1.08,540+(entry.x+camera.x-540)*camera.zoom);
+close(540+(charge.y-800)*1.08,780+(entry.y+camera.y-780)*camera.zoom-300);
+close(charge.scale*1.08,entry.scale*camera.zoom);
+close(charge.angle,entry.angle);
+console.log('Passed camera-aware charge-card position, footprint and rotation match at the press cut.');

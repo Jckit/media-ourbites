@@ -32,3 +32,6 @@ This corrects source placement and asset use. The larger reference-led direction
 Typecheck, all-frame press/host parity, shot clock and caption-grouping checks, and six-ticket validation pass. Actual encoded frames across all scenes and cuts are inspected for source/caption clearance and restored backgrounds. The complete revised video is provided in Alex's chat; the silent portable review asset accompanies this report. Continuous 1× listening and the original reference playback are unverified here. No new creative acceptance, factual/rights clearance, merge or publication is inferred.
 
 [Complete corrected silent review](media/m1-background-sources-20261130-silent.mp4). SHA-256: 54a3244f4f7af35cf42309ebdf2f157079435be759a0e5219daf2f35486cf1fa.
+
+
+December 2 update: the actual supplied recordings have now been located and hash-verified on the same machine. The direct timestamped comparison and bounded handoff correction are recorded in [the existing M1 integration review](m1-observer-integration-20261202.md#direct-comparison-with-the-actual-supplied-clips--december-2-follow-up). Earlier coverage limitations and the prior-cut score remain historical; they are not claims that the recordings are missing from the machine.
