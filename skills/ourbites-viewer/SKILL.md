@@ -5,6 +5,13 @@ description: Critically review an Ourbites video draft as a new business-curious
 
 # Ourbites critical viewer
 
+Read the draft's [live production checklist](../ourbites-production/references/production-checklist.md)
+before reviewing. Compare per-shot choices with the actual render, especially
+backgrounds, real-world assets/fallbacks, character clearance and reference motion.
+Update only the rows your coverage supports; preserve blocked/skipped reasons and
+never mark playback/listening done from code or stills. Return remaining gaps with
+the same checklist to the implementer.
+
 Use the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md) and selected [animation ticket](../ourbites-creative-director/references/animation-tickets.md). Validate its structural completeness, then compare its promised observable change with actual previous/new media at 1x. Report timestamped preserve/improve/replace evidence and coverage gaps. A ticket validation pass never approves rendered style. Current Anthropic anchor and original narrator remain protected.
 
 ## Inspect before judging
