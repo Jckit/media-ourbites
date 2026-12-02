@@ -6,6 +6,9 @@ import {WordCaptionOverlay} from './framework/captions/WordCaptionOverlay';
 import type {WordCaptionCue} from './framework/captions/word-captions';
 import {EditorialGrid, type EditorialGridTone} from './framework/motion/EditorialGrid';
 import {scenePalette} from './framework/scene-kit';
+import {OurbitesHostConceptC} from './framework/characters/OurbitesHostConceptC';
+import {observerAt} from './framework/characters/concept-c-observer';
+import {m1ObserverLayout, m1ObserverPerformance} from './m1-observer';
 
 const ink = scenePalette.ink;
 const teal = scenePalette.teal;
@@ -60,6 +63,7 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
       <text x="72" y="270" fontSize="58" fontWeight="900">Follow the accounting entry.</text>
       <text x="72" y="325" fontSize="27" fill={teal}>Illustrative mechanism</text>
       </g>
+      <g transform={integrated ? `translate(540 780) scale(${1.06-.06*phase(t,3.3,5.9)}) translate(-540 -780) translate(${18*(1-phase(t,3.3,5.9))} ${24*(1-phase(t,3.3,5.9))})` : undefined}>
 
       <g transform={`translate(${ledgerX} 0)`} opacity={s.ledger}>
         <rect x="480" y="390" width="530" height="510" rx="10" fill="#142B3815" transform="translate(10 14)"/>
@@ -106,10 +110,13 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
         <text x="740" y="870" textAnchor="middle" fontSize="25" fontWeight="700">Other entries also contribute</text>
       </g>
       {integrated && <text x="520" y="940" fontSize="22" fill={ink} opacity={s.retreat}>SEC S-1/A · p. 27 + cash flows</text>}
+      {integrated && <path d="M520 915H970" fill="none" stroke={teal} strokeWidth="4"
+        strokeDasharray={450} strokeDashoffset={450*(1-phase(t,6,6.6))} opacity={phase(t,5.9,6.1)}/>}
       <g opacity={s.caveat}>
         <path d="M72 1200H660" stroke={teal} strokeWidth="5"/>
         <text x="72" y="1270" fontSize="36" fontWeight="800">This charge</text>
         <text x="72" y="1330" fontSize="36">creates no cash payment.</text>
+      </g>
       </g>
       <path d="M72 1440H1008" stroke={ink} strokeWidth="2" opacity=".2"/>
     </svg>
@@ -161,10 +168,10 @@ const Binder: React.FC<{children: React.ReactNode; angle?: number; source?: bool
     {source && <text x="250" y="1320" fontSize="22" fill={ink}>SEC S-1/A · p. 27 + MD&amp;A</text>}
   </g>;
 
-type FilmProps = {audioSrc?: string | null; cues?: number[]; captionWords?: WordCaptionCue[]};
+type FilmProps = {audioSrc?: string | null; cues?: number[]; captionWords?: WordCaptionCue[]; hostVariant?: 'classic'|'concept-c'};
 
 /** One continuous six-shot working cut. Final voice/caption approval stays separate. */
-export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1_REVIEW_CUES, captionWords = []}) => {
+export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1_REVIEW_CUES, captionWords = [], hostVariant='concept-c'}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const t = frame / fps;
@@ -180,15 +187,16 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
   const zoom = zooms[n];
   const hostPose = n===0 ? (s<2.8?'react':'think') : n===2 && s>2.8 ? 'react' : n===4 ? 'react' : n===5 ? 'think' : 'explain';
   const tones: EditorialGridTone[] = ['red','teal','teal','teal','electric-blue','amber'];
+  const observer=observerAt(t,m1ObserverPerformance(cues));
   return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
-    <EditorialGrid tone={tones[n]} travel={p}/>
+    <EditorialGrid tone={tones[n]} travel={t/cues[6]}/>
     <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
       <defs>
         <pattern id="film-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke={ink} strokeWidth="1" opacity=".045"/></pattern>
         <clipPath id="film-page"><rect x="215" y="480" width="680" height="690"/></clipPath>
       </defs>
-      <path d="M0 1190L1080 1160V1220H0Z" fill="#D7DCD0"/>
-      <g transform={`translate(540 680) scale(${zoom}) translate(-540 -800)`}>
+      <path d="M0 1050L1080 1020V1080H0Z" fill="#D7DCD0"/>
+      <g transform={`translate(540 540) scale(${zoom}) translate(-540 -800)`}>
 
       {n === 0 && <g transform={`translate(${(1-beat(0,.7))*-25} ${(1-beat(0,.7))*50})`}>
         <Binder angle={-2 + 2*beat(0,.8)}>
@@ -277,17 +285,19 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
       </g>
     </svg>
 
-    {n===3 && <div style={{position:'absolute',inset:0,transform:'translateY(-160px)'}}>
+    {n===3 && <div style={{position:'absolute',inset:0,transform:'translateY(-300px)'}}>
       <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/>
     </div>}
-    <div style={{position:'absolute',left:620,top:1420,width:440}}>
+    {hostVariant==='concept-c' ? <div style={{position:'absolute',left:m1ObserverLayout.left,top:m1ObserverLayout.top,width:m1ObserverLayout.width}}>
+      <OurbitesHostConceptC width={m1ObserverLayout.width} height={m1ObserverLayout.height} pose="neutral" {...observer}/>
+    </div> : <div style={{position:'absolute',left:620,top:1420,width:440}}>
       <OurbitesHost width={440} height={440*520/360} pose={hostPose}
         gazeX={(n===0 && s>=2.8)||(n===5 && p>.7)?0:-6} gazeY={n===5 && p>.7?0:-8}
         poseFrom={n===0 && s>=2.8?'react':n===2 && s>2.8?'explain':'neutral'}
         poseBlend={(n===0||n===2)&&s>=2.8?beat(2.8,3.2):beat(0,.4)}/>
-    </div>
+    </div>}
     <div style={{position:'absolute',left:72,top:70,fontSize:36,fontWeight:900,letterSpacing:3}}>OURBITES</div>
-    <WordCaptionOverlay track={{words:captionWords}} sourceTimeSeconds={t} top={1280}/>
+    <WordCaptionOverlay track={{words:captionWords}} sourceTimeSeconds={t} top={m1ObserverLayout.captionTop}/>
     {audioSrc && <Audio src={staticFile(audioSrc)}/>}
   </AbsoluteFill>;
 };

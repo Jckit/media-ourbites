@@ -26,7 +26,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
+        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
       },
       "camera": {
         "framing": "Medium-close binder / fixed observer",
@@ -39,13 +39,13 @@
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
-          1420
+          561.5,
+          1291.9444444444443
         ],
         "gaze_target": "reported-loss-binder",
-        "contact": "None. Host observes and reacts; graphics operate independently.",
+        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
+        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
       },
       "motion": {
         "spatial_path": [
@@ -73,13 +73,13 @@
       "reading": {
         "caption_region": [
           108,
-          1280,
+          1130,
           864,
           184
         ],
         "source_region": [
           180,
-          1205,
+          1065,
           740,
           55
         ],
@@ -111,7 +111,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
+        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
       },
       "camera": {
         "framing": "Medium binder pulling away / fixed observer",
@@ -124,13 +124,13 @@
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
-          1420
+          561.5,
+          1291.9444444444443
         ],
         "gaze_target": "financing-note",
-        "contact": "None. Host observes and reacts; graphics operate independently.",
+        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
+        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
       },
       "motion": {
         "spatial_path": [
@@ -158,13 +158,13 @@
       "reading": {
         "caption_region": [
           108,
-          1280,
+          1130,
           864,
           184
         ],
         "source_region": [
           280,
-          835,
+          695,
           520,
           55
         ],
@@ -196,7 +196,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
+        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
       },
       "camera": {
         "framing": "Tight unscaled direction markers / fixed observer",
@@ -209,13 +209,13 @@
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
-          1420
+          561.5,
+          1291.9444444444443
         ],
         "gaze_target": "financing-note",
-        "contact": "None. Host observes and reacts; graphics operate independently.",
+        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
+        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
       },
       "motion": {
         "spatial_path": [
@@ -243,13 +243,13 @@
       "reading": {
         "caption_region": [
           108,
-          1280,
+          1130,
           864,
           184
         ],
         "source_region": [
           280,
-          1200,
+          1060,
           520,
           60
         ],
@@ -283,7 +283,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
+        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
       },
       "camera": {
         "framing": "Accepted medium press / observer host",
@@ -291,18 +291,18 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
+        "action": "Restrained setup push follows the independent sheet release toward ledger framing; returns to a still reading hold. Protected caption/observer layers remain screen-fixed."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
-          1420
+          561.5,
+          1291.9444444444443
         ],
         "gaze_target": "financing-note",
-        "contact": "None. Host observes and reacts; graphics operate independently.",
+        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
+        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
       },
       "motion": {
         "spatial_path": [
@@ -319,7 +319,7 @@
         ],
         "anticipation": "Existing press poses retained; 10 local seconds mapped to review cue interval",
         "settle": "Decelerate prop arrival and hold factual text still",
-        "overlap": "Object, world and secondary labels have separate timing; clean cuts do not imply a literal continuous physical event"
+        "overlap": "Existing sheet/crank/ledger geometry retained. Separate camera easing, source reveal and post-landing underline clarify the accounting entry; observer eyes lead head and face."
       },
       "timing": {
         "cue": "Accepted press choreography posts one charge to the net-loss ledger.",
@@ -330,13 +330,13 @@
       "reading": {
         "caption_region": [
           108,
-          1280,
+          1130,
           864,
           184
         ],
         "source_region": [
           500,
-          760,
+          620,
           500,
           50
         ],
@@ -368,7 +368,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
+        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
       },
       "camera": {
         "framing": "Angled server rack / fixed observer",
@@ -381,13 +381,13 @@
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
-          1420
+          561.5,
+          1291.9444444444443
         ],
         "gaze_target": "server-expense",
-        "contact": "None. Host observes and reacts; graphics operate independently.",
+        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
+        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
       },
       "motion": {
         "spatial_path": [
@@ -415,13 +415,13 @@
       "reading": {
         "caption_region": [
           108,
-          1280,
+          1130,
           864,
           184
         ],
         "source_region": [
           100,
-          1130,
+          990,
           600,
           60
         ],
@@ -454,7 +454,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "24-character measured-word caption groups at 80px in an 864px maximum-width box; 440px observer host in lower-right."
+        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
       },
       "camera": {
         "framing": "Binder callback / fixed observer",
@@ -467,13 +467,13 @@
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
-          1420
+          561.5,
+          1291.9444444444443
         ],
         "gaze_target": "reported-loss-binder",
-        "contact": "None. Host observes and reacts; graphics operate independently.",
+        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Enlarged lower-right presenter: reacts to the loss/charge/cost reveal, then looks at the viewer for the payoff. Graphics remain independent."
+        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
       },
       "motion": {
         "spatial_path": [
@@ -501,13 +501,13 @@
       "reading": {
         "caption_region": [
           108,
-          1280,
+          1130,
           864,
           184
         ],
         "source_region": [
           180,
-          1205,
+          1065,
           740,
           55
         ],

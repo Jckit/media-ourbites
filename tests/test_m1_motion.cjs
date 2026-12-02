@@ -22,6 +22,10 @@ const previous = execFileSync('git', ['show', '8bcbebe:'+hostFile], {encoding:'u
 const hookMock = {...remotion, useCurrentFrame:()=>0};
 const layout = loadTsx(fs.readFileSync('src/framework/captions/caption-layout.ts','utf8'),'caption-layout.ts');
 const sceneKit = loadTsx(fs.readFileSync('src/framework/scene-kit.tsx','utf8'),'scene-kit.tsx');
+const observerApi = loadTsx(fs.readFileSync('src/framework/characters/concept-c-observer.ts','utf8'),'concept-c-observer.ts');
+const m1Acting = loadTsx(fs.readFileSync('src/m1-observer.ts','utf8'),'m1-observer.ts',{
+  './framework/characters/concept-c-observer':observerApi,
+});
 const oldHost = loadTsx(previous, hostFile, {remotion:hookMock}).OurbitesHost;
 const newHost = loadTsx(fs.readFileSync(hostFile,'utf8'), hostFile, {remotion:hookMock}).OurbitesHost;
 for (const pose of ['neutral','explain','think','point','react']) {
@@ -39,6 +43,9 @@ const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES} = loadTsx(fs.readFileSync('src
     './framework/captions/caption-layout': layout,
     './framework/motion/EditorialGrid': {EditorialGrid:()=>null},
     './framework/scene-kit': sceneKit,
+    './framework/characters/OurbitesHostConceptC':{OurbitesHostConceptC:()=>null},
+    './framework/characters/concept-c-observer':observerApi,
+    './m1-observer':m1Acting,
   });
 const previousScene = execFileSync('git', ['show','0a8099e:src/M1AnthropicFilm.tsx'], {encoding:'utf8'});
 const previousPose = loadTsx(previousScene, 'previous-M1AnthropicFilm.tsx', {
@@ -106,3 +113,17 @@ assert.equal(layout.groupCaptionWords([longWord])[0].text,longWord.text);
 const currency=[{...longWord,text:'$94.32B'},{...longWord,text:'charge',startSourceSeconds:1,endSourceSeconds:2}];
 assert.equal(layout.groupCaptionWords(currency).map(w=>w.text).join(' '),'$94.32B charge');
 console.log('Passed extended review clock and unbroken number/long-word checks.');
+for (const clock of [M1_REVIEW_CUES,candidateCues]) {
+  const performance=m1Acting.m1ObserverPerformance(clock);
+  for(let f=0;f<Math.ceil(clock[6]*30);f++) {
+    const pose=observerApi.observerAt(f/30,performance);
+    for (const key of ['gazeX','gazeY','headTilt','expressionMix','blink']) assert.ok(Number.isFinite(pose[key]));
+    assert.ok(pose.blink>=0&&pose.blink<=1);
+    assert.ok(Math.abs(pose.headTilt)<=5);
+  }
+}
+assert.equal(m1Acting.m1ObserverLayout.width,646);
+assert.equal(m1Acting.m1ObserverLayout.top+350*646/360,1920);
+assert.ok(m1Acting.m1ObserverLayout.captionTop+184<m1Acting.m1ObserverLayout.top+60*646/360);
+assert.throws(()=>m1Acting.m1ObserverPerformance([0,2,1]),/Invalid/);
+console.log('Passed M1-owned observer clocks, 646px waist crop and caption/head spacing.');

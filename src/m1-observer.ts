@@ -1,0 +1,32 @@
+import {defineObserverPerformance, type ObserverExpression} from './framework/characters/concept-c-observer';
+
+export const m1ObserverLayout = {
+  width:646, height:646*520/360, left:1080-646+127.5,
+  top:1920-350*646/360, captionTop:1130,
+} as const;
+
+/** M1's own current scene clock, never the historical H1 proof's performance. */
+export const m1ObserverPerformance = (boundaries: readonly number[]) => {
+  if (boundaries.length!==7 || boundaries[0]!==0 || boundaries.some((v,i)=>
+    !Number.isFinite(v) || (i>0 && v<=boundaries[i-1]))) throw new Error('Invalid M1 observer clock');
+  const endFaces:ObserverExpression[]=['skeptical','neutral','concerned','understood','concerned','skeptical'];
+  const cues = boundaries.slice(0,6).flatMap((start,i)=>{
+    const span=boundaries[i+1]-start;
+    const from:ObserverExpression=i===0?'concerned':endFaces[i-1];
+    if(i===3) return [
+      {at:start,gaze:[-6,-4] as const,expression:from,headTilt:-1},
+      {at:start+span*.30,gaze:[-6,-3] as const,expression:from,headTilt:-2},
+      {at:start+span*.44,gaze:[-3,-5] as const,expression:'neutral' as const,headTilt:-2},
+      {at:start+span*.66,gaze:[-3,-5] as const,expression:'understood' as const,headTilt:1},
+      {at:start+span*.86,gaze:[-7,-1] as const,expression:'understood' as const,headTilt:1},
+    ];
+    return [
+      {at:start,gaze:[-5,-4] as const,expression:from,headTilt:-1},
+      {at:start+span*.28,gaze:[-6,-4] as const,expression:from,headTilt:-2},
+      {at:start+span*.72,gaze:(i===0||i===5?[0,0]:[-5,-3]) as readonly [number,number],expression:endFaces[i],headTilt:i===2?-2:1},
+      {at:start+span*.94,gaze:(i===0||i===5?[0,0]:[-5,-3]) as readonly [number,number],expression:endFaces[i],headTilt:i===5?0:1},
+    ];
+  });
+  return defineObserverPerformance({cues,blinks:boundaries.slice(0,6).map((start,i)=>
+    start+(boundaries[i+1]-start)*(i===3?.92:.83))});
+};
