@@ -42,3 +42,64 @@ Keep captions and source references in separate screen-fixed regions. At 432×76
 ## Full-film working cut · November 27, 2026
 
 The six-shot implementation and provisional scene clock live in `src/M1AnthropicFilm.tsx`; `M1FullFilmReview` is registered in `src/m1-film.tsx`. The isolated accepted press scene remains available as `M1PressLedgerReview`. [M1 animation tickets](m1-animation-tickets.json) describe the complete sequence, protected reading regions and observer-only host. Review cue boundaries are configurable and do not claim word alignment. The latest short-sentence audition is retained privately; final take selection, exact word captions and whole-film acceptance remain open. See [render and coverage evidence](../../reviews/m1-full-film.md).
+
+
+## Live production checklist
+
+This is the ONE working M1 checklist, following the [shared template](../../skills/ourbites-production/references/production-checklist.md). Read on resume; update affected rows after each stage/shot change, before rendering and at handoff. Earlier packet sections are historical direction; current implementation and coverage below supersede their pending-reference/old-host wording. DONE means only the named step is evidenced, not human acceptance.
+
+**Owner:** Alex · **Draft/branch:** PR #25 / `codex/m1-full-short` · **Updated:** December 2, 2026
+**Current stage:** integrated draft awaiting media review · **Latest rendered source:** `efa85d3` (workflow/checklist-only integration follows; film/audio unchanged)
+**Latest full cut:** `out/m1-reference-comparison/ourbites-m1-sample-checked-20261202.mp4` locally; [own silent counterpart](../../reviews/media/m1-sample-checked-silent.mp4). 432×768/30fps, 1,103 frames. [Current render/reference evidence](../../reviews/m1-observer-integration-20261202.md).
+
+Statuses: TODO / DOING / DONE / BLOCKED / SKIP. Evidence is existing verified work; this checklist initialization adds no fresh playback or render coverage.
+
+### 1. Before building
+
+| Step | Status | Owner | Evidence / reason / next action |
+| --- | --- | --- | --- |
+| Latest user direction and approved baseline identified | DONE | Alex | Justin confirmed the actual Concept C observer film; Downloads copy is byte-identical to [merged reference](../../reviews/media/concept-c-observer-film.mp4). Preserve observer-only independent graphics, supplied grids, large unboxed captions and music/SFX. Main 1006c00 merged as 0ff6bd8; integrated 5ee727f retained beneath efa85d3. |
+| Actual reference clip inspected; techniques/timecodes chosen | DONE | Alex | Existing [direct comparison](../../reviews/m1-observer-integration-20261202.md): Concept C at 1/5/8/12.3/14.3s, plus supplementary train/collage landmarks. Encoded sampled-frame inspection only; no attentive continuous playback claim. |
+| Script, sourced claims and caveats checked; approval/provisional state recorded | DONE | Alex | [Current manifest](m1-episode.json), Claims and assets above and recorded hook-1 selection. Nine-month financial version retained; no new freshness verification today. Narration take/final alignment still pending below. Historical media-plan H1 candidates are not current production figures. |
+| Shot plan/tickets identify changed state and viewer takeaway | DONE | Alex | Six-shot plan above and [M1 tickets](m1-animation-tickets.json), structurally validated. Human whole-film art acceptance remains open. |
+| Background, authentic-media and character choices made for every shot | DONE | Alex | Per-shot choices/fallbacks below; choosing a fallback does not clear authentic media or close the user-requested asset gap. |
+
+### 2. While building each shot
+
+Each cell separates choice and implementation. Render column records existing sampled evidence; no cell claims continuous playback.
+
+| Shot / owner | Background | Real-world media | Reference / motion | Character role | Rendered check |
+| --- | --- | --- | --- | --- | --- |
+| Hook 0–5.50s / Alex | DONE: supplied red grid → `EditorialGrid`, scene 0 in `src/M1AnthropicFilm.tsx` | BLOCKED: filing-excerpt bytes/rights unreviewed; current original sourced binder/loss figure is visible fallback. See Claims and assets above; Alex prepares specific excerpt for rights review, Justin decides reuse. | DONE: scale variation, binder reveal and financing tab cue → scene 0; DOING: broader authored composition layering still below Concept C target. | DONE: shared Concept C 646px corner crop, concerned→skeptical gaze toward viewer; independent graphic. | DONE for sampled coverage only: efa85d3 full cut 0–5.50s, red rear grid, period-labelled $104.04B binder, source under graphic and corner host; existing integration report. |
+| Financing 5.50–10.68s / Alex | DONE: supplied teal grid → scene 1 | BLOCKED: MD&A excerpt rights/inclusion unreviewed; original tab/slip is current rendered fallback; same owner/action as hook. No authentic photograph/footage rendered. | DONE: tab opens, slip becomes focus with independent world reframe → scene 1; DOING: richer contextual layers not implemented. | DONE: neutral observer looks toward financing slip; no prop contact. | DONE for sampled coverage only: efa85d3 5.50–10.68s, teal grid and original slip; figure/caption clearance sampled, not whole-shot playback. |
+| Revaluation 10.68–16.72s / Alex | DONE: supplied teal grid → scene 2 | BLOCKED: filing excerpt unreviewed; original qualitative markers and sourced charge card are visible fallback. No invented numeric valuation axis. | DONE: independent valuation markers, card turn and matched cut → scene 2 / `m1ChargeApproach`; exact seam regression at 16.72s; DOING: broader composition transformation remains open. | DONE: neutral→concerned reaction, gaze tracks charge independently. | DONE for sampled coverage only: efa85d3 10.68–16.72s, original markers/card; f501/f502 adjacent comparison verifies shared-card footprint/rotation/position across cut. |
+| Accounting 16.72–22.38s / Alex | DONE: supplied teal rear grid; integrated press omits its legacy fill → scene 3 | BLOCKED: authentic statement/cash-flow excerpt unreviewed; original press/ledger and explicit charge-specific cash caveat remain visible fallback. | DONE: separate camera handoff, accepted feed/print/flight/landing and delayed underline → `M1PressLedgerScene`, `m1PressFraming` / shared Slip; no altered accounting mechanism. | DONE: gaze follows paper then cash caveat, concerned→understood; stable corner, no compulsory contact. | DONE for sampled coverage only: efa85d3 16.72–22.38s plus [14.5–23.5s handoff comparison](../../reviews/media/m1-sample-handoff-before-after.mp4). Teal grid, ledger/cash text and source placement sampled; attentive motion/read-time review pending. |
+| Compute 22.38–28.98s / Alex | DONE: supplied electric-blue grid → scene 4 | BLOCKED: authentic company/infrastructure media not selected or cleared; original unbranded server rack is visible fallback. Historical [discovery brief](RESEARCH-BRIEF.md) candidates are unreviewed, not evidence of this expense/event; Alex must nominate specific suitable asset for rights review. | DONE: rack entrance, independently rotating fans, restrained heat and expense-card arrival → scene 4; DOING: authentic contextual layering absent. | DONE: concerned observer reacts to running-cost counterpoint; independent rack. | DONE for sampled coverage only: efa85d3 22.38–28.98s, blue grid, rack and period-labelled $18.81B expense card/source; no real-world photo/video present. |
+| Payoff 28.98–36.75s / Alex | DONE: supplied amber grid → scene 5 | DONE: original binder/relationship diagram chosen for analytic question, not a purported real event. No authentic media claimed; general film asset gap above remains open. | DONE: binder callback, relationship scroll/reveal and reading hold → scene 5; DOING: full reference-level composition variation remains unaccepted. | DONE: skeptical expression and return of gaze to viewer; stable corner. | DONE for sampled coverage only: efa85d3 28.98–36.75s (encoded tail to 36.7667s), amber grid, callback and profit question. Whole-film payoff/readability still needs playback review. |
+
+Source/rights register: current nine-month excerpt candidates and original fallbacks are in Claims and assets above; [media-plan.json](media-plan.json) is historical discovery, not current clearance or selected bytes. No external reference artwork/soundtrack is reused. No user asset requirement is marked SKIP.
+
+### 3. While assembling
+
+| Step | Status | Owner | Evidence / reason / next action |
+| --- | --- | --- | --- |
+| Selected narration/version, permission and playback settings used | DONE | Alex | Existing private selected clone audition/mix retained via approved local generation path, not historical H1 audio. Current settings in shared voice contract; no new generation, pitch or denoising pass here. Final likeness/naturalness listening remains pending. |
+| Scenes retimed to actual narration | DONE | Alex | Current audition boundaries 0/5.50/10.68/16.72/22.38/28.98/36.75s in private props. These are the current audition clock, not a final human-approved master. New narration invalidates timing checks. |
+| Word captions and semantic highlights applied | DOING | Alex / audio QA | 100 local-ASR corrected words drive `WordCaptionOverlay`, about 24 chars/line, 864px max box / 80px type, top 1130 on 1080 canvas. Alignment is unreviewed, not human-verified measured final WAV alignment; final per-word sync and semantic-highlight completeness pending. |
+| Music decision, provenance and ducking implemented | DONE | Alex | [Audio direction](audio-cues.md), [cue data](m1-sound-cues.json), `scripts/build_sound_design.py` and original `public/ourbites-audio/` bed; existing complete mix has speech ducking/fades. Current cut decodes to identical audio to prior integrated cut. Listening/taste acceptance pending. |
+| Purposeful SFX cues/provenance/mix implemented | DONE | Alex | Same cue sheet/build: six sparse original procedural material/event effects in full current mix, not copied reference sound. Actual 1× intelligibility/sync/tails review pending. |
+| Full sequence transitions, focal hierarchy and payoff assembled | DONE | Alex | Complete six-shot cut efa85d3, Concept C performance and matched card seam. Assembly exists; DOING reference-level layering/composition and human effectiveness assessment remain open. |
+
+### 4. Before handing over this draft
+
+| Step | Status | Owner | Evidence / reason / next action |
+| --- | --- | --- | --- |
+| Per-shot rendered checks at phone size, including backgrounds/authentic assets | DOING | Alex / viewer | Existing 432×768 sampled/adjacent-frame evidence covers all six shots, supplied grids and original fallbacks. Authentic assets absent as disclosed above. Complete continuous phone playback and real-time readability review not verified. |
+| Actual 1× playback and listening checked | TODO | Alex / viewer / Justin | No independent attentive continuous playback/listening verified. Existing silent frames/audio parity do not close this row. Review the current full audible cut at 1×, including joins, number reads, voice drift, music/SFX, fades and tails. |
+| Caption sync/clearance, graphic labels and source caveats checked | DOING | Alex / audio QA | Static clearance, numeric/cash caveats and source-under-graphic framing sampled; no detached global source/date footer. Reporting period intentionally stays with financial figure. Final audible word sync and all dynamic overlap coverage remain pending. |
+| Relevant local technical checks run for this change | DONE | Alex | Film efa85d3: TypeScript, mechanism/seam/clock checks, six-ticket validation and complete media decode/audio parity passed; full 98-test suite belongs to 5ee727f baseline. Checklist integration: 9 workspace tests run, 8 passed / 1 environment symlink skip; template inclusion and initially TODO rows covered. Conflict-marker scan and git diff --check pass. Film/runtime unchanged, so no rerender or repeated visual suite. CI on newest head remains unverified. |
+| Human review status and remaining gaps explicitly stated | DONE | Alex | PR #25 stays draft; no final voice/caption/whole-film acceptance, M1 close, M2/M3 unlock, merge or publication. Checklist is not approval. |
+
+**Next owner/action:** Viewer/Justin reviews the current full audible draft. Resolve authentic-asset choices/clearance and the reference composition gap in the ongoing M1 work, without treating this checklist as a completed visual improvement.
+
+**Open gaps:** rights-blocked real media and original fallbacks; richer reference-led layers/composition; final clone likeness and robotic-drift listening; word/semantic caption checks; actual full phone playback/music/SFX review; current-head CI and human integrated-result acceptance. Keep these visible on resume, not silently skipped.
