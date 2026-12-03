@@ -1,0 +1,59 @@
+{
+  "episode": "002 M1",
+  "assets": [
+    {
+      "id": "anthropic-visit-2024",
+      "path": "episodes/002/media/anthropic-visit-2024.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._(54099081629).jpg",
+      "publisher_source": "https://www.flickr.com/photos/dsitgov/54099081629",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854099081629%29.jpg/1280px-Secretary_of_State_Peter_Kyle_visits_Anthropic_in_San_Francisco._%2854099081629%29.jpg",
+      "title": "Secretary of State Peter Kyle visits Anthropic in San Francisco.",
+      "creator": "Alecsandra Dragoi / Department for Science, Innovation and Technology",
+      "event_date": "2024-10-25",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "copyright_notice": "Crown copyright; embedded source metadata additionally cites Open Government Licence v3",
+      "verification": "Publisher Flickr page and its CC BY 2.0 link independently checked; Commons description/EXIF agree on DSIT authorship and event. Not the excluded No10 portrait.",
+      "use": "Hook archival company context only, expressly labelled 2024; no claim that the handshake depicts financing, the 2026 filing or endorsement.",
+      "changes": "CSS crop, animated framing/reveal; source photograph itself unchanged.",
+      "on_screen_credit": "Alecsandra Dragoi / DSIT · Crown © · CC BY 2.0 · crop",
+      "fallback": "Original reported-loss typography on supplied dark amber grid.",
+      "checked_date": "2026-12-03",
+      "sha256": "5afbfb4c731dd10117498e6b9a0a9698be72ea14d827296059170596b5a434eb",
+      "status": "source-and-reuse-terms-verified-for-draft; final human media review pending"
+    },
+    {
+      "id": "nasa-pleiades-2008",
+      "path": "episodes/002/media/nasa-pleiades-2008.jpg",
+      "source_page": "https://commons.wikimedia.org/wiki/File:Pleiades_supercomputer.jpg",
+      "publisher_source": "https://www.nas.nasa.gov/pubs/gallery.html",
+      "historical_publisher_source": "http://www.hec.nasa.gov/news/gallery_images/pleiades.html",
+      "download_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Pleiades_supercomputer.jpg/1280px-Pleiades_supercomputer.jpg",
+      "title": "Pleiades supercomputer",
+      "creator": "Marco Librero / NASA Ames Research Center",
+      "event_date": "2008-10-08",
+      "license": "PD-USGov-NASA; NASA editorial imagery terms",
+      "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "verification": "Commons creator/date/PD designation and current NASA factual/editorial media-use guidance checked. Historical exact gallery URL now redirects to gallery index, disclosed. No identifiable people; incidental equipment marks are not isolated or used as branding.",
+      "use": "Compute beat: illustrative infrastructure, visibly labelled NASA 2008 / not Anthropic. No claim this is Anthropic equipment, modern AI hardware or evidence of its costs.",
+      "changes": "CSS crop, animated framing/reveal; source photograph unchanged.",
+      "on_screen_credit": "Marco Librero / NASA Ames · cropped",
+      "fallback": "Original unbranded server-rack illustration retained in prior cut.",
+      "checked_date": "2026-12-03",
+      "sha256": "82dd9af001f61c8ebfc51bdaa02e2077bf012f5de96d8ccadd1ccd731564df74",
+      "status": "source-and-reuse-terms-verified-for-draft; final human media review pending"
+    }
+  ],
+  "excluded": [
+    {
+      "candidate": "Dario Amodei in 2023 / No10 portrait",
+      "reason": "Commons advertises CC BY 2.0 but original publisher Flickr currently links CC BY-NC-ND 2.0. Not acquired or rendered."
+    },
+    {
+      "candidate": "TechCrunch/Getty portrait and CBS interview",
+      "reason": "Existing unresolved source/permission issues; not acquired or rendered."
+    }
+  ],
+  "human_final_approval": false,
+  "publication_authorized": false
+}

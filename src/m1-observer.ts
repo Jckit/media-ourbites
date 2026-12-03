@@ -1,7 +1,8 @@
+import type {HostPose} from './OurbitesHost';
 import {defineObserverPerformance, type ObserverExpression} from './framework/characters/concept-c-observer';
 
 export const m1ObserverLayout = {
-  width:560, height:560*520/360, left:1080-560+100,
+  width:560, height:560*520/360, left:500,
   faceStrokeScale:.62, cropY:390,
   top:1920-390*560/360, captionTop:1130,
 } as const;
@@ -30,4 +31,21 @@ export const m1ObserverPerformance = (boundaries: readonly number[]) => {
   });
   return defineObserverPerformance({cues,blinks:boundaries.slice(0,6).map((start,i)=>
     start+(boundaries[i+1]-start)*(i===3?.92:.83))});
+};
+
+/** Thought-led arm changes, separate from gaze/expression and never driving a graphic. */
+export const m1BodyAt=(seconds:number,boundaries:readonly number[])=>{
+  m1ObserverPerformance(boundaries);
+  const plans:readonly (readonly [number,HostPose])[][]=[
+    [[0,'neutral'],[.12,'react'],[.46,'think'],[.83,'neutral']],
+    [[0,'neutral'],[.18,'explain'],[.7,'neutral']],
+    [[0,'neutral'],[.28,'react'],[.65,'think']],
+    [[0,'think'],[.22,'neutral'],[.57,'explain'],[.87,'neutral']],
+    [[0,'neutral'],[.08,'react'],[.42,'explain'],[.82,'think']],
+    [[0,'think'],[.46,'explain'],[.78,'neutral']],
+  ];
+  const cues=plans.flatMap((rows,i)=>rows.map(([p,pose])=>({at:boundaries[i]+p*(boundaries[i+1]-boundaries[i]),pose})));
+  let i=0;while(i<cues.length-1&&cues[i+1].at<=seconds)i++;
+  const u=Math.max(0,Math.min(1,(seconds-cues[i].at)/.48));
+  return {pose:cues[i].pose,poseFrom:cues[Math.max(0,i-1)].pose,poseMix:1-Math.pow(1-u,3)};
 };

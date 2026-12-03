@@ -35,7 +35,7 @@ for (const pose of ['neutral','explain','think','point','react']) {
   }
 }
 
-const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES, m1ChargeApproach, m1PressFraming, m1PressInputPose} = loadTsx(fs.readFileSync('src/M1AnthropicFilm.tsx','utf8'),
+const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES, m1ChargeApproach, m1PressFraming, m1PressInputPose, m1FinancingPose} = loadTsx(fs.readFileSync('src/M1AnthropicFilm.tsx','utf8'),
   'M1AnthropicFilm.tsx', {
     './OurbitesHost': {OurbitesHost:newHost},
     '../episodes/002/m1-episode.json': require('../episodes/002/m1-episode.json'),
@@ -162,3 +162,15 @@ assert.ok(dark.includes('color:#FFFEF9'));
 assert.ok(light.includes('color:#142B38'));
 assert.equal(dark.includes('clear'),light.includes('clear'));
 console.log('Passed readable dark-opening caption theme with unchanged words and light default.');
+
+const financing=m1FinancingPose(5.18,5.18), next=m1ChargeApproach(0);
+for(const key of ['x','y','scale','angle'])close(financing[key],next[key]);
+for(let f=0;f<1103;f++) {
+ const body=m1Acting.m1BodyAt(f/30,candidateCues);
+ assert.ok(body.poseMix>=0&&body.poseMix<=1);
+ assert.ok(['neutral','think','react','explain'].includes(body.pose));
+}
+const poseMarkup=renderToStaticMarkup(React.createElement(newC,{pose:'think',poseFrom:'neutral',poseMix:.5,expression:'neutral'}));
+assert.ok(!poseMarkup.includes('NaN'));
+assert.notEqual(poseMarkup,renderToStaticMarkup(React.createElement(newC,{pose:'think',expression:'neutral'})));
+console.log('Passed financing-card match cut and bounded articulated observer poses across the complete clock.');

@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Audio, Img, Easing, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {OurbitesHost} from './OurbitesHost';
 import episode from '../episodes/002/m1-episode.json';
 import {WordCaptionOverlay} from './framework/captions/WordCaptionOverlay';
@@ -8,7 +8,7 @@ import {EditorialGrid, type EditorialGridTone} from './framework/motion/Editoria
 import {scenePalette} from './framework/scene-kit';
 import {OurbitesHostConceptC} from './framework/characters/OurbitesHostConceptC';
 import {observerAt} from './framework/characters/concept-c-observer';
-import {m1ObserverLayout, m1ObserverPerformance} from './m1-observer';
+import {m1ObserverLayout, m1ObserverPerformance, m1BodyAt} from './m1-observer';
 
 const ink = scenePalette.ink;
 const teal = scenePalette.teal;
@@ -180,6 +180,13 @@ const Slip: React.FC<{x: number; y: number; scale?: number; angle?: number; char
     {source && <text y="145" textAnchor="middle" fontSize="22" fill={ink}>SEC S-1/A · MD&amp;A</text>}
   </g>;
 
+/** The notes card arrives in the next shot at the same pose and camera scale. */
+export const m1FinancingPose=(seconds:number,duration:number)=>{
+  const enter=phase(seconds,.1,1.2,arrive),exit=phase(seconds,duration-.95,duration-.15);
+  return {x:800-260*enter,y:1000-60*enter-120*exit,
+    scale:.85+.43*enter-.14*exit,angle:-11*(1-enter)};
+};
+
 type FilmProps = {audioSrc?: string | null; cues?: number[]; captionWords?: WordCaptionCue[]; hostVariant?: 'classic'|'concept-c'};
 
 /** One continuous six-shot working cut. Final voice/caption approval stays separate. */
@@ -198,10 +205,22 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
     1, 1.08-.04*beat(0,2.2), 1.06];
   const zoom = zooms[n];
   const hostPose = n===0 ? (s<2.8?'react':'think') : n===2 && s>2.8 ? 'react' : n===4 ? 'react' : n===5 ? 'think' : 'explain';
-  const tones: EditorialGridTone[] = ['amber','teal','teal','teal','electric-blue','amber'];
+  const tones: EditorialGridTone[] = ['amber','ice-white','violet','teal','electric-blue','amber'];
   const observer=observerAt(t,m1ObserverPerformance(cues));
+  const body=m1BodyAt(t,cues);
   return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
     <EditorialGrid tone={tones[n]} dark={n===0} travel={n===3?p:beat(.15,Math.min(3,shot.duration))}/>
+    {n===0 && <div style={{position:'absolute',inset:0,
+      opacity:phase(s,.55,1.05)*(1-phase(s,3.3,3.8)),transform:`translateX(${-130*phase(s,3.3,3.8)}px)`}}>
+      <div style={{position:'absolute',left:72,top:650,fontSize:23,color:'#BDD2D1',fontWeight:700}}>ARCHIVE · ANTHROPIC VISIT · OCT 2024</div>
+      <div style={{position:'absolute',left:72,top:690,width:936,height:350,overflow:'hidden',
+        clipPath:`inset(0 ${100*(1-phase(s,.55,1.05,arrive))}% 0 0)`}}>
+        <Img src={staticFile('episodes/002/media/anthropic-visit-2024.jpg')}
+          style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 30%',
+            transform:`scale(${1.07-.07*phase(s,.6,3)})`}}/>
+      </div>
+      <div style={{position:'absolute',left:72,top:1053,fontSize:20,color:'#BDD2D1'}}>Alecsandra Dragoi / DSIT · Crown © · CC BY 2.0 · crop</div>
+    </div>}
     <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
       <defs>
         <pattern id="film-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke={ink} strokeWidth="1" opacity=".045"/></pattern>
@@ -233,7 +252,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
       </>}
 
       {n === 1 && <>
-        <g transform={`translate(${-90*(1-phase(s,.08,.8,arrive))} 0)`} opacity={beat(.02,.4)}>
+        <g transform={`translate(${-90*(1-phase(s,.08,.8,arrive))} 0)`} opacity={beat(.02,.4)*(1-beat(shot.duration-.9,shot.duration-.2))}>
           <text x="90" y="500" fontSize="84" fontWeight="900" letterSpacing="-3">FINANCING</text>
           <text x="95" y="590" fontSize="58" fill={teal} fontFamily="Georgia,serif" fontStyle="italic"
             opacity={beat(.55,1)}>tied to company value.</text>
@@ -242,8 +261,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
           strokeDashoffset={845*(1-phase(s,.65,1.3,arrive))}/>
         <path d="M170 1000C110 790 300 700 420 815" fill="none" stroke={teal} strokeWidth="5"
           strokeDasharray="8 14" opacity={.35*beat(.8,1.4)}/>
-        <Slip x={800-260*phase(s,.1,1.2,arrive)} y={1000-60*phase(s,.1,1.2,arrive)}
-          scale={.85+.43*phase(s,.1,1.2,arrive)} angle={-11*(1-phase(s,.1,1.2,arrive))}/>
+        <Slip {...m1FinancingPose(s,shot.duration)}/>
       </>}
 
       {n === 2 && <>
@@ -260,34 +278,6 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <text x="100" y="1040" fontSize="26" fill={teal}>Direction only · no scale</text>
         </g>
         <Slip {...m1ChargeApproach(s)} charged={s>=2.8}/>
-      </>}
-
-      {n === 4 && <>
-        <g transform={`translate(${100*(1-beat(0,.6))} 0)`}>
-          <path d="M110 570L625 510L780 620V1220L265 1280L110 1170Z" fill="#B9C6BF" stroke={ink} strokeWidth="5"/>
-          <path d="M265 680L780 620V1220L265 1280Z" fill="#293E48" stroke={ink} strokeWidth="5"/>
-          {[0,1,2,3,4,5].map(i=><g key={i} transform={`translate(290 ${720+i*80})`}>
-            <path d="M0 0L455 -50V-5L0 45Z" fill="#607A7C" stroke={ink} strokeWidth="2"/>
-            <path d="M25 13L325 -20" stroke="#172C36" strokeWidth="10"/>
-            <circle cx="400" cy="-12" r="7" fill={i%2 ? '#B8DDCB' : '#D79561'}/>
-          </g>)}
-          {[0,1,2].map(i=><g key={'fan-'+i} transform={`translate(670 ${755+i*130}) skewY(-6)`}>
-            <circle r="43" fill="#18313B" stroke="#A2B6AC" strokeWidth="3"/>
-            <g transform={`rotate(${s*150+i*40})`}>
-              {[0,120,240].map(angle=><path key={angle} d="M0 0Q-25 -38 4 -34Q25 -22 8 0Z"
-                transform={`rotate(${angle})`} fill="#789C98"/>)}
-            </g>
-            <circle r="7" fill="#BACFC1"/>
-          </g>)}
-        </g>
-        {[0,1,2].map(i=><path key={i} d={`M${300+i*145} 570q-35 -50 0 -100t0 -100`} fill="none" stroke={orange} strokeWidth="7" opacity={.18*beat(.5,1.2)} transform={`translate(0 ${-14*Math.sin(s*2+i)})`}/>)}
-        <g opacity={beat(.9,1.3)} transform={`translate(${150*(1-beat(.9,1.9))} ${-160*(1-beat(.9,1.9))}) rotate(${-5*(1-beat(.9,1.9))} 380 1110)`}>
-          <rect x="95" y="1000" width="575" height="225" fill="#FFFEF9" stroke={orange} strokeWidth="4"/>
-          <text x="130" y="1055" fontSize="27" fontWeight="800">COMPUTE + INFRASTRUCTURE</text>
-          <text x="130" y="1155" fontSize="94" fontWeight="900" fill={orange}>$18.81B</text>
-          <text x="130" y="1195" fontSize="24">Expense · same nine-month period</text>
-          <text x="130" y="1262" fontSize="22" fill={ink} opacity={beat(1.7,1.9)}>SEC S-1/A · p. 27</text>
-        </g>
       </>}
 
       {n === 5 && <>
@@ -308,11 +298,32 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
       </g>
     </svg>
 
+    {n===4 && <>
+      <div style={{position:'absolute',left:72,top:190,fontSize:37,fontWeight:900,letterSpacing:1,
+        transform:`translateY(${35*(1-phase(s,0,.5,arrive))}px)`}}>COMPUTE + INFRASTRUCTURE</div>
+      <div style={{position:'absolute',left:72,top:280,width:936,height:670,overflow:'hidden',
+        clipPath:`inset(${100*(1-phase(s,.05,.7,arrive))}% 0 0 0)`,
+        transform:`perspective(1800px) rotateY(${-4*(1-phase(s,.1,1))}deg)`}}>
+        <Img src={staticFile('episodes/002/media/nasa-pleiades-2008.jpg')}
+          style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'60% 50%',
+            transform:`scale(${1.12-.12*phase(s,0,3.7)}) translateX(${-16*phase(s,0,3.7)}px)`}}/>
+      </div>
+      <div style={{position:'absolute',left:108,top:650,width:754,padding:'20px 30px',boxSizing:'border-box',
+        background:'#FFFEF9',border:`3px solid ${orange}`,boxShadow:'12px 16px 0 #142B3826',
+        opacity:phase(s,.9,1.3),transform:`translate(${140*(1-phase(s,.9,1.9,arrive))}px, ${150*(1-phase(s,.9,1.9,arrive))}px) rotate(${-4*(1-phase(s,.9,1.9,arrive))}deg)`}}>
+        <div style={{fontSize:29,fontWeight:800}}>NINE-MONTH EXPENSE</div>
+        <div style={{fontSize:120,fontWeight:900,color:orange,letterSpacing:-5}}>$18.81B</div>
+        <div style={{fontSize:25}}>Compute + infrastructure · Sep 30, 2026</div>
+      </div>
+      <div style={{position:'absolute',left:108,top:940,fontSize:22,fontWeight:700,background:'#FFFEF9',padding:'6px 12px',opacity:phase(s,1.7,1.9)}}>SEC S-1/A · p. 27</div>
+      <div style={{position:'absolute',left:72,top:1000,fontSize:23,fontWeight:700}}>Illustrative infrastructure · NASA, 2008 · not Anthropic</div>
+      <div style={{position:'absolute',left:72,top:1034,fontSize:21}}>Photo: Marco Librero / NASA Ames · cropped</div>
+    </>}
     {n===3 && <div style={{position:'absolute',inset:0,transform:'translateY(-300px)'}}>
       <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/>
     </div>}
     {hostVariant==='concept-c' ? <div style={{position:'absolute',left:m1ObserverLayout.left,top:m1ObserverLayout.top,width:m1ObserverLayout.width}}>
-      <OurbitesHostConceptC width={m1ObserverLayout.width} height={m1ObserverLayout.height} faceStrokeScale={m1ObserverLayout.faceStrokeScale} pose="neutral" {...observer}/>
+      <OurbitesHostConceptC width={m1ObserverLayout.width} height={m1ObserverLayout.height} faceStrokeScale={m1ObserverLayout.faceStrokeScale} gestureStyle="observer" {...body} {...observer}/>
     </div> : <div style={{position:'absolute',left:620,top:1420,width:440}}>
       <OurbitesHost width={440} height={440*520/360} pose={hostPose}
         gazeX={(n===0 && s>=2.8)||(n===5 && p>.7)?0:-6} gazeY={n===5 && p>.7?0:-8}

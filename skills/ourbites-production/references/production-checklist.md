@@ -42,6 +42,9 @@ affected cells when code, assets or direction changes; recheck invalidated evide
   and required attribution in the existing register. Unavailable/uncleared media
   stays `BLOCKED`; name the rendered fallback and the gap. A found URL is not use
   permission, and a researched asset is not an implemented asset.
+  A fallback keeps a draft runnable; it does not fulfil an explicit request for
+  real-life assets. Investigate a source/terms-verified alternative before spending
+  another pass on cosmetic changes while that requested production gap remains open.
 - **Motion/reference:** identify the implemented object action, transition or
   timing choice. Copying a palette/character alone does not apply animation style.
 - **Character:** keep the selected identity; check whether the appearance adds
@@ -65,6 +68,7 @@ affected cells when code, assets or direction changes; recheck invalidated evide
 | Step | Status | Owner | Evidence / reason / next action |
 | --- | --- | --- | --- |
 | Per-shot rendered checks completed at phone size, including backgrounds and authentic assets | TODO | — | Link current render; cover opening, explanation, transitions and payoff |
+| Meaningful context/framing/pose changes match the brief; holds have a reading purpose | TODO | — | Check actual progression, not a movement quota or an invented retention score |
 | Actual 1× playback and listening checked | TODO | — | Record separate coverage; sampled stills cannot complete this row |
 | Caption sync/clearance, graphic labels and source caveats checked | TODO | — | — |
 | Relevant technical checks run on current revision | TODO | — | — |

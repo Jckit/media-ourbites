@@ -20,12 +20,12 @@
         "id": "reported-loss-figure",
         "kind": "Sourced editorial financial typography",
         "start_state": "Dark supplied amber grid with masked number entry",
-        "action": "Masked staggered number reveal, independent underline and late financing tab arrival; retain period/source under figure.",
+        "action": "Exact loss reveal with independent archival-company photo crop/reveal (.55–1.05s), small visible 2024 archive/date and credit. Photo exits3.3–3.8s before financing-tab takeover; no claim photo depicts the financing or2026 filing.",
         "end_state": "Readable period/source below loss figure; financing tab leads the next beat"
       },
       "layers": {
-        "background": "Supplied amber EditorialGrid in dark mode, with a scene-owned separate rear-plane timing.",
-        "midground": "Independent number mask, period/source, underline and financing-tab arrivals",
+        "background": "Dark amber grid plus independently revealed 2024 archival Anthropic visit photo",
+        "midground": "Genuine 2024 photo from verified DSIT CC BY2.0 source, separate financial typography and small direct credits; source registry public/episodes/002/media/provenance.json",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
@@ -34,18 +34,18 @@
           540,
           820
         ],
-        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
+          500,
           1313.3333333333335
         ],
         "gaze_target": "reported-loss-binder",
-        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
-        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
       },
       "motion": {
         "spatial_path": [
@@ -105,11 +105,11 @@
         "id": "financing-note",
         "kind": "Original illustrative business prop",
         "start_state": "Financing tab at the lower report edge",
-        "action": "Editorial financing heading arrives first; a separate italic value qualifier and rule follow, then the notes slip settles independently at reading scale.",
+        "action": "Heading/slip settle, then notes card moves to the next shot matching x/y/scale/rotation; header clears on the same handoff rather than cutting between stationary panels.",
         "end_state": "Slip settles at 540,820"
       },
       "layers": {
-        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
+        "background": "Supplied ice-white grid; notes-card match-cut stage",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
@@ -119,18 +119,18 @@
           540,
           820
         ],
-        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
+          500,
           1313.3333333333335
         ],
         "gaze_target": "financing-note",
-        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
-        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
       },
       "motion": {
         "spatial_path": [
@@ -194,7 +194,7 @@
         "end_state": "Charge slip arrives at the press inlet"
       },
       "layers": {
-        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
+        "background": "Supplied violet grid; directional value sweeps",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
@@ -204,18 +204,18 @@
           540,
           820
         ],
-        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
+          500,
           1313.3333333333335
         ],
         "gaze_target": "financing-note",
-        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
-        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
       },
       "motion": {
         "spatial_path": [
@@ -281,7 +281,7 @@
         "end_state": "Charge settles in ledger; separate cash caveat holds"
       },
       "layers": {
-        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
+        "background": "Supplied teal grid; accepted press and receiving ledger",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
@@ -291,18 +291,18 @@
           540,
           820
         ],
-        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
+          500,
           1313.3333333333335
         ],
         "gaze_target": "financing-note",
-        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
-        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
       },
       "motion": {
         "spatial_path": [
@@ -359,15 +359,15 @@
       "visual_thesis": "Cut to an original server rack; reveal operating expense over the rack.",
       "takeaway": "The accounting explanation does not erase operating expense.",
       "hero": {
-        "id": "server-expense",
-        "kind": "Original illustrative business prop",
-        "start_state": "Server rack in depth",
-        "action": "Server arrival precedes expense label; restrained heat paths",
-        "end_state": "Expense label settles; heat is metaphor only"
+        "id": "compute-photo-and-expense",
+        "kind": "Genuine infrastructure photograph plus sourced financial graphic",
+        "start_state": "Revealed NASA Pleiades photo, illustrative not Anthropic",
+        "action": "Photo framing settles while the actual expense card enters on a separate .9–1.9s cue; small expense source and separate photo origin remain visible",
+        "end_state": "Readable $18.81B expense over the real infrastructure example, labelled2008/not Anthropic"
       },
       "layers": {
-        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
-        "midground": "Hero prop, shallow depth and its cast shadow",
+        "background": "Supplied electric-blue grid plus genuine NASA Pleiades infrastructure photograph, labelled illustrative/not Anthropic",
+        "midground": "public/episodes/002/media/nasa-pleiades-2008.jpg, registry provenance; exact expense card remains separate from illustrative photo.",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
@@ -376,18 +376,18 @@
           540,
           820
         ],
-        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
+          500,
           1313.3333333333335
         ],
         "gaze_target": "server-expense",
-        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
-        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
       },
       "motion": {
         "spatial_path": [
@@ -452,7 +452,7 @@
         "end_state": "Settled large lasting-profit question, no repeated binder container"
       },
       "layers": {
-        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
+        "background": "Supplied amber grid; relationship-to-profit-question composition",
         "midground": "Hero prop, shallow depth and its cast shadow",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
@@ -462,18 +462,18 @@
           540,
           820
         ],
-        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          620,
+          500,
           1313.3333333333335
         ],
         "gaze_target": "reported-loss-binder",
-        "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
-        "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
       },
       "motion": {
         "spatial_path": [

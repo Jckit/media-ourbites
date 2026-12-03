@@ -16,6 +16,9 @@ import {observerFaceAt,type ObserverExpression} from './concept-c-observer';
  */
 export type EditorialHostConceptProps = {
   pose?: HostPose;
+  poseFrom?: HostPose;
+  poseMix?: number;
+  gestureStyle?: 'original'|'observer';
   /** Optional optical weight for larger editorial crops; defaults preserve existing art. */
   faceStrokeScale?: number;
   width?: number;
@@ -75,6 +78,22 @@ const armPlan:Record<HostPose,ArmPlan>={
     right:'M243 276 Q273 257 315 225',
     leftHand:{x:78,y:265},rightHand:{x:315,y:225},leftAngle:-12,rightAngle:20,
   },
+};
+
+const observerArmPlan:Record<HostPose,ArmPlan>={...armPlan,
+  think:{...armPlan.think,left:'M117 276 Q119 270 167 237',leftHand:{x:167,y:237},leftAngle:3},
+};
+
+const blendArmPlan=(from:ArmPlan,to:ArmPlan,p:number):ArmPlan=>{
+  const path=(a:string,b:string)=>{
+    const numbers=a.match(/-?\d+(?:\.\d+)?/g)!.map(Number);
+    let i=0;
+    return b.replace(/-?\d+(?:\.\d+)?/g,n=>String(mix(numbers[i++],Number(n),p)));
+  };
+  return {left:path(from.left,to.left),right:path(from.right,to.right),
+    leftHand:{x:mix(from.leftHand.x,to.leftHand.x,p),y:mix(from.leftHand.y,to.leftHand.y,p)},
+    rightHand:{x:mix(from.rightHand.x,to.rightHand.x,p),y:mix(from.rightHand.y,to.rightHand.y,p)},
+    leftAngle:mix(from.leftAngle,to.leftAngle,p),rightAngle:mix(from.rightAngle,to.rightAngle,p)};
 };
 
 /** A quiet ink/teal cuff break at the end of an actual arm stroke.
@@ -209,11 +228,12 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
 };
 
 export const OurbitesHostConceptC:React.FC<EditorialHostConceptProps>=({
-  pose='neutral',width=330,height=477,gazeX=0,gazeY=0,
+  pose='neutral',poseFrom,poseMix=1,gestureStyle='original',width=330,height=477,gazeX=0,gazeY=0,
   pointProgress=1,insight=1,blink=0,headTilt=0,pointTarget,
   expression,expressionFrom,expressionMix,faceStrokeScale=1,
 })=>{
-  const a=armPlan[pose];
+  const plans=gestureStyle==='observer'?observerArmPlan:armPlan;
+  const a=poseFrom&&poseMix<1?blendArmPlan(plans[poseFrom],plans[pose],clamp01(poseMix)):plans[pose];
   const p=clamp01(pointProgress);
   const isPoint=pose==='point';
   // Candidate scene points supply one SVG-space target. The tip follows a

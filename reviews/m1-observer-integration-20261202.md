@@ -113,3 +113,39 @@ Latest full audible film stays local: `out/m1-concept-c-revision-20261203/ourbit
 Inspected the actual encoded six-shot comparison, individual opening/revaluation/presenter frames, and adjacent f501/f502 across the press cut. Confirmed dark-caption contrast, visible qualifier, retained card pose, lighter face and original fallback assets. This is sampled/adjacent-frame coverage, not attentive continuous 1× animation/listening. No independent new style score or claim of matching the reference in full. Authentic assets, richer contextual staging, dynamic reading load and the user's integrated creative decision remain open.
 
 Validation: TypeScript, all accepted press-pose/clock/caption-layout checks, camera-aware seam match, original-host parity, default Concept C markup parity, optional lighter-face regression, dark/light caption-theme check, observer timing/rig tests, six-ticket validation and git diff --check pass. No unrelated full Python suite repetition; earlier suite results retain their original revision attribution. Current-head CI must run after push; 69d7cb6's three successful workflows are baseline evidence, not this new head's result. The single live checklist is updated in the existing M1 director handoff. PR #25 stays draft; no merge/publication or milestone acceptance.
+
+
+## December 3 · real-life assets, visual context and actual pose changes
+
+Justin says9ba3366 is better but too little happens and asks where the real-life assets/background/pose changes are, since the production checklist already covers them. The requirement did exist; previous BLOCKED rows/fallbacks were an incomplete production outcome, not fulfilment. This pass resolves concrete source candidates instead of treating a written asset choice as delivered media. It does not claim that adding motion proves higher retention.
+
+### New actual film content
+
+- **Hook, .55–3.8s:** real archival photograph from the October25,2024 visit to Anthropic. Independently revealed/cropped image beneath the current loss figure, explicit ARCHIVE/2024 label and direct credit. It is company context, not footage of the financing,2026 filing or an implied endorsement. Its framing/exit has its own timing before the financing tab arrives.
+- **Financing/value handoff,10.68s:** notes card now moves to a matching x/y/scale/rotation in the next shot, while the heading clears. The prior charge-card/press handoff at16.72s remains unchanged.
+- **Compute,22.38–28.98s:** genuine NASA Pleiades2008 infrastructure photograph replaces the all-illustrated server scene. Separate photographic reveal/reframe and expense-card arrival on the existing cue. The $18.81B source/period stays with the financial figure; the photo separately says illustrative/NASA2008/not Anthropic, with creator credit. It is not evidence that Anthropic uses these machines or a visualization of its actual facilities.
+- **Background progression:** supplied dark amber → ice-white → violet → teal → electric-blue photo stage → amber payoff. Rear plane, image framing and main graphics remain separately authored; no random colour pulse or automatic movement quota.
+- **Presenter:** meaningful neutral/react/think/explain arm changes over authored .48s transitions, independently of gaze/head/face and all graphics. Stable lower-right560px proportional crop, lighter facial strokes retained. The corrected x500 anchor contains the open hand. Opt-in observer thinking wrist sits under the mouth; first-render eye occlusion is corrected. No idle gesture loop, physical graphic operation or character redesign. Existing callers retain the original pose markup.
+
+### Source and reuse verification
+
+Selected files, byte hashes, source/date/creator, verified terms and intended use are in [episode asset registry](../public/episodes/002/media/provenance.json), with [complete credits](../public/episodes/002/media/README.md). Historical discovery remains in the episode media plan; it points to this selected registry instead of becoming another parallel packet.
+
+The Anthropic visit photo was checked on both its Commons description and the actual [DSIT publisher page](https://www.flickr.com/photos/dsitgov/54099081629), whose licence link resolves to [CC BY2.0](https://creativecommons.org/licenses/by/2.0/). Creator: Alecsandra Dragoi/DSIT; Crown copyright. Source EXIF also identifies Open Government Licence. Cropping/reframing is disclosed, full source/title/license are retained, and shortened credit is directly under the image.
+
+The [Pleiades image description](https://commons.wikimedia.org/wiki/File:Pleiades_supercomputer.jpg) identifies Marco Librero/NASA Ames, October8,2008 and PD-USGov-NASA. [Current NASA editorial media guidance](https://www.nasa.gov/nasa-brand-center/images-and-media/) was independently checked. The historical exact gallery link now redirects to a gallery index; that limitation is recorded. NASA imagery is used as factual illustrative context, not promotional branding or implied endorsement. No identifiable people occur in that image.
+
+A different No10 Dario2023 portrait was **excluded**: Commons advertises CC BY2.0 but its [original publisher](https://www.flickr.com/photos/49707497@N06/52922227897/) currently links to CC BY-NC-ND2.0. Neither that image nor the older Getty/TechCrunch/CBS candidates is in the render. No paid acquisition, fabricated authentic image or unverified broadcast excerpt.
+
+Source/terms verification supports this draft; it does not invent human final rights/context approval or authorize publication. The complete credits travel with the local cut as MEDIA-CREDITS.md and are embedded as MP4 comment metadata, including source/license links and transformations.
+
+### Reviewable output and coverage
+
+- [Full revised silent film](media/m1-real-media-20261203-silent.mp4).
+- [Whole-film comparison: left9ba3366 / right real-media and pose revision](media/m1-real-media-20261203-before-after.mp4).
+- [15 actual encoded samples](media/m1-real-media-20261203-shots.png), at1.4/2.8/4.2/7.5/10.6/12.5/15/18.5/21/23/25.5/27.5/30/33.5/35s.
+- Full audible cut local in Alex chat: `out/m1-real-media-20261203/ourbites-m1-real-media-20261203.mp4`.
+
+Actual checked export:432×768/30fps,1,103frames,36.766s. Complete decode and decoded full-audio equality with9ba3366 pass: no narration/music/SFX, word timings, current nine-month figures/cash caveats or accepted press geometry changed. Private audio/props/hashes remain local. Inspected the15 encoded frames, individual archive/compute/presenter checks, adjacent10.67/10.70s card handoff and16.70/16.73s press handoff. Confirmed real image inclusion, small local credits/context labels, financial source placement, lighter face, contained hand gestures and retained card seams. Coverage remains sampled/adjacent frames; attentive continuous1x playback/listening, final caption sync, human image/context/style acceptance and audience retention data are not claimed.
+
+Passed local TypeScript, accepted graphics/clock/caption/seam tests, default Concept C markup parity, lighter-face/dark-caption checks, new financing match and bounded body-pose clock checks, observer/rig tests, six-ticket validation and diff check. Shared checklist gains an explicit progression row and says a fallback cannot fulfil a requested real-life-asset requirement; new episode workspace tests pass8/skip1. Existing ONE live checklist is updated by actual rendered inclusion. No unrelated full Python suite repetition. New-head CI remains to run after push; all older CI belongs to its stated revision. Keep PR25 draft; no merge/publication or M2/M3 unlock.
