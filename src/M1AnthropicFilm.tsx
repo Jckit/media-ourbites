@@ -180,17 +180,6 @@ const Slip: React.FC<{x: number; y: number; scale?: number; angle?: number; char
     {source && <text y="145" textAnchor="middle" fontSize="22" fill={ink}>SEC S-1/A · MD&amp;A</text>}
   </g>;
 
-const Binder: React.FC<{children: React.ReactNode; angle?: number; source?: boolean}> = ({children, angle = 0, source = true}) =>
-  <g transform={`rotate(${angle} 540 820)`}>
-    <path d="M100 440L950 420L980 1250L130 1280Z" fill={ink} opacity=".12" transform="translate(14 18)"/>
-    <path d="M100 440L950 420L980 1250L130 1280Z" fill="#D5DCCE" stroke={ink} strokeWidth="5"/>
-    <rect x="157" y="465" width="755" height="730" rx="7" fill="#FFFEF9" stroke={ink} strokeWidth="3"/>
-    <path d="M187 465V1195" stroke={ink} strokeWidth="14"/>
-    {[560, 810, 1060].map(y => <ellipse key={y} cx="187" cy={y} rx="33" ry="14" fill="none" stroke="#91A69F" strokeWidth="10"/>)}
-    {children}
-    {source && <text x="250" y="1320" fontSize="22" fill={ink}>SEC S-1/A · p. 27 + MD&amp;A</text>}
-  </g>;
-
 type FilmProps = {audioSrc?: string | null; cues?: number[]; captionWords?: WordCaptionCue[]; hostVariant?: 'classic'|'concept-c'};
 
 /** One continuous six-shot working cut. Final voice/caption approval stays separate. */
@@ -209,54 +198,66 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
     1, 1.08-.04*beat(0,2.2), 1.06];
   const zoom = zooms[n];
   const hostPose = n===0 ? (s<2.8?'react':'think') : n===2 && s>2.8 ? 'react' : n===4 ? 'react' : n===5 ? 'think' : 'explain';
-  const tones: EditorialGridTone[] = ['red','teal','teal','teal','electric-blue','amber'];
+  const tones: EditorialGridTone[] = ['amber','teal','teal','teal','electric-blue','amber'];
   const observer=observerAt(t,m1ObserverPerformance(cues));
   return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
-    <EditorialGrid tone={tones[n]} travel={t/cues[6]}/>
+    <EditorialGrid tone={tones[n]} dark={n===0} travel={n===3?p:beat(.15,Math.min(3,shot.duration))}/>
     <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
       <defs>
         <pattern id="film-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke={ink} strokeWidth="1" opacity=".045"/></pattern>
         <clipPath id="film-page"><rect x="215" y="480" width="680" height="690"/></clipPath>
       </defs>
-      <path d="M0 1050L1080 1020V1080H0Z" fill="#D7DCD0"/>
+
       <g transform={`translate(540 540) scale(${zoom}) translate(-540 -800)`}>
 
-      {n === 0 && <g transform={`translate(${(1-beat(0,.7))*-25} ${(1-beat(0,.7))*50})`}>
-        <Binder angle={-2 + 2*beat(0,.8)}>
-          <text x="250" y="560" fontSize="31" fontWeight="800">REPORTED NET LOSS</text>
-          <g transform={`translate(250 720) scale(${1+.04*beat(.15,1.5)})`}>
-            <text fontSize="110" fontWeight="900" fill={orange}>$104.04B</text>
-          </g>
-          <path d="M250 770H850" stroke={ink} strokeWidth="4"/>
-          <text x="250" y="825" fontSize="31">9 MONTHS · SEP 30, 2026</text>
-          <g opacity={beat(1.6,2.1)} transform={`translate(0 ${(1-beat(1.6,2.1))*20})`}>
-            <path d="M250 950Q500 925 820 955" fill="none" stroke={teal} strokeWidth="8"/>
-            <text x="250" y="1010" fontSize="43" fontWeight="800">Where did it go?</text>
-          </g>
-        </Binder>
-        <g transform={`translate(${900-160*beat(3.4,4.4)} 900)`}><rect width="160" height="110" fill={teal}/><text x="80" y="65" textAnchor="middle" fontSize="24" fontWeight="800" fill={cream}>FINANCING</text></g>
-      </g>}
+      {n === 0 && <>
+        <defs><clipPath id="m1-hook-type"><rect x="70" y="400" width="940" height="380"/></clipPath></defs>
+        <g clipPath="url(#m1-hook-type)">
+          <text x="90" y="515" fill="#BDD2D1" fontSize="39" fontWeight="800" letterSpacing="2"
+            transform={`translate(0 ${55*(1-beat(.08,.5))})`} opacity={beat(.08,.5)}>REPORTED NET LOSS</text>
+          <text x="78" y="700" fill="#FFFEF9" fontSize="164" fontWeight="900" letterSpacing="-8"
+            transform={`translate(0 ${180*(1-phase(s,.28,.98,arrive))})`}>$104.04B</text>
+        </g>
+        <text x="90" y="790" fill="#BDD2D1" fontSize="27">9 MONTHS · SEP 30, 2026</text>
+        <path d="M90 830H925" stroke="#445552" strokeWidth="6"/>
+        <path d="M90 830H925" stroke={orange} strokeWidth="9" strokeDasharray={835}
+          strokeDashoffset={835*(1-phase(s,1.05,1.9,arrive))}/>
+        <text x="90" y="885" fill="#BDD2D1" fontSize="23">SEC S-1/A · p. 27</text>
+        <g transform={`translate(${165*(1-beat(3.55,4.35))} ${50*(1-beat(3.55,4.35))})`}
+          opacity={beat(3.55,4.1)}>
+          <path d="M120 1000H900V1160H120Z" fill="#3A4C48"/>
+          <path d="M120 1000H900V1160H120Z" fill="none" stroke="#A2B6AC" strokeWidth="3"/>
+          <text x="165" y="1090" fill="#FFFEF9" fontSize="53" fontWeight="800">FINANCING</text>
+          <path d="M745 1080H840M815 1055L840 1080L815 1105" stroke="#AAD2C8" strokeWidth="7" fill="none"/>
+        </g>
+      </>}
 
       {n === 1 && <>
-        <g transform={`translate(${-310*beat(.1,1.2)} ${90*beat(.1,1.2)}) rotate(${-8*beat(.1,1.2)} 500 850)`}>
-          <Binder source={false}><text x="250" y="600" fontSize="39" fontWeight="800">FINANCING</text><path d="M250 680H820M250 760H820M250 840H820" stroke={ink} opacity=".15" strokeWidth="18"/></Binder>
+        <g transform={`translate(${-90*(1-phase(s,.08,.8,arrive))} 0)`} opacity={beat(.02,.4)}>
+          <text x="90" y="500" fontSize="84" fontWeight="900" letterSpacing="-3">FINANCING</text>
+          <text x="95" y="590" fontSize="58" fill={teal} fontFamily="Georgia,serif" fontStyle="italic"
+            opacity={beat(.55,1)}>tied to company value.</text>
         </g>
-        <path d="M180 1120Q380 1260 660 970" fill="none" stroke={teal} strokeWidth="5" strokeDasharray="12 14" opacity={.5*beat(.3,1)}/>
-        <Slip x={820-280*beat(.1,1.4)} y={955-135*beat(.1,1.4)} scale={.82+.32*beat(.1,1.4)} angle={-8*(1-beat(.1,1.4))}/>
-        <g opacity={beat(1.8,2.3)}><text x="160" y="540" fontSize="34" fontWeight="800" fill={teal}>Tied to company value</text><path d="M180 580H820" stroke={teal} strokeWidth="4"/></g>
+        <path d="M100 640H945" stroke={teal} strokeWidth="6" strokeDasharray={845}
+          strokeDashoffset={845*(1-phase(s,.65,1.3,arrive))}/>
+        <path d="M170 1000C110 790 300 700 420 815" fill="none" stroke={teal} strokeWidth="5"
+          strokeDasharray="8 14" opacity={.35*beat(.8,1.4)}/>
+        <Slip x={800-260*phase(s,.1,1.2,arrive)} y={1000-60*phase(s,.1,1.2,arrive)}
+          scale={.85+.43*phase(s,.1,1.2,arrive)} angle={-11*(1-phase(s,.1,1.2,arrive))}/>
       </>}
 
       {n === 2 && <>
         <g opacity={beat(.2,.7)*(1-beat(4.1,5.3))}>
         <text x="100" y="500" fontSize="32" fontWeight="800">COMPANY VALUE</text>
         <text x="590" y="500" fontSize="32" fontWeight="800">NOTE FAIR VALUE</text>
-        <path d="M180 970V580M720 970V580" stroke={ink} strokeWidth="4" opacity=".25"/>
-        <path d={`M180 970V${900-260*beat(.2,1.8)}`} stroke={teal} strokeWidth="32"/>
-        <path d={`M720 970V${900-260*beat(.9,2.5)}`} stroke={orange} strokeWidth="32"/>
-        <circle cx="180" cy={900-260*beat(.2,1.8)} r="24" fill={teal}/>
-        <circle cx="720" cy={900-260*beat(.9,2.5)} r="24" fill={orange}/>
-        <path d="M275 740C400 590 490 590 625 650" fill="none" stroke={ink} strokeWidth="5" strokeDasharray="10 12" opacity={beat(.8,1.3)}/>
-        <text x="100" y="1100" fontSize="31" fill={teal}>Direction only · no scale</text>
+        <path d="M100 990H940M100 800H940M100 610H940" stroke={ink} strokeWidth="3" strokeDasharray="10 16" opacity=".1"/>
+        <path d="M150 970C250 950 290 680 460 615" fill="none" stroke={teal} strokeWidth="16"
+          strokeLinecap="round" strokeDasharray={560} strokeDashoffset={560*(1-phase(s,.2,1.8,arrive))}/>
+        <path d="M590 970C690 950 730 680 900 615" fill="none" stroke={orange} strokeWidth="16"
+          strokeLinecap="round" strokeDasharray={560} strokeDashoffset={560*(1-phase(s,.9,2.5,arrive))}/>
+        <path d="M500 640L550 640M532 622L550 640L532 658" fill="none" stroke={ink} strokeWidth="5"
+          opacity={beat(1,1.5)}/>
+        <text x="100" y="1040" fontSize="26" fill={teal}>Direction only · no scale</text>
         </g>
         <Slip {...m1ChargeApproach(s)} charged={s>=2.8}/>
       </>}
@@ -289,21 +290,21 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         </g>
       </>}
 
-      {n === 5 && <Binder angle={2*(1-beat(0,.7))}>
-        <g clipPath="url(#film-page)">
-          <g transform={`translate(0 ${-280*beat(1.5,2.8)})`}>
-            <text x="250" y="595" fontSize="32" fontWeight="800">COMPANY VALUE ↑</text>
-            <path d="M540 635V730M520 705L540 730L560 705" stroke={teal} strokeWidth="6" fill="none"/>
-            <text x="250" y="805" fontSize="32" fontWeight="800">REPORTED EARNINGS ↓</text>
-            <path d="M250 865H850" stroke={ink} opacity=".2" strokeWidth="3"/>
-            <g opacity={beat(2,2.8)}>
-              <text x="250" y="1065" fontSize="82" fontWeight="900" fill={teal}>LASTING</text>
-              <text x="250" y="1155" fontSize="82" fontWeight="900" fill={teal}>PROFIT?</text>
-              <path d="M250 1185H760" stroke={orange} strokeWidth="8"/>
-            </g>
-          </g>
+      {n === 5 && <>
+        <g opacity={1-beat(2.5,3.2)} transform={`translate(${-80*(1-phase(s,0,.7,arrive))} 0)`}>
+          <text x="95" y="520" fontSize="62" fontWeight="900">COMPANY VALUE ↑</text>
+          <path d="M110 580H910" stroke={teal} strokeWidth="6" strokeDasharray={800}
+            strokeDashoffset={800*(1-beat(.2,.8))}/>
+          <text x="95" y="700" fontSize="57" fontWeight="900" fill={orange}>REPORTED EARNINGS ↓</text>
+          <text x="100" y="780" fontSize="24">SEC S-1/A · MD&amp;A · fair-value change</text>
         </g>
-      </Binder>}
+        <g opacity={beat(2.55,3.1)} transform={`translate(0 ${95*(1-phase(s,2.55,3.5,arrive))})`}>
+          <text x="95" y="650" fontSize="94" fontWeight="900" letterSpacing="-3">LASTING</text>
+          <text x="90" y="820" fontSize="145" fill={teal} fontFamily="Georgia,serif" fontStyle="italic">profit?</text>
+          <path d="M100 880H700" stroke={orange} strokeWidth="9" strokeDasharray={600}
+            strokeDashoffset={600*(1-phase(s,3.3,4,arrive))}/>
+        </g>
+      </>}
       </g>
     </svg>
 
@@ -311,15 +312,15 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
       <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/>
     </div>}
     {hostVariant==='concept-c' ? <div style={{position:'absolute',left:m1ObserverLayout.left,top:m1ObserverLayout.top,width:m1ObserverLayout.width}}>
-      <OurbitesHostConceptC width={m1ObserverLayout.width} height={m1ObserverLayout.height} pose="neutral" {...observer}/>
+      <OurbitesHostConceptC width={m1ObserverLayout.width} height={m1ObserverLayout.height} faceStrokeScale={m1ObserverLayout.faceStrokeScale} pose="neutral" {...observer}/>
     </div> : <div style={{position:'absolute',left:620,top:1420,width:440}}>
       <OurbitesHost width={440} height={440*520/360} pose={hostPose}
         gazeX={(n===0 && s>=2.8)||(n===5 && p>.7)?0:-6} gazeY={n===5 && p>.7?0:-8}
         poseFrom={n===0 && s>=2.8?'react':n===2 && s>2.8?'explain':'neutral'}
         poseBlend={(n===0||n===2)&&s>=2.8?beat(2.8,3.2):beat(0,.4)}/>
     </div>}
-    <div style={{position:'absolute',left:72,top:70,fontSize:36,fontWeight:900,letterSpacing:3}}>OURBITES</div>
-    <WordCaptionOverlay track={{words:captionWords}} sourceTimeSeconds={t} top={m1ObserverLayout.captionTop}/>
+    <div style={{position:'absolute',left:72,top:70,fontSize:36,fontWeight:900,letterSpacing:3,color:n===0?'#FFFEF9':ink}}>OURBITES</div>
+    <WordCaptionOverlay track={{words:captionWords}} sourceTimeSeconds={t} top={m1ObserverLayout.captionTop} tone={n===0?'dark':'light'}/>
     {audioSrc && <Audio src={staticFile(audioSrc)}/>}
   </AbsoluteFill>;
 };

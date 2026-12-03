@@ -14,38 +14,38 @@
         "losses",
         "cash"
       ],
-      "visual_thesis": "Close on reported net loss, then reveal the financing tab.",
+      "visual_thesis": "Use the Concept C dark editorial opening: the exact loss figure is the hero, then the financing tab leads the next shot.",
       "takeaway": "The headline loss raises a cash question.",
       "hero": {
-        "id": "reported-loss-binder",
-        "kind": "Original illustrative business prop",
-        "start_state": "Binder report at close scale",
-        "action": "Clean title reveal and settled number hold",
-        "end_state": "Financing tab enters the lower report edge"
+        "id": "reported-loss-figure",
+        "kind": "Sourced editorial financial typography",
+        "start_state": "Dark supplied amber grid with masked number entry",
+        "action": "Masked staggered number reveal, independent underline and late financing tab arrival; retain period/source under figure.",
+        "end_state": "Readable period/source below loss figure; financing tab leads the next beat"
       },
       "layers": {
-        "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
-        "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
+        "background": "Supplied amber EditorialGrid in dark mode, with a scene-owned separate rear-plane timing.",
+        "midground": "Independent number mask, period/source, underline and financing-tab arrivals",
+        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
-        "framing": "Medium-close binder / fixed observer",
+        "framing": "Dark editorial number close-up / stable torso-cropped observer",
         "pivot": [
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
+        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          561.5,
-          1291.9444444444443
+          620,
+          1313.3333333333335
         ],
         "gaze_target": "reported-loss-binder",
         "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
+        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
       },
       "motion": {
         "spatial_path": [
@@ -105,32 +105,32 @@
         "id": "financing-note",
         "kind": "Original illustrative business prop",
         "start_state": "Financing tab at the lower report edge",
-        "action": "Offset binder departure behind slip travel",
+        "action": "Editorial financing heading arrives first; a separate italic value qualifier and rule follow, then the notes slip settles independently at reading scale.",
         "end_state": "Slip settles at 540,820"
       },
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
+        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
-        "framing": "Medium binder pulling away / fixed observer",
+        "framing": "Editorial heading above independently arriving financing slip",
         "pivot": [
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
+        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          561.5,
-          1291.9444444444443
+          620,
+          1313.3333333333335
         ],
         "gaze_target": "financing-note",
         "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
+        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
       },
       "motion": {
         "spatial_path": [
@@ -190,13 +190,13 @@
         "id": "financing-note",
         "kind": "Original illustrative business prop",
         "start_state": "Slip identifies outstanding notes",
-        "action": "Company marker leads note marker, then charge moves toward inlet",
+        "action": "Two unscaled directional curves draw with delayed note-value response; original charge slip matches its incoming press pose.",
         "end_state": "Charge slip arrives at the press inlet"
       },
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
+        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
         "framing": "Tight unscaled direction markers / fixed observer",
@@ -204,18 +204,18 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
+        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          561.5,
-          1291.9444444444443
+          620,
+          1313.3333333333335
         ],
         "gaze_target": "financing-note",
         "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
+        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
       },
       "motion": {
         "spatial_path": [
@@ -283,7 +283,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
+        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
         "framing": "Accepted medium press / observer host",
@@ -291,18 +291,18 @@
           540,
           820
         ],
-        "action": "Restrained setup push follows the independent sheet release toward ledger framing; returns to a still reading hold. Protected caption/observer layers remain screen-fixed."
+        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          561.5,
-          1291.9444444444443
+          620,
+          1313.3333333333335
         ],
         "gaze_target": "financing-note",
         "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
+        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
       },
       "motion": {
         "spatial_path": [
@@ -368,7 +368,7 @@
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
+        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
         "framing": "Angled server rack / fixed observer",
@@ -376,18 +376,18 @@
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
+        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          561.5,
-          1291.9444444444443
+          620,
+          1313.3333333333335
         ],
         "gaze_target": "server-expense",
         "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
+        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
       },
       "motion": {
         "spatial_path": [
@@ -445,35 +445,35 @@
       "visual_thesis": "Return to the same binder and reveal the sustainable-profit question.",
       "takeaway": "Company value and lasting profit answer different questions.",
       "hero": {
-        "id": "reported-loss-binder",
+        "id": "lasting-profit-question",
         "kind": "Original illustrative business prop",
-        "start_state": "Binder returns to valuation/accounting relationship",
-        "action": "Binder settles before internal page reveal",
-        "end_state": "Profit question settles for final hold"
+        "start_state": "Company value and reported-earnings relationship",
+        "action": "Value/earnings relationship yields to independently staged large lasting-profit typography and an authored underline hold, rather than another binder page.",
+        "end_state": "Settled large lasting-profit question, no repeated binder container"
       },
       "layers": {
         "background": "Existing supplied EditorialGrid color asset; no ad-hoc grid or opaque blank lower panel",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 646px cropped Concept C observer; local citations under their graphics."
+        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
-        "framing": "Binder callback / fixed observer",
+        "framing": "Relationship statement yields to large serif profit question",
         "pivot": [
           540,
           820
         ],
-        "action": "World-only cut/push/reframe above y=1215; enlarged host, captions and evidence stay in screen space. Review clock supplied per candidate. Source text belongs directly below its relevant graphic, outside caption space."
+        "action": "Screen-space host/captions remain stable; role-specific type/prop/rear-plane timing drives editorial composition. Preserve accepted press camera and exact charge-card seam."
       },
       "actor": {
         "mode": "fixed-anchor",
         "anchor": [
-          561.5,
-          1291.9444444444443
+          620,
+          1313.3333333333335
         ],
         "gaze_target": "reported-loss-binder",
         "contact": "None. Stable lower-right neutral body; eyes/head/face react independently of graphic mechanisms.",
         "occlusion": "Lower-right bust is below the hero action and caption region; no physical graphic contact.",
-        "reason": "Merged Concept C observer, original 646px proportions and waist crop; M1-authored gaze/head/expression/blinks follow its own current cue clock."
+        "reason": "December 3 feedback: lighter optical facial strokes and more torso visible; original geometry preserved, independent observer performance, stable lower-right anchor."
       },
       "motion": {
         "spatial_path": [

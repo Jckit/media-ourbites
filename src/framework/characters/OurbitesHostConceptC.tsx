@@ -16,6 +16,8 @@ import {observerFaceAt,type ObserverExpression} from './concept-c-observer';
  */
 export type EditorialHostConceptProps = {
   pose?: HostPose;
+  /** Optional optical weight for larger editorial crops; defaults preserve existing art. */
+  faceStrokeScale?: number;
   width?: number;
   height?: number;
   gazeX?: number;
@@ -123,8 +125,9 @@ const Hand:React.FC<{at:P;angle:number;pose:HostPose;side:'left'|'right';extensi
 };
 
 const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blink:number} &
-  Pick<EditorialHostConceptProps,'expression'|'expressionFrom'|'expressionMix'>>=
-  ({pose,gazeX,gazeY,insight,blink,expression,expressionFrom,expressionMix=1})=>{
+  Pick<EditorialHostConceptProps,'expression'|'expressionFrom'|'expressionMix'|'faceStrokeScale'>>=
+  ({pose,gazeX,gazeY,insight,blink,expression,expressionFrom,expressionMix=1,faceStrokeScale=1})=>{
+  const weight=Math.max(.4,Math.min(1.5,faceStrokeScale));
   const react=pose==='react',think=pose==='think',explain=pose==='explain',point=pose==='point';
   const gx=Math.max(-11,Math.min(11,gazeX));
   const gy=Math.max(-7,Math.min(7,gazeY));
@@ -137,11 +140,11 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
     <path d="M124 84 Q150 58 193 64 Q237 62 254 91
       Q265 112 258 170 Q255 215 209 235 Q174 248 144 223
       Q111 201 108 163 L108 123 Q108 103 124 84Z"
-      fill={C.skin} stroke={C.ink} strokeWidth={7} strokeLinejoin="round"/>
+      fill={C.skin} stroke={C.ink} strokeWidth={7*weight} strokeLinejoin="round"/>
     <path d="M245 159 Q246 197 216 216" stroke={C.skinShade}
-      strokeWidth={9} fill="none" opacity={0.8} strokeLinecap="round"/>
+      strokeWidth={9*weight} fill="none" opacity={0.8} strokeLinecap="round"/>
     <path d="M122 157 Q112 148 109 156 Q105 177 120 181" fill={C.skin}
-      stroke={C.ink} strokeWidth={5} strokeLinecap="round"/>
+      stroke={C.ink} strokeWidth={5*weight} strokeLinecap="round"/>
     {/* Side-swept, geometric navy hair mass: a NEW silhouette and volume. */}
     <path d="M108 128 Q93 93 107 69 Q127 33 169 35
       Q206 22 240 45 Q272 66 268 110 L249 123
@@ -150,9 +153,9 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
     <path d="M129 77 Q159 52 200 64 Q183 80 143 92"
       fill="#405365" opacity={0.55}/>
     <path d="M253 109 Q263 107 264 130" stroke={C.ink}
-      strokeWidth={11} strokeLinecap="round" fill="none"/>
+      strokeWidth={11*weight} strokeLinecap="round" fill="none"/>
     {/* Dramatic, pose-driven brows and readable white eyes. */}
-    <g fill="none" stroke={C.ink} strokeWidth={8} strokeLinecap="round">
+    <g fill="none" stroke={C.ink} strokeWidth={8*weight} strokeLinecap="round">
       <path d={face?`M128 118 Q147 ${face.leftBrow} 167 117`:react?'M128 116 Q147 99 166 118':
         think?'M124 118 Q147 103 169 120':
         point?`M130 117 Q148 ${mix(102,114,clamp01(insight))} 165 116`:
@@ -173,7 +176,7 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
           cy={151+Math.max(-5,Math.min(5,gazeY))*observerOpen}
           rx={6} ry={9*observerOpen} fill={C.ink} clipPath={`url(#${eyeId}-${cx})`}/>
         <path d={`M${cx-14} 151 Q${cx} 156 ${cx+14} 151`}
-          stroke={C.ink} strokeWidth={4} fill="none" strokeLinecap="round"
+          stroke={C.ink} strokeWidth={4*weight} fill="none" strokeLinecap="round"
           opacity={clamp01((blink-0.65)/0.35)}/>
       </g>)}
     </g>:<>
@@ -183,21 +186,21 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
     <ellipse cx={220+gx} cy={152+gy*eyeOpen} rx={7} ry={10*eyeOpen} fill={C.ink}/>
     </>}
     <path d="M186 149 L181 176 Q185 183 194 179" stroke={C.ink}
-      strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" fill="none"/>
+      strokeWidth={4*weight} strokeLinecap="round" strokeLinejoin="round" fill="none"/>
     {face?<path d={`M172 ${face.mouthStart} Q190 ${face.mouthControl} 209 ${face.mouthEnd}`}
-      fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round"/>:react?
+      fill="none" stroke={C.ink} strokeWidth={6*weight} strokeLinecap="round"/>:react?
       <g>
         <ellipse cx={190} cy={201} rx={21} ry={24} fill={C.ink}/>
         <ellipse cx={190} cy={213} rx={10} ry={7} fill={C.orange}/>
       </g>:
       explain?
       <path d="M171 199 Q189 184 209 201 Q205 220 190 220
-        Q176 218 171 199Z" fill={C.ink} stroke={C.ink} strokeWidth={3}/>:
+        Q176 218 171 199Z" fill={C.ink} stroke={C.ink} strokeWidth={3*weight}/>:
       think?
       <path d="M170 202 Q192 198 208 196" fill="none" stroke={C.ink}
-        strokeWidth={6} strokeLinecap="round"/>:
+        strokeWidth={6*weight} strokeLinecap="round"/>:
       <path d={point?`M174 204 Q189 ${mix(200,217,clamp01(insight))} 208 ${mix(206,200,clamp01(insight))}`:'M172 200 Q190 216 208 200'}
-        fill="none" stroke={C.ink} strokeWidth={6} strokeLinecap="round"/>}
+        fill="none" stroke={C.ink} strokeWidth={6*weight} strokeLinecap="round"/>}
     {!face&&(react||explain)&&<g fill={C.orange} opacity={react ? 0.24 : 0.12}>
       <ellipse cx={126} cy={189} rx={13} ry={8}/>
       <ellipse cx={243} cy={190} rx={12} ry={8}/>
@@ -208,7 +211,7 @@ const Face:React.FC<{pose:HostPose;gazeX:number;gazeY:number;insight:number;blin
 export const OurbitesHostConceptC:React.FC<EditorialHostConceptProps>=({
   pose='neutral',width=330,height=477,gazeX=0,gazeY=0,
   pointProgress=1,insight=1,blink=0,headTilt=0,pointTarget,
-  expression,expressionFrom,expressionMix,
+  expression,expressionFrom,expressionMix,faceStrokeScale=1,
 })=>{
   const a=armPlan[pose];
   const p=clamp01(pointProgress);
@@ -326,7 +329,7 @@ export const OurbitesHostConceptC:React.FC<EditorialHostConceptProps>=({
       fill={C.skinShade} stroke={C.ink} strokeWidth={5}/>
     <g transform={`rotate(${headTilt} 185 235)`}>
       <Face pose={pose} gazeX={gazeX} gazeY={gazeY} insight={insight} blink={blink}
-        expression={expression} expressionFrom={expressionFrom} expressionMix={expressionMix}/>
+        expression={expression} expressionFrom={expressionFrom} expressionMix={expressionMix} faceStrokeScale={faceStrokeScale}/>
     </g>
 
     {/* Gloves avoided: hands belong to the same human-like design. */}

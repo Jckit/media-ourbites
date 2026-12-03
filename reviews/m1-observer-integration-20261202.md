@@ -84,3 +84,32 @@ Actual old/new adjacent frames at f501/f502 show the prior rectangular-to-tilted
 - reviews/media/m1-sample-checked-silent.mp4: SHA-256 ea5533278dd1d5244f7b155498d13fa0c53be4532af0db3ec08caa1691cd647f.
 
 - reviews/media/m1-sample-handoff-before-after.mp4: SHA-256 f3acc752de0195c6805180670d43ba2979ceca5a505b1f136b513e3a8e10db61.
+
+
+## December 3 · response to Justin's actual-film review
+
+Justin rejected the prior film's resemblance to Concept C and said the heavy facial outlines made the presenter look zoomed in. The earlier baseline integration is preserved as history, not accepted style. This pass uses the actual Concept C observer film's dark editorial opening, independent heading/qualifier/rule timing, changing graphic scales, serif counterpoint and graphic-led payoff instead of repeatedly filling a binder page. No historical financial values or copied reference footage/soundtrack is introduced.
+
+### Observable changes in the complete cut
+
+- 0–5.50s: supplied amber grid in dark mode; masked $104.04B figure arrives separately from the heading, underline and later financing tab. The period and filing source remain with the figure. Caption dark mode keeps the same words/times legible without a white card. No cash-burning metaphor is added.
+- 5.50–10.68s: large financing heading, italic qualifier and line appear on separate cues; the original notes slip arrives/rotates/settles independently. The oversized binder container is removed.
+- 10.68–16.72s: two unscaled directional curves draw with delayed note-value response, followed by the same charge-card handoff into the press. The visible qualifier explicitly says direction only/no scale and has been moved clear of the card. These curves are conceptual directions, not plotted financial data.
+- 16.72–22.38s: accepted press geometry, feed/print/sheet flight, ledger arrival, separate cash caveat and matching input-card pose remain intact. Screen-space host/captions stay independent.
+- 22.38–28.98s: original rack, expense card and source retained, with the supplied blue rear grid on its own shot clock. This is original illustration, not authentic company footage.
+- 28.98–36.75s: the value/earnings relationship yields to a large serif profit question and separately drawn underline; the repeated closing binder page is removed. No additional narration or claim is added.
+
+Presenter width changes from 646 to 560 with original SVG proportions, keeping more torso visible by cropping at local y390 rather than y350. It stays in the lower-right corner. An opt-in facial stroke multiplier .62 makes facial outlines/features 38% lighter in local coordinates; combined with framing, the face perimeter is about 6.75 source-canvas pixels versus 12.56 previously. This does not shrink the head independently, redraw the identity or globally alter the merged character. Default character markup remains identical across all five original poses and observer expressions in regression checks. New optical weight is selected only by this M1 cut.
+
+### Reviewable output and actual coverage
+
+- [Complete revised silent film](media/m1-concept-c-revision-20261203-silent.mp4).
+- [Complete before/after, left efa85d3 / right December 3 revision](media/m1-concept-c-revision-20261203-before-after.mp4), both sides on the same caption clock.
+- [Six-shot encoded comparison, top before / bottom revised](media/m1-concept-c-revision-20261203-shots.png), at 2.5/7.5/13/20.8/25.5/34s.
+- [Actual encoded presenter crop, left before / right revised](media/m1-concept-c-presenter-20261203.png), same 7.5s narrative instant, no independent rescaling of the crop.
+
+Latest full audible film stays local: `out/m1-concept-c-revision-20261203/ourbites-m1-concept-c-revision-20261203.mp4`. Complete 432×768/30fps encoding has 1,103 frames, 36.766s. Complete decode passes. Decoded complete audio equals the preceding audible cut exactly; narrator/music/SFX, cue clock, words and figures are unchanged. Private audio hashes/props/receipts remain ignored.
+
+Inspected the actual encoded six-shot comparison, individual opening/revaluation/presenter frames, and adjacent f501/f502 across the press cut. Confirmed dark-caption contrast, visible qualifier, retained card pose, lighter face and original fallback assets. This is sampled/adjacent-frame coverage, not attentive continuous 1× animation/listening. No independent new style score or claim of matching the reference in full. Authentic assets, richer contextual staging, dynamic reading load and the user's integrated creative decision remain open.
+
+Validation: TypeScript, all accepted press-pose/clock/caption-layout checks, camera-aware seam match, original-host parity, default Concept C markup parity, optional lighter-face regression, dark/light caption-theme check, observer timing/rig tests, six-ticket validation and git diff --check pass. No unrelated full Python suite repetition; earlier suite results retain their original revision attribution. Current-head CI must run after push; 69d7cb6's three successful workflows are baseline evidence, not this new head's result. The single live checklist is updated in the existing M1 director handoff. PR #25 stays draft; no merge/publication or milestone acceptance.

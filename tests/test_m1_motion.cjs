@@ -122,11 +122,11 @@ for (const clock of [M1_REVIEW_CUES,candidateCues]) {
     assert.ok(Math.abs(pose.headTilt)<=5);
   }
 }
-assert.equal(m1Acting.m1ObserverLayout.width,646);
-assert.equal(m1Acting.m1ObserverLayout.top+350*646/360,1920);
-assert.ok(m1Acting.m1ObserverLayout.captionTop+184<m1Acting.m1ObserverLayout.top+60*646/360);
+assert.equal(m1Acting.m1ObserverLayout.width,560);
+assert.equal(m1Acting.m1ObserverLayout.top+390*560/360,1920);
+assert.ok(m1Acting.m1ObserverLayout.captionTop+184<m1Acting.m1ObserverLayout.top+60*560/360);
 assert.throws(()=>m1Acting.m1ObserverPerformance([0,2,1]),/Invalid/);
-console.log('Passed M1-owned observer clocks, 646px waist crop and caption/head spacing.');
+console.log('Passed M1-owned observer clocks, 560px torso crop and caption/head spacing.');
 const charge=m1ChargeApproach(5.5), camera=m1PressFraming(0), entry=m1PressInputPose(0);
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`Handoff mismatch ${a} vs ${b}`);
 close(540+(charge.x-540)*1.08,540+(entry.x+camera.x-540)*camera.zoom);
@@ -134,3 +134,31 @@ close(540+(charge.y-800)*1.08,780+(entry.y+camera.y-780)*camera.zoom-300);
 close(charge.scale*1.08,entry.scale*camera.zoom);
 close(charge.angle,entry.angle);
 console.log('Passed camera-aware charge-card position, footprint and rotation match at the press cut.');
+
+// Optical weight is opt-in: the shared reference art and other episodes retain exact markup.
+const rigApi=loadTsx(fs.readFileSync('src/framework/characters/ConceptCPointRig.ts','utf8'),'ConceptCPointRig.ts');
+const hostOverrides={'./ConceptCPointRig':rigApi,'./concept-c-observer':observerApi};
+const cPath='src/framework/characters/OurbitesHostConceptC.tsx';
+const oldC=loadTsx(execFileSync('git',['show','69d7cb6:'+cPath],{encoding:'utf8'}),'old-C.tsx',hostOverrides).OurbitesHostConceptC;
+const newC=loadTsx(fs.readFileSync(cPath,'utf8'),'new-C.tsx',hostOverrides).OurbitesHostConceptC;
+for(const pose of ['neutral','explain','think','point','react']) {
+ for(const extra of [{},{expression:'concerned',blink:.3,headTilt:-2}]) {
+  const props={pose,...extra};
+  assert.equal(renderToStaticMarkup(React.createElement(oldC,props)),renderToStaticMarkup(React.createElement(newC,props)));
+ }
+}
+const lightFace=renderToStaticMarkup(React.createElement(newC,{faceStrokeScale:.62}));
+assert.ok(lightFace.includes('stroke-width="4.34"'));
+console.log('Passed unchanged default Concept C markup across poses and opt-in lighter facial outline.');
+
+const wordApi=loadTsx(fs.readFileSync('src/framework/captions/word-captions.ts','utf8'),'word-captions.ts');
+const captions=loadTsx(fs.readFileSync('src/framework/captions/WordCaptionOverlay.tsx','utf8'),'WordCaptionOverlay.tsx',{
+ './word-captions':wordApi,'./caption-layout':layout,
+}).WordCaptionOverlay;
+const track={words:[{text:'clear',startSourceSeconds:0,endSourceSeconds:1,lineId:'one'}]};
+const dark=renderToStaticMarkup(React.createElement(captions,{track,sourceTimeSeconds:.5,tone:'dark'}));
+const light=renderToStaticMarkup(React.createElement(captions,{track,sourceTimeSeconds:.5}));
+assert.ok(dark.includes('color:#FFFEF9'));
+assert.ok(light.includes('color:#142B38'));
+assert.equal(dark.includes('clear'),light.includes('clear'));
+console.log('Passed readable dark-opening caption theme with unchanged words and light default.');

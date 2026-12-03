@@ -1,8 +1,9 @@
 import {defineObserverPerformance, type ObserverExpression} from './framework/characters/concept-c-observer';
 
 export const m1ObserverLayout = {
-  width:646, height:646*520/360, left:1080-646+127.5,
-  top:1920-350*646/360, captionTop:1130,
+  width:560, height:560*520/360, left:1080-560+100,
+  faceStrokeScale:.62, cropY:390,
+  top:1920-390*560/360, captionTop:1130,
 } as const;
 
 /** M1's own current scene clock, never the historical H1 proof's performance. */
