@@ -20,13 +20,13 @@
         "id": "reported-loss-figure",
         "kind": "Sourced editorial financial typography",
         "start_state": "Dark supplied amber grid with masked number entry",
-        "action": "Exact loss reveal with independent archival-company photo crop/reveal (.55–1.05s), small visible 2024 archive/date and credit. Photo exits3.3–3.8s before financing-tab takeover; no claim photo depicts the financing or2026 filing. Hook typography clears gradually before the background lightens; large captions stay separate.",
+        "action": "Loss figure/period first, then original financing tab enters2.2–3.0s; no handshake-photo filler or on-screen source credit.",
         "end_state": "Readable period/source below loss figure; financing tab leads the next beat"
       },
       "layers": {
         "background": "Dark amber grid plus independently revealed 2024 archival Anthropic visit photo December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
-        "midground": "Genuine 2024 photo from verified DSIT CC BY2.0 source, separate financial typography and small direct credits; source registry public/episodes/002/media/provenance.json Shared EditorialMediaFrame provides soft 32px outer/25px inner rounded corners, 6px light surround and subtle shadow; crop/reveal stays inside, credits remain directly underneath.",
-        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
+        "midground": "Exact loss typography then original financing-tab cue; archival handshake photo removed because it does not explain the loss.",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
       },
       "camera": {
         "framing": "Dark editorial number close-up / stable torso-cropped observer",
@@ -34,7 +34,7 @@
           540,
           820
         ],
-        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -111,7 +111,7 @@
       "layers": {
         "background": "Supplied ice-white grid; notes-card match-cut stage December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
       },
       "camera": {
         "framing": "Editorial heading above independently arriving financing slip",
@@ -119,7 +119,7 @@
           540,
           820
         ],
-        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -196,7 +196,7 @@
       "layers": {
         "background": "Supplied violet grid; directional value sweeps December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
       },
       "camera": {
         "framing": "Tight unscaled direction markers / fixed observer",
@@ -204,7 +204,7 @@
           540,
           820
         ],
-        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -283,7 +283,7 @@
       "layers": {
         "background": "Supplied teal grid; accepted press and receiving ledger December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
         "midground": "Hero prop, shallow depth and its cast shadow",
-        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
       },
       "camera": {
         "framing": "Accepted medium press / observer host",
@@ -291,7 +291,7 @@
           540,
           820
         ],
-        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -367,8 +367,8 @@
       },
       "layers": {
         "background": "Supplied electric-blue grid plus genuine NASA Pleiades infrastructure photograph, labelled illustrative/not Anthropic December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
-        "midground": "public/episodes/002/media/nasa-pleiades-2008.jpg, registry provenance; exact expense card remains separate from illustrative photo. Shared EditorialMediaFrame provides soft 32px outer/25px inner rounded corners, 6px light surround and subtle shadow; crop/reveal stays inside, credits remain directly underneath.",
-        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
+        "midground": "Only relevant photograph: framed NASA infrastructure example, labelled Illustrative infrastructure within frame; expense card separate; creator/source/terms in export credits/metadata.",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
       },
       "camera": {
         "framing": "Angled server rack / fixed observer",
@@ -376,7 +376,7 @@
           540,
           820
         ],
-        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
       },
       "actor": {
         "mode": "fixed-anchor",
@@ -453,8 +453,8 @@
       },
       "layers": {
         "background": "Supplied amber grid; relationship-to-profit-question composition December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
-        "midground": "Hero prop, shallow depth and its cast shadow AI-assisted upper-torso cutout derived from licensed2024 company photo enters3.15–3.8s below profit question; natural alpha edge/subtle shadow, explicit Edited archive2024 credit, no lip sync or new action claim.",
-        "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
+        "midground": "Relationship typography yields to profit question; unmotivated edited archival cutout removed per owner.",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
       },
       "camera": {
         "framing": "Relationship statement yields to large serif profit question",
@@ -462,7 +462,7 @@
           540,
           820
         ],
-        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut."
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
       },
       "actor": {
         "mode": "fixed-anchor",

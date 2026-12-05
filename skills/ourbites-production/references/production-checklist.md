@@ -39,7 +39,7 @@ affected cells when code, assets or direction changes; recheck invalidated evide
   render. A generic fill is not a substitute for a requested supplied grid.
 - **Real-world media:** evaluate where authentic assets add context or evidence;
   do not force them into every shot. Link source, rights status, actual local asset
-  and required attribution in the existing register. Unavailable/uncleared media
+  and required attribution in the existing register/export credits. Unavailable/uncleared media
   stays `BLOCKED`; name the rendered fallback and the gap. A found URL is not use
   permission, and a researched asset is not an implemented asset.
   A fallback keeps a draft runnable; it does not fulfil an explicit request for
@@ -47,11 +47,13 @@ affected cells when code, assets or direction changes; recheck invalidated evide
   another pass on cosmetic changes while that requested production gap remains open.
 - **Real-world media treatment:** use a soft rounded-corner frame, light edge and
   restrained shadow by default (`EditorialMediaFrame`), keeping any crop/reveal
-  inside its rounded mask. Keep source/context credits directly underneath.
+  inside its rounded mask. Keep essential context qualifiers in the film;
+  put source/licence attributions in accompanying credits and metadata, not on-screen footers.
   A different treatment needs explicit shot direction; raw rectangular imports
   do not satisfy the current Ourbites photo-treatment brief. Background-removed
   subjects may instead use clean natural alpha edges and a restrained shadow;
-  record the edit/derivative provenance and keep archival/context labels.
+  record the edit/derivative provenance and keep archival/context qualifiers.
+  Each image must support the spoken mechanism; availability alone is not a reason to include it.
 - **Persistent background:** keep the supplied checkered rear plane visible through
   the whole film and lower caption/presenter area. Use a continuous motion clock,
   sufficiently visible texture and gradual colour blends, not whole-scene colour cuts.
@@ -69,7 +71,7 @@ affected cells when code, assets or direction changes; recheck invalidated evide
 | Selected narration/version, permission and playback settings used | TODO | — | Link selected audio contract; do not inherit an older fixture's voice settings |
 | Scenes retimed to actual narration | TODO | — | State provisional timing if audio is not final |
 | Word captions and semantic highlights applied | TODO | — | State measured versus provisional cues and bind to the actual WAV |
-| Music decision made; chosen track/rights/ducking implemented, or intentionally none | TODO | — | — |
+| Music decision made; chosen track/rights/ducking implemented, or intentionally none (current default: OFF unless a verified trending track is selected) | TODO | — | — |
 | SFX decision made; purposeful cues/rights/mix implemented, or intentionally none | TODO | — | — |
 | Full-sequence transitions, focal hierarchy and payoff assembled | TODO | — | — |
 

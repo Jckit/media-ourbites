@@ -155,6 +155,23 @@ def verified_asset(directory, name, provenance):
     return read_asset(path)
 
 
+def music_track(config, count, envelope, assets, provenance):
+    enabled = config.get('enabled', False)
+    if not isinstance(enabled, bool):
+        raise ValueError('Music enabled must be a boolean')
+    if not enabled:
+        return np.zeros((count, 2))
+    if not math.isfinite(config['rms']) or not 0 < config['rms'] <= .1:
+        raise ValueError('Music RMS must be finite and within 0..0.1')
+    bed = verified_asset(assets, config['asset'], provenance)
+    bed = np.tile(bed, (math.ceil(count / len(bed)), 1))[:count]
+    bed *= config['rms'] / max(np.sqrt(np.mean(bed ** 2)), 1e-9)
+    t = np.arange(count) / RATE
+    duration = count / RATE
+    fade = np.clip((t - .4) / 1.1, 0, 1) * np.clip((duration - t) / 1.2, 0, 1)
+    return bed * (envelope * fade)[:, None]
+
+
 def mix(args):
     output = args.output.resolve()
     if not output.is_relative_to((ROOT / 'out').resolve()):
@@ -167,8 +184,6 @@ def mix(args):
     config = json.loads(args.cues.read_text(encoding='utf-8'))
     resolved = resolve_cues(config, props['cues'])
     provenance = json.loads((args.assets / 'provenance.json').read_text(encoding='utf-8'))
-    if not math.isfinite(config['music']['rms']) or not 0 < config['music']['rms'] <= .1:
-        raise ValueError('Music RMS must be finite and within 0..0.1')
     duration = math.ceil(props['cues'][-1] * 30) / 30
     count = round(duration * RATE)
     decoded = subprocess.run([args.ffmpeg, '-hide_banner', '-loglevel', 'error', '-i', str(args.narration),
@@ -180,12 +195,7 @@ def mix(args):
     envelope, speech = duck_envelope(voice)
     if not np.any(speech):
         raise ValueError('No audible narration detected; inspect the input before mixing')
-    bed = verified_asset(args.assets, config['music']['asset'], provenance)
-    bed = np.tile(bed, (math.ceil(count / len(bed)), 1))[:count]
-    bed *= config['music']['rms'] / max(np.sqrt(np.mean(bed ** 2)), 1e-9)
-    t = np.arange(count) / RATE
-    fade = np.clip((t - .4) / 1.1, 0, 1) * np.clip((duration - t) / 1.2, 0, 1)
-    music = bed * (envelope * fade)[:, None]
+    music = music_track(config['music'], count, envelope, args.assets, provenance)
     effects = np.zeros_like(voice)
     for cue in resolved:
         sound = verified_asset(args.assets, cue['asset'], provenance) * 10 ** (cue['gain_db'] / 20)
@@ -200,7 +210,7 @@ def mix(args):
     headroom_gain = min(1.0, .82 / max(peak, 1e-9))
     write_wav(output, combined * headroom_gain)
     write_wav(stem_path, soundtrack)
-    report = {"human_listening_approved": False, "duration_seconds": duration, "sample_rate": RATE,
+    report = {"human_listening_approved": False, "music_enabled": config['music'].get('enabled', False), "duration_seconds": duration, "sample_rate": RATE,
               "music_rms_during_speech_dbfs": db(np.sqrt(np.mean(music[speech] ** 2))),
               "narration_rms_during_speech_dbfs": db(np.sqrt(np.mean(voice[speech] ** 2))),
               "peak_dbfs": db(peak * headroom_gain), "master_gain_db": db(headroom_gain),

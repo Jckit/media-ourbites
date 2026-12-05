@@ -1,12 +1,14 @@
 # M1 music and SFX direction
 
-**Owner:** Ourbites Creative Director, executed by Alex. **State:** complete review mix; human listening pending. Machine-readable cues: [m1-sound-cues.json](m1-sound-cues.json).
+**Owner:** Ourbites Creative Director, executed by Alex. **State:** narration/SFX-only review; music explicitly disabled, human listening pending. Machine-readable cues: [m1-sound-cues.json](m1-sound-cues.json).
 
-## Music brief and mix hierarchy
+## Current music decision · December5 owner direction
 
-Original sparse 88 BPM electronic cue: soft chord pads, restrained plucks and low bass. No vocal samples, borrowed reference soundtrack, cash-register noises, meme hits or constant transition whooshes. It supports curiosity rather than selling excitement about a financial loss.
+Background music is **OFF**. Justin requested removal unless a specific verified trending track is selected. No such track is selected. The earlier original88BPM procedural bed is retained as historical evidence only and must not be added back by default.
 
-Narration stays foremost. Music fades in after the opening starts, ducks with 40ms lookahead and a 250ms release, and fades out for the closing thought. Keep the final voice/caption clock unchanged. The music/SFX stem and final audible cut must be listened to together, including number reads and the cash caveat.
+Current mix contains the same narration input and five relevant timed effects, on the unchanged word/scene clock. `m1-sound-cues.json` explicitly sets `music.enabled:false`; the shared mixer returns an exactly zero music stem without loading the old bed. Private hash-bound receipt records the music-off state. No voice resynthesis, retiming or replacement music search/purchase is part of this pass.
+
+A later trending track needs a named selection, actual trend evidence and applicable platform/account/territory reuse terms. Popularity is not permission. Keep narration foremost and duck any later selected track. Human final listening remains pending.
 
 ## Effect cues
 
@@ -19,7 +21,7 @@ Times resolve from the supplied candidate's six-shot boundaries. The press uses 
 | Press print stroke | Short original mechanical body/tap | Shot 3 at 18% / 0.19s | Support the mechanism without a dramatic impact |
 | Sheet lands in ledger | Soft paper/wood landing | Shot 3 at 58% / 0.22s | Most distinct material cue; protect the cash explanation |
 | Server rack starts operating | Low original fan/air texture | Shot 4 + 0.15s / 0.80s | Quiet background detail |
-| Binder reveals profit question | Soft original page turn | Shot 5 + 1.50s / 0.42s | Small payoff handoff; leave the last thought clear |
+The former page-turn cue is retired: the current payoff has no page flip. Do not retain a sound merely because it was in an older cut.
 
 ## Asset and acceptance record
 

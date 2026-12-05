@@ -134,7 +134,7 @@ export const M1PressLedgerScene: React.FC<{localSeconds?: number; integrated?: b
         <path d="M515 815Q740 837 965 815V890H515Z" fill="#DBE8DF" stroke={teal} strokeWidth="3"/>
         <text x="740" y="870" textAnchor="middle" fontSize="25" fontWeight="700">Other entries also contribute</text>
       </g>
-      {integrated && <text x="520" y="940" fontSize="22" fill={ink} opacity={s.retreat}>SEC S-1/A · p. 27 + cash flows</text>}
+
       {integrated && <path d="M520 915H970" fill="none" stroke={teal} strokeWidth="4"
         strokeDasharray={450} strokeDashoffset={450*(1-phase(t,6,6.6))} opacity={phase(t,5.9,6.1)}/>}
       <g opacity={s.caveat}>
@@ -179,7 +179,7 @@ const Slip: React.FC<{x: number; y: number; scale?: number; angle?: number; char
     <text y="-50" textAnchor="middle" fontSize="27" fontWeight="800">{charged ? 'FAIR-VALUE CHARGE' : 'FINANCING'}</text>
     <text y="25" textAnchor="middle" fontSize={charged ? 73 : 37} fontWeight="900" fill={charged ? orange : teal}>{charged ? '$94.32B' : 'Outstanding notes'}</text>
     <text y="80" textAnchor="middle" fontSize="24">{charged ? 'Convertible financing' : 'Fair value can change'}</text>
-    {source && <text y="145" textAnchor="middle" fontSize="22" fill={ink}>SEC S-1/A · MD&amp;A</text>}
+
   </g>;
 
 /** The notes card arrives in the next shot at the same pose and camera scale. */
@@ -212,18 +212,6 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
   const body=m1BodyAt(t,cues);
   return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
     <EditorialGrid {...background} textureOpacity={.72} bottomFade={false}/>
-    {n===0 && <div style={{position:'absolute',inset:0,
-      opacity:phase(s,.55,1.05)*(1-phase(s,3.3,3.8)),transform:`translateX(${-130*phase(s,3.3,3.8)}px)`}}>
-      <div style={{position:'absolute',left:72,top:650,fontSize:23,color:'#BDD2D1',fontWeight:700}}>ARCHIVE · ANTHROPIC VISIT · OCT 2024</div>
-      <EditorialMediaFrame style={{left:72,top:690,width:936,height:350}}>
-      <div style={{width:'100%',height:'100%',clipPath:`inset(0 ${100*(1-phase(s,.55,1.05,arrive))}% 0 0)`}}>
-        <Img src={staticFile('episodes/002/media/anthropic-visit-2024.jpg')}
-          style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 30%',
-            transform:`scale(${1.07-.07*phase(s,.6,3)})`}}/>
-      </div>
-      </EditorialMediaFrame>
-      <div style={{position:'absolute',left:72,top:1053,fontSize:20,color:'#BDD2D1'}}>Alecsandra Dragoi / DSIT · Crown © · CC BY 2.0 · crop</div>
-    </div>}
     <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
       <defs>
         <pattern id="film-grid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke={ink} strokeWidth="1" opacity=".045"/></pattern>
@@ -244,9 +232,9 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <path d="M90 830H925" stroke="#445552" strokeWidth="6"/>
         <path d="M90 830H925" stroke={orange} strokeWidth="9" strokeDasharray={835}
           strokeDashoffset={835*(1-phase(s,1.05,1.9,arrive))}/>
-        <text x="90" y="885" fill="#BDD2D1" fontSize="23">SEC S-1/A · p. 27</text>
-        <g transform={`translate(${165*(1-beat(3.55,4.35))} ${50*(1-beat(3.55,4.35))})`}
-          opacity={beat(3.55,4.1)}>
+
+        <g transform={`translate(${165*(1-beat(2.2,3))} ${50*(1-beat(2.2,3))})`}
+          opacity={beat(2.2,2.8)}>
           <path d="M120 1000H900V1160H120Z" fill="#3A4C48"/>
           <path d="M120 1000H900V1160H120Z" fill="none" stroke="#A2B6AC" strokeWidth="3"/>
           <text x="165" y="1090" fill="#FFFEF9" fontSize="53" fontWeight="800">FINANCING</text>
@@ -289,7 +277,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
           <path d="M110 580H910" stroke={teal} strokeWidth="6" strokeDasharray={800}
             strokeDashoffset={800*(1-beat(.2,.8))}/>
           <text x="95" y="700" fontSize="57" fontWeight="900" fill={orange}>REPORTED EARNINGS ↓</text>
-          <text x="100" y="780" fontSize="24">SEC S-1/A · MD&amp;A · fair-value change</text>
+
         </g>
         <g opacity={beat(2.55,3.1)} transform={`translate(0 ${95*(1-phase(s,2.55,3.5,arrive))})`}>
           <text x="95" y="650" fontSize="94" fontWeight="900" letterSpacing="-3">LASTING</text>
@@ -319,16 +307,9 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <div style={{fontSize:120,fontWeight:900,color:orange,letterSpacing:-5}}>$18.81B</div>
         <div style={{fontSize:25}}>Compute + infrastructure · Sep 30, 2026</div>
       </div>
-      <div style={{position:'absolute',left:108,top:940,fontSize:22,fontWeight:700,background:'#FFFEF9',padding:'6px 12px',opacity:phase(s,1.7,1.9)}}>SEC S-1/A · p. 27</div>
-      <div style={{position:'absolute',left:72,top:1000,fontSize:23,fontWeight:700}}>Illustrative infrastructure · NASA, 2008 · not Anthropic</div>
-      <div style={{position:'absolute',left:72,top:1034,fontSize:21}}>Photo: Marco Librero / NASA Ames · cropped</div>
+      <div style={{position:'absolute',left:96,top:304,padding:'6px 12px',borderRadius:12,
+        fontSize:24,fontWeight:700,color:ink,background:'#FFFEF9E8',opacity:phase(s,.2,.7)}}>Illustrative infrastructure</div>
     </>}
-    {n===5 && <div style={{position:'absolute',left:72,top:660,width:460,height:440,
-      opacity:phase(s,3.15,3.8),transform:`translateY(${65*(1-phase(s,3.15,4,arrive))}px)`}}>
-      <Img src={staticFile('episodes/002/media/anthropic-archive-cutout.png')} style={{width:420,height:420,
-        objectFit:'contain',objectPosition:'50% 100%',filter:'drop-shadow(8px 10px 8px #142B3826)'}}/>
-      <div style={{fontSize:18,whiteSpace:'nowrap'}}>Edited archive 2024 · Dragoi / DSIT · CC BY 2.0</div>
-    </div>}
     {n===3 && <div style={{position:'absolute',inset:0,transform:'translateY(-300px)'}}>
       <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/>
     </div>}

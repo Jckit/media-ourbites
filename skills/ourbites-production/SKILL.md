@@ -15,7 +15,7 @@ visible when handing over a partial draft; checklist completion is not human app
 
 ## Music and effects handoff
 
-The Creative Director owns the episode's music/SFX direction and cue sheet. Justin's current brief calls for a restrained background bed and selective event/material effects. Production must implement the cue-clock-bound mix, duck music beneath speech, preserve narration/caption timing, verify sound provenance and provide the complete audible cut. Viewer must assess intelligibility, taste, sync, fades and tails at 1×. Do not silently deliver narration-only media as a completed sound pass; intentional silence needs an explicit editorial reason. An original procedural review bed is a candidate until listened to, not an accepted channel soundtrack. See `episodes/002/audio-cues.md` and `scripts/build_sound_design.py` for the current implemented pass.
+The Creative Director owns the episode's music/SFX direction and cue sheet. Justin's December5 direction is narration plus selected SFX, with music OFF unless a specific verified trending track is selected and its reuse terms checked. Production must implement the cue-clock-bound mix, duck music beneath speech, preserve narration/caption timing, verify sound provenance and provide the complete audible cut. Viewer must assess intelligibility, taste, sync, fades and tails at 1×. Do not silently deliver narration-only media as a completed sound pass; intentional silence needs an explicit editorial reason. An original procedural review bed is a candidate until listened to, not an accepted channel soundtrack. See `episodes/002/audio-cues.md` and `scripts/build_sound_design.py` for the current implemented pass.
 
 ## Visual handoff
 
@@ -120,12 +120,17 @@ Use one narration-caption layer rather than upper headlines plus lower explanato
 
 ## Source placement and supplied backgrounds · November 30 correction
 
-Place a small source citation directly beneath the factual graphic it supports. Do not retain a global date/source footer. Keep reporting-period context inside the relevant data graphic when it defines the figures. Reuse the six supplied `public/ourbites-grids` assets through `EditorialGrid`, choosing color by scene meaning, and the existing shared scene palette. Do not replace these with an invented faint grid or hide the lower background under a large cream panel. Background restoration does not by itself satisfy the reference motion/depth standard.
+Latest December5 direction: do not show source/licence-credit footers under assets or graphics. Put full citations/attribution in the accompanying export credits and MP4 metadata. Keep reporting-period context inside the relevant data graphic when it defines the figures. Reuse the six supplied `public/ourbites-grids` assets through `EditorialGrid`, choosing color by scene meaning, and the existing shared scene palette. Do not replace these with an invented faint grid or hide the lower background under a large cream panel. Background restoration does not by itself satisfy the reference motion/depth standard.
 
 
 ## Real-life asset framing · December 3 direction
 
-Treat sourced photos/video as edited editorial assets: use `EditorialMediaFrame` for a soft rounded mask, light border and subtle shadow, with the shot-owned crop/reveal inside it and small credits directly underneath. Preserve image integrity, context labels and source provenance; this is a reusable presentation treatment, not permission to fabricate or obscure evidence. Check actual encoded corners and reveal states before marking inclusion complete.
+Treat sourced photos/video as edited editorial assets: use `EditorialMediaFrame` for a soft rounded mask, light border and subtle shadow, with the shot-owned crop/reveal inside it; full credits accompany the export off screen. Preserve image integrity, context labels and source provenance; this is a reusable presentation treatment, not permission to fabricate or obscure evidence. Check actual encoded corners and reveal states before marking inclusion complete.
 
 
 December5 clarification: real-life assets may also be edited into background-removed foreground cutouts with natural soft alpha edges and subtle shadows, rather than boxed photos. Record the original source/licence and editing method, preserve identity/context and flag generative edits for likeness review. Keep the supplied checkered rear plane continuously visible at useful opacity, including lower frame; blend colour changes gradually on a continuous clock rather than resetting/cutting the whole background at each foreground shot.
+
+
+## Latest owner direction · December5 audio and asset relevance
+
+Music stays OFF unless a specific verified trending track is selected with appropriate reuse terms. Do not substitute the procedural bed or flag intentional music-off as a missed stage. Keep narration/relevant effects and record the choice. Remove on-screen source/licence-credit footers under assets/graphics; carry full attribution, source links and edit notes in accompanying export credits and MP4 metadata. Keep essential factual periods/cash/illustrative qualifiers. Every image/cutout must explain the current spoken idea: remove unmotivated inserts rather than adding them merely because available. Current M1 handshake image and closing cutout are retired/rejected; do not restore without new direction.

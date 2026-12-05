@@ -18,6 +18,15 @@ if np is not None:
 
 @unittest.skipIf(np is None, 'Install optional requirements-audio.txt for sound checks')
 class SoundDesignTests(unittest.TestCase):
+    def test_music_off_has_no_asset_dependency_and_is_exactly_silent(self):
+        samples = sound.music_track({'enabled': False, 'asset': 'not-selected.wav'},
+                                    4800, np.ones(4800), ROOT, {})
+        self.assertEqual(samples.shape, (4800, 2))
+        self.assertTrue(np.all(samples == 0))
+        self.assertTrue(np.all(sound.music_track({}, 4800, np.ones(4800), ROOT, {}) == 0))
+        with self.assertRaises(ValueError):
+            sound.music_track({'enabled': 'false'}, 4800, np.ones(4800), ROOT, {})
+
     def test_silence_does_not_trigger_ducking(self):
         envelope, speech = sound.duck_envelope(np.zeros((48000, 2)))
         self.assertTrue(np.allclose(envelope, 1))
@@ -37,7 +46,8 @@ class SoundDesignTests(unittest.TestCase):
         cues = sound.resolve_cues(data, [0, 5.5, 10.68, 16.72, 22.38, 28.98, 36.75])
         landing = next(c for c in cues if c['asset'] == 'ledger-land.wav')
         self.assertAlmostEqual(landing['at_seconds'], 16.72 + .58 * (22.38 - 16.72))
-        self.assertEqual(len(cues), 6)
+        self.assertEqual(len(cues), 5)
+        self.assertNotIn('paper-turn.wav', [c['asset'] for c in cues])
         single = sound.resolve_cues({'effects': [{'shot': 0, 'gain_db': -20, 'offset_seconds': .2}]}, [0, 3])
         self.assertAlmostEqual(single[0]['at_seconds'], .2)
 

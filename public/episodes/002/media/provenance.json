@@ -14,14 +14,15 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "copyright_notice": "Crown copyright; embedded source metadata additionally cites Open Government Licence v3",
       "verification": "Publisher Flickr page and its CC BY 2.0 link independently checked; Commons description/EXIF agree on DSIT authorship and event. Not the excluded No10 portrait.",
-      "use": "Hook archival company context only, expressly labelled 2024; no claim that the handshake depicts financing, the 2026 filing or endorsement.",
+      "use": "None in current film: handshake/visit photo does not explain the loss or accounting mechanism. Original kept for provenance only.",
       "changes": "Shot-owned CSS crop/reveal/reframe inside EditorialMediaFrame: soft rounded corners, light edge and subtle shadow; original photograph bytes unchanged.",
       "on_screen_credit": "Alecsandra Dragoi / DSIT · Crown © · CC BY 2.0 · crop",
       "fallback": "Original reported-loss typography on supplied dark amber grid.",
       "checked_date": "2026-12-03",
       "sha256": "5afbfb4c731dd10117498e6b9a0a9698be72ea14d827296059170596b5a434eb",
-      "status": "source-and-reuse-terms-verified-for-draft; final human media review pending",
-      "presentation_component": "src/framework/motion/EditorialMediaFrame.tsx"
+      "status": "retired-from-current-film-2026-12-05; not rendered",
+      "presentation_component": "src/framework/motion/EditorialMediaFrame.tsx",
+      "rendered_in_current_cut": false
     },
     {
       "id": "nasa-pleiades-2008",
@@ -38,12 +39,13 @@
       "verification": "Commons creator/date/PD designation and current NASA factual/editorial media-use guidance checked. Historical exact gallery URL now redirects to gallery index, disclosed. No identifiable people; incidental equipment marks are not isolated or used as branding.",
       "use": "Compute beat: illustrative infrastructure, visibly labelled NASA 2008 / not Anthropic. No claim this is Anthropic equipment, modern AI hardware or evidence of its costs.",
       "changes": "Shot-owned CSS crop/reveal/reframe inside EditorialMediaFrame: soft rounded corners, light edge and subtle shadow; original photograph bytes unchanged.",
-      "on_screen_credit": "Marco Librero / NASA Ames · cropped",
+      "on_screen_credit": "None by owner direction; full creator/source terms in accompanying credits and MP4 metadata. On-image Illustrative infrastructure qualifier retained.",
       "fallback": "Original unbranded server-rack illustration retained in prior cut.",
       "checked_date": "2026-12-03",
       "sha256": "82dd9af001f61c8ebfc51bdaa02e2077bf012f5de96d8ccadd1ccd731564df74",
       "status": "source-and-reuse-terms-verified-for-draft; final human media review pending",
-      "presentation_component": "src/framework/motion/EditorialMediaFrame.tsx"
+      "presentation_component": "src/framework/motion/EditorialMediaFrame.tsx",
+      "rendered_in_current_cut": true
     },
     {
       "id": "anthropic-archive-cutout",
@@ -58,17 +60,18 @@
       "license_url": "https://creativecommons.org/licenses/by/2.0/",
       "copyright_notice": "Crown copyright; embedded source metadata additionally cites Open Government Licence v3",
       "verification": "Publisher Flickr page and its CC BY 2.0 link independently checked; Commons description/EXIF agree on DSIT authorship and event. Not the excluded No10 portrait.",
-      "use": "Closing archival company context. Labelled edited archive2024. No quote, lip-sync, new action, financial-event or endorsement claim.",
+      "use": "None in current film. Owner found cutout weird/unmotivated; retained only as prior evidence, do not reuse without new direction.",
       "changes": "AI-assisted background removal and upper-torso crop of left subject. Generated derivative is not pixel-exact source photography; likeness/edges require human review. Original file retained.",
       "on_screen_credit": "Alecsandra Dragoi / DSIT · Crown © · CC BY 2.0 · crop",
       "fallback": "Original reported-loss typography on supplied dark amber grid.",
       "checked_date": "2026-12-03",
       "sha256": "7f39a57981fe9e929d63c5366493296c784cc3693e9a8f1cf447a5747d0bb41b",
-      "status": "source-terms verified; AI-edited derivative preview; human likeness/context approval pending",
+      "status": "rejected-for-current-film-by-owner-2026-12-05; not rendered",
       "presentation_component": "Transparent natural-edge cutout, subtle shadow; no rectangular frame",
       "derived_from": "anthropic-visit-2024",
       "edit_tool": "OpenAI built-in image_gen",
-      "edit_prompt": "Create a faithful photographic background-removal cutout from the attached real archival photo. Extract ONLY the man on the LEFT in the blue shirt, keeping his exact original face, hair, skin, clothing, perspective and photographic appearance. Remove the entire room and the other man. Crop to a natural head-and-upper-torso bust, ending above the extended handshake arm, so do not invent any missing limbs or clothing. Do not change his expression, pose or identity. No repainting, beautification, new scenery, text, frame or shadow. Output transparent PNG, soft clean natural edge, subject fully visible inside transparent padding. This is a clearly credited edited archival image for a business-explainer draft, not new event photography."
+      "edit_prompt": "Create a faithful photographic background-removal cutout from the attached real archival photo. Extract ONLY the man on the LEFT in the blue shirt, keeping his exact original face, hair, skin, clothing, perspective and photographic appearance. Remove the entire room and the other man. Crop to a natural head-and-upper-torso bust, ending above the extended handshake arm, so do not invent any missing limbs or clothing. Do not change his expression, pose or identity. No repainting, beautification, new scenery, text, frame or shadow. Output transparent PNG, soft clean natural edge, subject fully visible inside transparent padding. This is a clearly credited edited archival image for a business-explainer draft, not new event photography.",
+      "rendered_in_current_cut": false
     }
   ],
   "excluded": [
@@ -82,5 +85,8 @@
     }
   ],
   "human_final_approval": false,
-  "publication_authorized": false
+  "publication_authorized": false,
+  "current_render_assets": [
+    "nasa-pleiades-2008"
+  ]
 }
