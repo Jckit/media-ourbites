@@ -25,7 +25,7 @@
       },
       "layers": {
         "background": "Dark amber grid plus independently revealed 2024 archival Anthropic visit photo",
-        "midground": "Genuine 2024 photo from verified DSIT CC BY2.0 source, separate financial typography and small direct credits; source registry public/episodes/002/media/provenance.json",
+        "midground": "Genuine 2024 photo from verified DSIT CC BY2.0 source, separate financial typography and small direct credits; source registry public/episodes/002/media/provenance.json Shared EditorialMediaFrame provides soft 32px outer/25px inner rounded corners, 6px light surround and subtle shadow; crop/reveal stays inside, credits remain directly underneath.",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {
@@ -367,7 +367,7 @@
       },
       "layers": {
         "background": "Supplied electric-blue grid plus genuine NASA Pleiades infrastructure photograph, labelled illustrative/not Anthropic",
-        "midground": "public/episodes/002/media/nasa-pleiades-2008.jpg, registry provenance; exact expense card remains separate from illustrative photo.",
+        "midground": "public/episodes/002/media/nasa-pleiades-2008.jpg, registry provenance; exact expense card remains separate from illustrative photo. Shared EditorialMediaFrame provides soft 32px outer/25px inner rounded corners, 6px light surround and subtle shadow; crop/reveal stays inside, credits remain directly underneath.",
         "foreground": "Unboxed 24-character word-caption band above the 560px torso-cropped Concept C observer, facial stroke scale .62; citations under graphics."
       },
       "camera": {

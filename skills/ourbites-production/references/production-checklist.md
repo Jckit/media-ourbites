@@ -45,6 +45,11 @@ affected cells when code, assets or direction changes; recheck invalidated evide
   A fallback keeps a draft runnable; it does not fulfil an explicit request for
   real-life assets. Investigate a source/terms-verified alternative before spending
   another pass on cosmetic changes while that requested production gap remains open.
+- **Real-world media treatment:** use a soft rounded-corner frame, light edge and
+  restrained shadow by default (`EditorialMediaFrame`), keeping any crop/reveal
+  inside its rounded mask. Keep source/context credits directly underneath.
+  A different treatment needs explicit shot direction; raw rectangular imports
+  do not satisfy the current Ourbites photo-treatment brief.
 - **Motion/reference:** identify the implemented object action, transition or
   timing choice. Copying a palette/character alone does not apply animation style.
 - **Character:** keep the selected identity; check whether the appearance adds

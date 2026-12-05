@@ -42,6 +42,7 @@ const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES, m1ChargeApproach, m1PressFrami
     './framework/captions/WordCaptionOverlay': {WordCaptionOverlay:()=>null},
     './framework/captions/caption-layout': layout,
     './framework/motion/EditorialGrid': {EditorialGrid:()=>null},
+    './framework/motion/EditorialMediaFrame': {EditorialMediaFrame:()=>null},
     './framework/scene-kit': sceneKit,
     './framework/characters/OurbitesHostConceptC':{OurbitesHostConceptC:()=>null},
     './framework/characters/concept-c-observer':observerApi,

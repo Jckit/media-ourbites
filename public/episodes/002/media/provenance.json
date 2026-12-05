@@ -15,12 +15,13 @@
       "copyright_notice": "Crown copyright; embedded source metadata additionally cites Open Government Licence v3",
       "verification": "Publisher Flickr page and its CC BY 2.0 link independently checked; Commons description/EXIF agree on DSIT authorship and event. Not the excluded No10 portrait.",
       "use": "Hook archival company context only, expressly labelled 2024; no claim that the handshake depicts financing, the 2026 filing or endorsement.",
-      "changes": "CSS crop, animated framing/reveal; source photograph itself unchanged.",
+      "changes": "Shot-owned CSS crop/reveal/reframe inside EditorialMediaFrame: soft rounded corners, light edge and subtle shadow; original photograph bytes unchanged.",
       "on_screen_credit": "Alecsandra Dragoi / DSIT · Crown © · CC BY 2.0 · crop",
       "fallback": "Original reported-loss typography on supplied dark amber grid.",
       "checked_date": "2026-12-03",
       "sha256": "5afbfb4c731dd10117498e6b9a0a9698be72ea14d827296059170596b5a434eb",
-      "status": "source-and-reuse-terms-verified-for-draft; final human media review pending"
+      "status": "source-and-reuse-terms-verified-for-draft; final human media review pending",
+      "presentation_component": "src/framework/motion/EditorialMediaFrame.tsx"
     },
     {
       "id": "nasa-pleiades-2008",
@@ -36,12 +37,13 @@
       "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
       "verification": "Commons creator/date/PD designation and current NASA factual/editorial media-use guidance checked. Historical exact gallery URL now redirects to gallery index, disclosed. No identifiable people; incidental equipment marks are not isolated or used as branding.",
       "use": "Compute beat: illustrative infrastructure, visibly labelled NASA 2008 / not Anthropic. No claim this is Anthropic equipment, modern AI hardware or evidence of its costs.",
-      "changes": "CSS crop, animated framing/reveal; source photograph unchanged.",
+      "changes": "Shot-owned CSS crop/reveal/reframe inside EditorialMediaFrame: soft rounded corners, light edge and subtle shadow; original photograph bytes unchanged.",
       "on_screen_credit": "Marco Librero / NASA Ames · cropped",
       "fallback": "Original unbranded server-rack illustration retained in prior cut.",
       "checked_date": "2026-12-03",
       "sha256": "82dd9af001f61c8ebfc51bdaa02e2077bf012f5de96d8ccadd1ccd731564df74",
-      "status": "source-and-reuse-terms-verified-for-draft; final human media review pending"
+      "status": "source-and-reuse-terms-verified-for-draft; final human media review pending",
+      "presentation_component": "src/framework/motion/EditorialMediaFrame.tsx"
     }
   ],
   "excluded": [

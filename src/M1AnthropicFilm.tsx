@@ -4,6 +4,7 @@ import {OurbitesHost} from './OurbitesHost';
 import episode from '../episodes/002/m1-episode.json';
 import {WordCaptionOverlay} from './framework/captions/WordCaptionOverlay';
 import type {WordCaptionCue} from './framework/captions/word-captions';
+import {EditorialMediaFrame} from './framework/motion/EditorialMediaFrame';
 import {EditorialGrid, type EditorialGridTone} from './framework/motion/EditorialGrid';
 import {scenePalette} from './framework/scene-kit';
 import {OurbitesHostConceptC} from './framework/characters/OurbitesHostConceptC';
@@ -213,12 +214,13 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
     {n===0 && <div style={{position:'absolute',inset:0,
       opacity:phase(s,.55,1.05)*(1-phase(s,3.3,3.8)),transform:`translateX(${-130*phase(s,3.3,3.8)}px)`}}>
       <div style={{position:'absolute',left:72,top:650,fontSize:23,color:'#BDD2D1',fontWeight:700}}>ARCHIVE · ANTHROPIC VISIT · OCT 2024</div>
-      <div style={{position:'absolute',left:72,top:690,width:936,height:350,overflow:'hidden',
-        clipPath:`inset(0 ${100*(1-phase(s,.55,1.05,arrive))}% 0 0)`}}>
+      <EditorialMediaFrame style={{left:72,top:690,width:936,height:350}}>
+      <div style={{width:'100%',height:'100%',clipPath:`inset(0 ${100*(1-phase(s,.55,1.05,arrive))}% 0 0)`}}>
         <Img src={staticFile('episodes/002/media/anthropic-visit-2024.jpg')}
           style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'50% 30%',
             transform:`scale(${1.07-.07*phase(s,.6,3)})`}}/>
       </div>
+      </EditorialMediaFrame>
       <div style={{position:'absolute',left:72,top:1053,fontSize:20,color:'#BDD2D1'}}>Alecsandra Dragoi / DSIT · Crown © · CC BY 2.0 · crop</div>
     </div>}
     <svg viewBox="0 0 1080 1920" style={{position:'absolute',inset:0,width:'100%',height:'100%'}}>
@@ -301,13 +303,14 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
     {n===4 && <>
       <div style={{position:'absolute',left:72,top:190,fontSize:37,fontWeight:900,letterSpacing:1,
         transform:`translateY(${35*(1-phase(s,0,.5,arrive))}px)`}}>COMPUTE + INFRASTRUCTURE</div>
-      <div style={{position:'absolute',left:72,top:280,width:936,height:670,overflow:'hidden',
-        clipPath:`inset(${100*(1-phase(s,.05,.7,arrive))}% 0 0 0)`,
+      <EditorialMediaFrame style={{left:72,top:280,width:936,height:670,opacity:phase(s,.02,.4),
         transform:`perspective(1800px) rotateY(${-4*(1-phase(s,.1,1))}deg)`}}>
+      <div style={{width:'100%',height:'100%',clipPath:`inset(${100*(1-phase(s,.05,.7,arrive))}% 0 0 0)`}}>
         <Img src={staticFile('episodes/002/media/nasa-pleiades-2008.jpg')}
           style={{width:'100%',height:'100%',objectFit:'cover',objectPosition:'60% 50%',
             transform:`scale(${1.12-.12*phase(s,0,3.7)}) translateX(${-16*phase(s,0,3.7)}px)`}}/>
       </div>
+      </EditorialMediaFrame>
       <div style={{position:'absolute',left:108,top:650,width:754,padding:'20px 30px',boxSizing:'border-box',
         background:'#FFFEF9',border:`3px solid ${orange}`,boxShadow:'12px 16px 0 #142B3826',
         opacity:phase(s,.9,1.3),transform:`translate(${140*(1-phase(s,.9,1.9,arrive))}px, ${150*(1-phase(s,.9,1.9,arrive))}px) rotate(${-4*(1-phase(s,.9,1.9,arrive))}deg)`}}>
