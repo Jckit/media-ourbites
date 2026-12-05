@@ -49,7 +49,12 @@ affected cells when code, assets or direction changes; recheck invalidated evide
   restrained shadow by default (`EditorialMediaFrame`), keeping any crop/reveal
   inside its rounded mask. Keep source/context credits directly underneath.
   A different treatment needs explicit shot direction; raw rectangular imports
-  do not satisfy the current Ourbites photo-treatment brief.
+  do not satisfy the current Ourbites photo-treatment brief. Background-removed
+  subjects may instead use clean natural alpha edges and a restrained shadow;
+  record the edit/derivative provenance and keep archival/context labels.
+- **Persistent background:** keep the supplied checkered rear plane visible through
+  the whole film and lower caption/presenter area. Use a continuous motion clock,
+  sufficiently visible texture and gradual colour blends, not whole-scene colour cuts.
 - **Motion/reference:** identify the implemented object action, transition or
   timing choice. Copying a palette/character alone does not apply animation style.
 - **Character:** keep the selected identity; check whether the appearance adds

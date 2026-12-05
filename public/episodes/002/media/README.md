@@ -8,3 +8,6 @@ These two third-party photographs are excluded from the repository software lice
 Credits must travel with every review/export and any future authorized publication. On-screen shortened credits sit directly under the respective image; complete titles, source and terms remain here and in the episode review packet. Source/term verification is not human final-media or publication approval.
 
 Current Ourbites presentation: shared soft rounded-corner frame, light edge and restrained shadow (`EditorialMediaFrame`); image crops/reveals occur inside the rounded mask. Source photograph bytes remain unchanged.
+
+
+Edited derivative: `anthropic-archive-cutout.png` uses the left subject from the DSIT2024 photograph under the same CC BY2.0 source terms. AI-assisted background removal/upper-torso extraction; not a pixel-exact reproduction. Original retained. Shown as **Edited archive2024**, without lip-sync, attributed quote or a claim of a new event/action. Human likeness/context review pending. Natural alpha edge and subtle shadow are intentional instead of a rectangular photo frame.

@@ -35,6 +35,7 @@ for (const pose of ['neutral','explain','think','point','react']) {
   }
 }
 
+const backgroundApi=loadTsx(fs.readFileSync('src/m1-background.ts','utf8'),'m1-background.ts');
 const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES, m1ChargeApproach, m1PressFraming, m1PressInputPose, m1FinancingPose} = loadTsx(fs.readFileSync('src/M1AnthropicFilm.tsx','utf8'),
   'M1AnthropicFilm.tsx', {
     './OurbitesHost': {OurbitesHost:newHost},
@@ -47,6 +48,7 @@ const {m1PressPose, m1FilmShotAt, M1_REVIEW_CUES, m1ChargeApproach, m1PressFrami
     './framework/characters/OurbitesHostConceptC':{OurbitesHostConceptC:()=>null},
     './framework/characters/concept-c-observer':observerApi,
     './m1-observer':m1Acting,
+    './m1-background':backgroundApi,
   });
 const previousScene = execFileSync('git', ['show','0a8099e:src/M1AnthropicFilm.tsx'], {encoding:'utf8'});
 const previousPose = loadTsx(previousScene, 'previous-M1AnthropicFilm.tsx', {
@@ -175,3 +177,17 @@ const poseMarkup=renderToStaticMarkup(React.createElement(newC,{pose:'think',pos
 assert.ok(!poseMarkup.includes('NaN'));
 assert.notEqual(poseMarkup,renderToStaticMarkup(React.createElement(newC,{pose:'think',expression:'neutral'})));
 console.log('Passed financing-card match cut and bounded articulated observer poses across the complete clock.');
+
+for(let f=0;f<1103;f++){
+ const bg=backgroundApi.m1BackgroundAt(f/30,candidateCues);
+ assert.ok(bg.mix>=0&&bg.mix<=1&&bg.travel>=0&&bg.travel<=1);
+}
+for(const cue of candidateCues.slice(1,6)){
+ const a=backgroundApi.m1BackgroundAt(cue-1e-5,candidateCues),b=backgroundApi.m1BackgroundAt(cue+1e-5,candidateCues);
+ assert.equal(a.tone,b.tone);assert.equal(a.nextTone,b.nextTone);
+ assert.ok(Math.abs(a.mix-b.mix)<.0001);
+ assert.ok(Math.abs(a.travel-b.travel)<.0001);
+ close(backgroundApi.m1BackgroundAt(cue,candidateCues).mix,.5);
+}
+assert.throws(()=>backgroundApi.m1BackgroundAt(0,[0,1,1]),/Invalid/);
+console.log('Passed persistent rear-plane clock and smooth tint blends through every foreground cut.');

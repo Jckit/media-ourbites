@@ -5,7 +5,8 @@ import episode from '../episodes/002/m1-episode.json';
 import {WordCaptionOverlay} from './framework/captions/WordCaptionOverlay';
 import type {WordCaptionCue} from './framework/captions/word-captions';
 import {EditorialMediaFrame} from './framework/motion/EditorialMediaFrame';
-import {EditorialGrid, type EditorialGridTone} from './framework/motion/EditorialGrid';
+import {m1BackgroundAt} from './m1-background';
+import {EditorialGrid} from './framework/motion/EditorialGrid';
 import {scenePalette} from './framework/scene-kit';
 import {OurbitesHostConceptC} from './framework/characters/OurbitesHostConceptC';
 import {observerAt} from './framework/characters/concept-c-observer';
@@ -206,11 +207,11 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
     1, 1.08-.04*beat(0,2.2), 1.06];
   const zoom = zooms[n];
   const hostPose = n===0 ? (s<2.8?'react':'think') : n===2 && s>2.8 ? 'react' : n===4 ? 'react' : n===5 ? 'think' : 'explain';
-  const tones: EditorialGridTone[] = ['amber','ice-white','violet','teal','electric-blue','amber'];
+  const background=m1BackgroundAt(t,cues);
   const observer=observerAt(t,m1ObserverPerformance(cues));
   const body=m1BodyAt(t,cues);
   return <AbsoluteFill style={{backgroundColor: cream, color: ink, fontFamily: 'Arial, sans-serif'}}>
-    <EditorialGrid tone={tones[n]} dark={n===0} travel={n===3?p:beat(.15,Math.min(3,shot.duration))}/>
+    <EditorialGrid {...background} textureOpacity={.72} bottomFade={false}/>
     {n===0 && <div style={{position:'absolute',inset:0,
       opacity:phase(s,.55,1.05)*(1-phase(s,3.3,3.8)),transform:`translateX(${-130*phase(s,3.3,3.8)}px)`}}>
       <div style={{position:'absolute',left:72,top:650,fontSize:23,color:'#BDD2D1',fontWeight:700}}>ARCHIVE · ANTHROPIC VISIT · OCT 2024</div>
@@ -229,7 +230,7 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
         <clipPath id="film-page"><rect x="215" y="480" width="680" height="690"/></clipPath>
       </defs>
 
-      <g transform={`translate(540 540) scale(${zoom}) translate(-540 -800)`}>
+      <g transform={`translate(540 540) scale(${zoom}) translate(-540 -800)`} opacity={n===0?1-phase(s,shot.duration-.9,shot.duration-.15):1}>
 
       {n === 0 && <>
         <defs><clipPath id="m1-hook-type"><rect x="70" y="400" width="940" height="380"/></clipPath></defs>
@@ -322,6 +323,12 @@ export const M1AnthropicFilm: React.FC<FilmProps> = ({audioSrc = null, cues = M1
       <div style={{position:'absolute',left:72,top:1000,fontSize:23,fontWeight:700}}>Illustrative infrastructure · NASA, 2008 · not Anthropic</div>
       <div style={{position:'absolute',left:72,top:1034,fontSize:21}}>Photo: Marco Librero / NASA Ames · cropped</div>
     </>}
+    {n===5 && <div style={{position:'absolute',left:72,top:660,width:460,height:440,
+      opacity:phase(s,3.15,3.8),transform:`translateY(${65*(1-phase(s,3.15,4,arrive))}px)`}}>
+      <Img src={staticFile('episodes/002/media/anthropic-archive-cutout.png')} style={{width:420,height:420,
+        objectFit:'contain',objectPosition:'50% 100%',filter:'drop-shadow(8px 10px 8px #142B3826)'}}/>
+      <div style={{fontSize:18,whiteSpace:'nowrap'}}>Edited archive 2024 · Dragoi / DSIT · CC BY 2.0</div>
+    </div>}
     {n===3 && <div style={{position:'absolute',inset:0,transform:'translateY(-300px)'}}>
       <M1PressLedgerScene localSeconds={Math.min(9.99,p*10)} integrated/>
     </div>}

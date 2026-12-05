@@ -126,3 +126,6 @@ Place a small source citation directly beneath the factual graphic it supports. 
 ## Real-life asset framing · December 3 direction
 
 Treat sourced photos/video as edited editorial assets: use `EditorialMediaFrame` for a soft rounded mask, light border and subtle shadow, with the shot-owned crop/reveal inside it and small credits directly underneath. Preserve image integrity, context labels and source provenance; this is a reusable presentation treatment, not permission to fabricate or obscure evidence. Check actual encoded corners and reveal states before marking inclusion complete.
+
+
+December5 clarification: real-life assets may also be edited into background-removed foreground cutouts with natural soft alpha edges and subtle shadows, rather than boxed photos. Record the original source/licence and editing method, preserve identity/context and flag generative edits for likeness review. Keep the supplied checkered rear plane continuously visible at useful opacity, including lower frame; blend colour changes gradually on a continuous clock rather than resetting/cutting the whole background at each foreground shot.
