@@ -156,5 +156,7 @@
       ],
       "commons_searches": []
     }
-  }
+  },
+  "m1_selected_asset_registry": "public/episodes/002/media/provenance.json",
+  "m1_asset_status": "2026-12-03: two photographs source/terms verified for draft; actual rendered inclusion tracked in M1-DIRECTOR-PACKET.md; human final review pending. Older scenes below are historical discovery, not current nine-month claims."
 }

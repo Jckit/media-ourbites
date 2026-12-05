@@ -1,0 +1,15 @@
+{
+  "status": "original-procedural-review-candidate",
+  "external_samples": [],
+  "description": "Sparse 88 BPM original eight-bar cue, sine-based pads/plucks; seeded original noise/tone SFX.",
+  "release_approval": "Owner listening and final-media approval remain required",
+  "assets": {
+    "curious-bed.wav": "3b125ec3a47a7507e432504fab0d15af9bbdadec9baa5d4f669dfcfa981a9ca6",
+    "paper-lift.wav": "92b7ce13599fd1a2ab2a21409bae6f411030d2493b092a0dda89bc0de2f576eb",
+    "paper-turn.wav": "5dff42afc2e219ac013bb7257f9714c426df9b69953a3bea498f917ee9416d7c",
+    "press.wav": "2dc24ebdfc293e8c08d212a9450978f498f4552024b2058d1f50680ec919ba86",
+    "ledger-land.wav": "043560bfed7f6a63ec1a61b2a4cf3acc50aaad98ee328b1f4d5b47c165eb5908",
+    "value-mark.wav": "225f8e8f69b42bfd05e11c2bbbe572932f7696c1b9a4c1f6919fe7fb4a2ce273",
+    "server-start.wav": "80daf84e5da0bc432f7beeb47a1f1768389dd6efb2d54ddd0401104211dfada3"
+  }
+}

@@ -5,6 +5,18 @@ description: Produce and refine Ourbites business explainer scripts, sourced epi
 
 # Ourbites production
 
+## During production
+
+Use the [live production checklist](references/production-checklist.md) in the
+episode's existing handoff/`PRODUCTION.md`. Read it on resume; update each step as
+it is done, including per-shot backgrounds, real-world assets/fallbacks and actual
+rendered inclusion. New episode shells include the template. Keep gaps and reasons
+visible when handing over a partial draft; checklist completion is not human approval.
+
+## Music and effects handoff
+
+The Creative Director owns the episode's music/SFX direction and cue sheet. Justin's December5 direction is narration plus selected SFX, with music OFF unless a specific verified trending track is selected and its reuse terms checked. Production must implement the cue-clock-bound mix, duck music beneath speech, preserve narration/caption timing, verify sound provenance and provide the complete audible cut. Viewer must assess intelligibility, taste, sync, fades and tails at 1×. Do not silently deliver narration-only media as a completed sound pass; intentional silence needs an explicit editorial reason. An original procedural review bed is a candidate until listened to, not an accepted channel soundtrack. See `episodes/002/audio-cues.md` and `scripts/build_sound_design.py` for the current implemented pass.
+
 ## Visual handoff
 
 After the current research/script, invoke the Creative Director skill to author [validated animation tickets](../ourbites-creative-director/references/animation-tickets.md) under the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md). Run the validator before handing tickets to motion/Codex, and give the same ticket to the viewer. This is a documented agent workflow, not an automated director/downloader; executable orchestration belongs to issue43.
@@ -26,6 +38,7 @@ Justin wants playful, engaging explanations with slight banter. Use a curious, l
 - Keep uncertainty and numerical explanations clear. Do not put a punchline over the key calculation or imply a possible deal is confirmed.
 - Example tone: "Same shares. Smaller percentage. Rude." Follow it with the explanation of why a lower percentage does not automatically mean lost value.
 - Read the script aloud. Cut any joke that delays the answer, requires explanation, or sounds like a presenter trying too hard. Playfulness is a voice preference, not a promise of retention.
+- Write one thought per spoken sentence; avoid packing multiple explanations into a long sentence. Keep necessary technical vocabulary and exact financial meaning. Use blank lines to mark natural beat boundaries. Generate through `scripts/generate_lead_voice.py`: the shared preset limits complete-sentence sections to 28 words, defaults to one sentence per section and neutral delivery, joins raw sections with a controlled pause, then applies the preset processing once. The November 30 natural-processing candidate retains the chosen speed without a denoiser or pitch shift; likeness requires listening approval. Use `--dry-run` to inspect boundaries before synthesis. Scene emotion is opt-in. Review the final WAV for robotic drift, numbers, endings and joins, and align captions to that exact processed file. A successful generation is not listening approval.
 
 ## Produce one reviewable episode
 
@@ -100,3 +113,24 @@ In the shot plan, name the **focal object, visual change, reading goal and inten
 **Status/feedback scope:** this document records a new visual-motion *direction*, not finished components, a final character redesign or a reset of the existing 3/3 viewer subjective-revision cap. FW-07 owns motion/prop primitives and anchors; FW-08 owns configurable scene choreography and transitions. Follow roadmap ownership and obtain genuine 432×768 evidence before calling an implementation verified.
 
 For authoring editorial-paper scenes, route to [ourbites-paper-collage](../ourbites-paper-collage/SKILL.md). Choose the visual recipe from the reading goal; do not treat a demonstration clip as a required episode template.
+
+## Phone-scale text and presenter · November 30 feedback
+
+Use one narration-caption layer rather than upper headlines plus lower explanatory sentences. Shared caption grouping defaults to about 24 characters per line, preserving words, numbers, measured times and authored beat breaks. Use an 864px maximum box and 80px caption type on a 1080px canvas; prefer one line, allowing an exceptional long word or physical overflow to wrap. Keep source/period evidence separate. For M1, the enlarged lower-right host reacts to key reveals and returns gaze to the viewer; it never operates the graphics. Caption timing from local ASR remains unreviewed until checked by listening, and audio/profile changes require alignment against the new processed WAV.
+
+## Source placement and supplied backgrounds · November 30 correction
+
+Latest December5 direction: do not show source/licence-credit footers under assets or graphics. Put full citations/attribution in the accompanying export credits and MP4 metadata. Keep reporting-period context inside the relevant data graphic when it defines the figures. Reuse the six supplied `public/ourbites-grids` assets through `EditorialGrid`, choosing color by scene meaning, and the existing shared scene palette. Do not replace these with an invented faint grid or hide the lower background under a large cream panel. Background restoration does not by itself satisfy the reference motion/depth standard.
+
+
+## Real-life asset framing · December 3 direction
+
+Treat sourced photos/video as edited editorial assets: use `EditorialMediaFrame` for a soft rounded mask, light border and subtle shadow, with the shot-owned crop/reveal inside it; full credits accompany the export off screen. Preserve image integrity, context labels and source provenance; this is a reusable presentation treatment, not permission to fabricate or obscure evidence. Check actual encoded corners and reveal states before marking inclusion complete.
+
+
+December5 clarification: real-life assets may also be edited into background-removed foreground cutouts with natural soft alpha edges and subtle shadows, rather than boxed photos. Record the original source/licence and editing method, preserve identity/context and flag generative edits for likeness review. Keep the supplied checkered rear plane continuously visible at useful opacity, including lower frame; blend colour changes gradually on a continuous clock rather than resetting/cutting the whole background at each foreground shot.
+
+
+## Latest owner direction · December5 audio and asset relevance
+
+Music stays OFF unless a specific verified trending track is selected with appropriate reuse terms. Do not substitute the procedural bed or flag intentional music-off as a missed stage. Keep narration/relevant effects and record the choice. Remove on-screen source/licence-credit footers under assets/graphics; carry full attribution, source links and edit notes in accompanying export credits and MP4 metadata. Keep essential factual periods/cash/illustrative qualifiers. Every image/cutout must explain the current spoken idea: remove unmotivated inserts rather than adding them merely because available. Current M1 handshake image and closing cutout are retired/rejected; do not restore without new direction.
