@@ -5,13 +5,21 @@ description: Produce and refine Ourbites business explainer scripts, sourced epi
 
 # Ourbites production
 
+## During production
+
+Use the [live production checklist](references/production-checklist.md) in the existing episode handoff. New [episode workspaces](../../scripts/create_episode_workspace.py) include it. Update it shot by shot. Record intended versus visible assets, medium, environment, caption choice, provenance and real review coverage. Leave missing originals or rights blocked and identify the visible fallback. No checklist status constitutes human approval.
+
+Route caption choices to the [Creative Director](../ourbites-creative-director/SKILL.md#direct-captions-with-the-picture) during shot planning, again on the measured read and at export. Use the [caption guide](../../styles/REEL-CAPTIONS.md). Keep the director's decisions in the existing caption-direction.json and link each shot in the live checklist. A spoken stress or detected name is a suggestion. The editor preserves the clock and implements the selected treatment.
+
+For new documentary episodes, follow the [documentary contract](../../styles/OURBITES-HYBRID-EDITORIAL.md#c-editorial-documentary), [read preparation](../../styles/SPOKEN-COPY.md) and [editable delivery](../../styles/FILMCRAFT-EDIT.md). Keep music off unless explicitly selected and cleared. Retain qualified source evidence off screen.
+
 ## Visual handoff
 
 After the current research/script, invoke the Creative Director skill to author [validated animation tickets](../ourbites-creative-director/references/animation-tickets.md) under the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md). Run the validator before handing tickets to motion/Codex, and give the same ticket to the viewer. This is a documented agent workflow, not an automated director/downloader; executable orchestration belongs to issue43.
 
 ## Start with the existing project
 
-Canonical workspace: `C:/Users/Justin/Documents/ChatGPT/Businesses/business-and-chats`.
+Use the active checkout and its episode workspace.
 Read its `SOP.md`, `WORKFLOW.md`, and current episode manifest before changing production work. If moved, locate the project rather than scaffold a duplicate. Preserve existing user edits.
 
 Brand: **Ourbites**. Promise: bite-sized explanations of business. Explain one business move, its mechanism, and why it matters to a beginner. Use clear language and original reasoning. Avoid generic news recaps and investment predictions.
@@ -65,7 +73,7 @@ The metadata-only MVP lives at `asset_research.py`. For pilot 001, run `python a
 
 Read [research/CHARACTER-ASSETS.md](../../research/CHARACTER-ASSETS.md) and the two profiles [protagonist](../../characters/protagonist/profile.json) and [Dario example](../../characters/dario-amodei/profile.json) before writing a character-heavy shot plan. **Ourbites videos must have the same recurring fictional protagonist**, currently represented by a **provisional hybrid SVG**: a round cream face, navy hair tuft and brows, teal torso, thin ink limbs, mild skeptical humor. Reuse [src/OurbitesHost.tsx](../../src/OurbitesHost.tsx) and its five poses; no new host concept is silently declared canonical or approved.
 
-Every new episode's `character_cast` identifies the host's scene beats and any named real-person illustrations. The host should function as a curious guide, not displace the data or tell a fake historical story. For people like Dario Amodei, verify source identity and appearance via credible original photos, then create one base illustrated likeness with pose variants. **Never publish an unapproved real-person asset**. When Justin requests a design iteration, a clearly labeled draft preview may show the proposed likeness for review; this does not approve it or pretend AI art is a historical photo or someone's real voice. Media sources, credits, potential depiction/disclosure and human approvals still apply. Validate cast with `python scripts/validate_character_cast.py episodes/002/episode.json`. A passing draft cast means structurally ready for **review**, not approved for publishing.
+Set character_cast.protagonist to null for subject-led documentaries. Record any separately directed cast and permission checks.
 
 ## Illustrated 2D animation style (user direction; PR #2 clarification 2026-10-28)
 
@@ -87,7 +95,7 @@ Read [styles/OURBITES-HYBRID-2.5D.md](../../styles/OURBITES-HYBRID-2.5D.md) befo
 
 ## Word-synchronized captions and selective identity styling (2026-11-01)
 
-New narrated work must align the *final* source narration audio at word level; one brief opacity/position fade per spoken word (not full-sentence entrances). Author stable line groups and semantic variants for names, companies and meaningful emphasis using `src/framework/captions/WordCaptionOverlay.tsx`. Real company logos must be versioned, rights-reviewed local assets; use a typographic fallback otherwise. Existing Anthropic phrase-based cues are **not word-aligned** and cannot be relabeled or guessed. `sourceTimeSeconds=frame/fps*playbackSpeed` for the established 1.1× narration. Synthetic caption fixture is visual/test data only. Minor decorative offsets/patterns may be seeded by stable episode ID; never randomize claims, caption timings or character identity. No claim of better retention until measured.
+New narrated work must align the *final* source narration audio at word level; one brief opacity/position fade per spoken word (not full-sentence entrances). Use a neutral preview, then run `python scripts/build_captions.py <clock.json> --require-direction` with the director's completed plan before production. Pass the compiled direction to CaptionGraphic or the FilmCraft caption renderer. Check the actual moving picture with sound after assembly. Real company logos must be versioned, rights-reviewed local assets; use a typographic fallback otherwise. Existing Anthropic phrase-based cues are **not word-aligned** and cannot be relabeled or guessed. `sourceTimeSeconds=frame/fps*playbackSpeed` for the established 1.1× narration. Synthetic caption fixture is visual/test data only. Minor decorative offsets/patterns may be seeded by stable episode ID; never randomize claims, caption timings or character identity. No claim of better retention until measured.
 
 ## Optional editorial paper-collage motion (new human reference, 2026-10-28)
 

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from scripts.validate_animation_tickets import check_shape, validate
+from scripts.validate_animation_tickets import check_shape, validate, validate_render_clock
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,6 +12,24 @@ class AnimationTicketTests(unittest.TestCase):
     def setUp(self):
         self.real = json.loads((ROOT / 'episodes/002/animation-tickets.json').read_text(encoding='utf-8'))
         self.synthetic = json.loads((ROOT / 'examples/warehouse-animation-tickets.json').read_text(encoding='utf-8'))
+
+    def test_environment_and_sequential_render(self):
+        plan = copy.deepcopy(self.synthetic)
+        with self.assertRaisesRegex(ValueError, "missing environment"):
+            validate(plan, require_environments=True)
+        plan["schema_version"] = 2
+        for ticket in plan["tickets"]:
+            ticket["environment"] = dict(place="Loading dock", lighting="Skylight",
+                                         action="Cart passes", handoff="Follow the parcel")
+        self.assertEqual(validate(plan, require_environments=True), 2)
+        cues = [0] + [t["timing"]["end_source_seconds"] for t in plan["tickets"]]
+        validate_render_clock(plan, {"cues": cues})
+        with self.assertRaisesRegex(ValueError, "differs from render cue"):
+            validate_render_clock(plan, {"cues": [0, cues[1]+.1, cues[2]]})
+        for layer in plan["tickets"][0]["layers"]:
+            plan["tickets"][0]["layers"][layer] = "same surface"
+        with self.assertRaisesRegex(ValueError, "distinct environment"):
+            validate(plan)
 
     def test_contrasting_contracts(self):
         self.assertEqual(validate(self.real), 2)

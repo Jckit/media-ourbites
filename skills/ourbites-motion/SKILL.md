@@ -7,6 +7,8 @@ description: Design, implement and review reusable Ourbites 2D-first motion comp
 
 Read the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md) and the selected [animation ticket](../ourbites-creative-director/references/animation-tickets.md). Validate the ticket before implementation. Use its separate spatial/time controls, contact anchor, camera owner and reading regions; render deviations must be recorded for the viewer.
 
+For documentary edits use the [shared staging and timing rules](../../styles/OURBITES-HYBRID-EDITORIAL.md#c-editorial-documentary) and [FilmCraft guide](../../styles/FILMCRAFT-EDIT.md). Treat motion techniques as options. Tie independent entrances to spoken changes, preserve a clear focal point and inspect overlap, hold and exit in the encoded result.
+
 ## Implementation boundary
 
 - Reuse `src/framework/scene-kit.tsx`, `src/CharacterStage.tsx` and `src/OurbitesHost.tsx` rather than writing a new unrelated graphics pipeline. Inspect existing `src/framework/motion` helpers before adding anything; no speculative engine.

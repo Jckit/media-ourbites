@@ -27,7 +27,7 @@ def parse_args(argv=None) -> argparse.Namespace:
     parser.add_argument("--ffmpeg", default="ffmpeg", help="FFmpeg executable or PATH entry")
     parser.add_argument("--backend", choices=("vulkan", "cpu", "cuda"), default="vulkan")
     parser.add_argument("--threads", type=int, default=4)
-    parser.add_argument("--processing", choices=("raw", "clean", "selected"), default="selected")
+    parser.add_argument("--processing", choices=("raw", "clean", "selected", "natural"), default="selected")
     parser.add_argument("--no-polish", action="store_true", help="Legacy alias for --processing raw")
     parser.add_argument("--tempo-scale", type=float, default=1.06, help=">1 is faster, <1 slower")
     parser.add_argument("--pitch-scale", type=float, default=0.96, help="0.96 lowers frequency by 4%%")
@@ -65,14 +65,17 @@ def audio_filters(args) -> str:
     """Return a deterministic FFmpeg filter graph, or empty string for raw."""
     if args.processing == "raw":
         return ""
-    filters = [
-        "highpass=f=75",
-        f"afftdn=nr={args.noise_reduction_db:g}:nf={args.noise_floor_db:g}:tn=1",
-    ]
+    # Natural preserves the reference timbre: no denoiser or pitch/formant shift.
+    # Retain the former selected chain for matched A/B listening.
+    filters = [] if args.processing == "natural" else ["highpass=f=75"]
+    if args.processing != "natural" and args.noise_reduction_db > 0:
+        filters.append(f"afftdn=nr={args.noise_reduction_db:g}:nf={args.noise_floor_db:g}:tn=1")
     if args.processing == "selected":
         filters.append(
             f"rubberband=tempo={args.tempo_scale:g}:pitch={args.pitch_scale:g}:formant=preserved"
         )
+    elif args.processing == "natural":
+        filters.append(f"atempo={args.tempo_scale:g}")
     filters += ["loudnorm=I=-19:TP=-1.5:LRA=11", "volume=0.96"]
     return ",".join(filters)
 

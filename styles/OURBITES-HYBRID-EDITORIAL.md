@@ -2,6 +2,32 @@
 
 Current authority, 2026-11-04. Other skills link here; historical review records do not override it. Reference influence is approximately **90% motion/editing grammar, 10% recognizable Ourbites identity**, a qualitative direction, never a frame quota or permission to copy artwork. Small improvements must accumulate in the same working system.
 
+## C editorial documentary
+
+Default to the narrator and the subject. A recurring presenter is optional. This section governs new documentaries. Earlier illustrated and host-specific guidance applies only to those formats.
+
+### Editing inside a sentence
+
+Start with what the viewer should recognize when the sentence ends. Identify the smallest change that would get them there. For each important shift write a short instruction in the existing shot ticket. Name the spoken landmark, what stays recognizable, what changes, the crossing to protect and the last useful frame. A good direction can be as short as “Keep the buyers visible. Bring in the actual product on bought. Clear space for the amount before it is said.”
+
+1. **Choose the evidence.** Look for the person, identifiable place, exact product, action or primary document. A contemporary photograph may identify a brand without documenting a historical event. Distinguish those jobs in credits. Reject a generic clip if it would make equal sense in another story.
+2. **Choose the boundary.** Preserve the scene for activity and the document for proof. Isolate an object when its surroundings are irrelevant, its contour matters, or it must travel between places. Keep faces as still photographs in this treatment. A still can enter on a straight cut. For a real event, prefer actual footage when it shows the decisive action.
+3. **Compose for the next fact.** Block the landing before the entrance. Leave space where the next object will arrive. Decide what should pass in front and what may disappear. A meaningful overlap can convey ownership or scale. Keep faces, identifying details, captions and figures legible along the entire path.
+4. **Give the layers separate clocks.** Link important entries to measured words. Lead with context when helpful. Do not lead with an unspoken answer. Choose a quick accent for a consequence, a slower move to establish a place, or a hold when the viewer is already reading. No minimum number of assets, transitions or moves.
+5. **Compare on identical audio.** Watch a representative passage at 1×. Without reading subtitles, name the subject, change and outcome. Step across occlusions, the first legible frame of each figure, and the next cut. Inspect the final encode again after revisions. Recheck even if all component tests are green.
+
+### Environments
+
+Use the environment as a continuous place for successive actions. Set place, light, action, handoff and distinct background, middle and foreground planes in version 2 tickets. Hold a recognisable detail across cuts. Drift the shared grid in global time. Use a single readable crop for moving archive and choose a period frame only when it clarifies context. Keep transitions clear of the subtitle band.
+
+### Documentary mix
+
+Plan running time with [the mix](documentary-mix.json). Assign one lead per interval. Measure it with the actual frame count and report secondary generated layers separately. The mix guides sourcing. Do not pad footage to hit a percentage. Real events require traceable evidence. A photographic illustration can explain a hypothetical example if the source log distinguishes it from evidence.
+
+### Editable captions
+
+Follow [director-led caption choices](REEL-CAPTIONS.md), [voice preparation](SPOKEN-COPY.md) and [editable delivery](FILMCRAFT-EDIT.md). Retain source records off screen. Do not reveal an amount, unit or comparison before the spoken cue. Watch the full export at phone scale with sound and inspect adjacent frames around changes. Reopen changed rows in the live checklist.
+
 ## What the viewer sees
 
 Choose a recognizable hero object and show what changes, why, and what the viewer learns. Typography supports the focal action; narration/captions carry sentences. Editorial-first storytelling is the channel default. Paper collage, scenic/hybrid environments, 2.5D and restrained low-poly surfaces are optional tools. No mandatory room, paper folio, simulation, multiple locations or constant movement.

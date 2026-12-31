@@ -32,6 +32,8 @@ jobs:
             }
             Write-Host "Parsed $path"
           }
+      - name: Install image checks
+        run: python -m pip install -r requirements-framework.txt
       - name: Python editorial and media research tests
         run: python -m unittest discover -s tests -v
       - name: Validate contrasting animation direction tickets
@@ -53,6 +55,10 @@ jobs:
         run: npm ci --ignore-scripts
       - name: TypeScript typecheck
         run: npm run typecheck
+      - name: Exercise motion and captions without private media
+        run: |
+          node tests/test_motion_portable.cjs
+          node tests/test_reel_typography.cjs
 
 # Intentionally does not download or publish media, run copyright searches,
 # call commercial AI APIs, or create a fictional human approval.

@@ -1,4 +1,4 @@
-"""Tests for real-person character guards and required fictional protagonist."""
+"""Tests for real-person character guards and optional fictional presenter."""
 import copy
 import json
 from pathlib import Path
@@ -21,6 +21,19 @@ class CharacterCastTests(unittest.TestCase):
                 self.assertTrue(any('provisional' in warning for warning in warnings))
                 self.assertEqual(episode['character_cast']['protagonist']['id'], 'ourbites-protagonist')
                 self.assertGreaterEqual(len(episode['character_cast']['protagonist']['appearance_scene_ids']), 2)
+
+    def test_subject_led_cast_is_explicit_and_still_protects_real_people(self):
+        story = copy.deepcopy(self.anthropic)
+        cast = story['character_cast']
+        cast['protagonist'] = None
+        cast['real_people'][0]['appearance_scene_ids'] = ['growth']
+        with self.assertRaises(CharacterReviewError):
+            validate_character_cast(story, ROOT, release=True)
+        cast['real_people'] = []
+        self.assertEqual(validate_character_cast(story, ROOT, release=True), [])
+        del cast['protagonist']
+        with self.assertRaises(CharacterReviewError):
+            validate_character_cast(story, ROOT, release=True)
 
     def test_missing_or_unknown_protagonist_fails(self):
         bad = copy.deepcopy(self.anthropic)
