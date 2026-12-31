@@ -24,6 +24,8 @@ continue with disclosed gaps; it must not be presented as complete or approved.
 | Script, sourced claims and caveats checked; editorial approval/provisional state recorded | TODO | — | Link existing manifest and approval |
 | Transcript and matched passages compared | TODO | — | Record a short timecoded Our Bites or Our Future transcription. Pair the reported and conversational versions of one mechanism when available. Distinguish heard from read and document the new writing decision. |
 | Ourbites Copywriting applied | TODO | — | Record one answer, the tempting wrong explanation, proof and its limits. Try three opening pairs. Record the winner, why it leads into line three and what the cover promises. |
+| Director and Sam agree on the story | TODO | — | Record format, archetype, central promise, scope and evidence. A Short answers one question. For long-form, trace each related question through evidence, discovery and implication to the next question. |
+| Director reviews every narrative beat | TODO | — | Run prepare_copy.py with --require-narrative. Inspect each scene job, viewer change, cue, source, visual anchor, staging, pace, movement, caption choice and both joins. Cut repetition and return unsupported or changed meaning to copy. |
 | Opening and payoff tested aloud | TODO | — | Listen to the opening and ending together. Check the middle without visuals for who paid whom, what changed and what stayed fixed. Compare with the previous read if present. Record text-only work separately from listening and human selection. |
 | Emphasis marked in the episode source | TODO | — | One intended stress per spoken sentence, pause after it, delivery note and picture response. Compile the clean text and marked read using scripts/prepare_copy.py. |
 | Opening image and visual answer paired | TODO | — | What question is visible without a title? Identify the object that changes, the consequence and any claim a viewer might infer incorrectly. |
@@ -54,7 +56,9 @@ continue with disclosed gaps; it must not be presented as complete or approved.
 
 ### 2. While building each shot
 
-Add one row per shot. In each cell record `status: choice → implementation path`.
+Add one row per shot. Include narrative beat IDs in the first cell. Reuse an ID across
+shots when one idea needs several images. In the last cell record the actual time,
+what viewers learned and the keep or revision decision. Recheck both joins after edits. In each cell record `status: choice → implementation path`.
 The final column records actual rendered inclusion/clearance separately. Update
 affected cells when code, assets or direction changes; recheck invalidated evidence.
 
@@ -97,6 +101,7 @@ affected cells when code, assets or direction changes; recheck invalidated evide
 
 | Step | Status | Owner | Evidence / reason / next action |
 | --- | --- | --- | --- |
+| Rough cut preserves the intended story | TODO | — | Compare the silent picture and audio-only read against the beat map. Note missing evidence, confusing bridges, early reveals or manufactured suspense by beat ID. |
 | Selected narration/version, permission and playback settings used | TODO | — | Link selected audio contract; do not inherit an older fixture's voice settings |
 | Emphasis heard in the actual take | TODO | — | Listen without picture. Which words stood out? Record weak reads, long tails, corrections and retained takes. Check that the cut and caption follow the stressed idea. Mark alignment pending until the selected mix is measured. |
 | Spoken figures bound to measured word cues | TODO | — | Use `spokenCueStart` with the selected voice track. Map each amount, year or count to its spoken token (and line ID if repeated). Identify intentional contextual figures separately. |
@@ -114,6 +119,7 @@ affected cells when code, assets or direction changes; recheck invalidated evide
 
 | Step | Status | Owner | Evidence / reason / next action |
 | --- | --- | --- | --- |
+| Viewer retells the story at 1× with sound | TODO | — | Before showing notes, ask for the answer and supporting evidence. For long-form, check each chapter's discovery and why the next question follows. Director compares with Sam's promise, records timestamped gaps and verifies fixes through the ending. |
 | Creative Director checks caption hierarchy in the export | TODO | — | Compare accented and quiet beats at phone size, then play the full cut at 1× with sound. Check that the intended word or visual leads. Record times, collisions, fixes and rechecks in the shot rows. Reopen affected rows after any picture, audio or caption change. A passing build cannot sign this off. |
 | Lead medium measured against the encoded cut | TODO | — | Use scripts/visual_mix.py with the actual frame count. Inspect cut boundaries and fallbacks. Count each frame once, including the final hold. Explain deviations and verify no recurring host overlay. |
 | Environment continuity checked on the encoded film | TODO | — | Compare matched shots at phone size. Identify the visible place, how the action connects across cuts and what remains legible. Check foreground crossings, edges during camera travel, held shots, lighting, chart and caption clearance. Record the lead separately from any generated layers. |

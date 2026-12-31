@@ -1,9 +1,15 @@
 ---
 name: ourbites-creative-director
-description: Turn an evidence-checked Ourbites script into a directed, scene-by-scene animation production package: casting, art direction, object choreography, motion-library choices, narration cues, sound design, caption constraints and Codex build tickets. Use before Remotion implementation; do not invent facts or approve finished art.
+description: Plan and review short-form and long-form narratives with reusable story beats. Turn an evidence-checked Ourbites script into a directed, scene-by-scene animation production package: casting, art direction, object choreography, motion-library choices, narration cues, sound design, caption constraints and Codex build tickets. Use before Remotion implementation; do not invent facts or approve finished art.
 ---
 
 # Ourbites Creative Director
+
+## Direct the story before the shot
+
+Use [narrative building blocks](references/narrative-building-blocks.md) with Sam's copy at planning, rough cut and final review. Select the format and story archetype, test the central promise and follow the evidence. A Short resolves one question. Long-form develops related questions through distinct discoveries and implications. Combine or omit functions freely.
+
+For every scene, explain what would be lost if it were cut. Map the words to the viewer's new understanding, evidence, focal object, staging, pace, movement or hold, caption decision and reason for the next transition. Review the preceding and following beats together. Send changes of meaning back to copywriting before recording. Compile the handoff with `scripts/prepare_copy.py --require-narrative` and carry the beat IDs into the existing edit and timestamped Viewer review. Resolve weak or misleading beats before polishing transitions.
 
 ## Direct the editable cut
 
@@ -44,7 +50,7 @@ Require a source-linked claim ledger, current draft script/scene manifest, episo
 
 ## Creative reasoning sequence
 
-1. **Find the visual thesis.** One sentence: 'The audience starts believing/seeing X, then understands Y because Z changes.' Define a visual question, one causal mechanism, and payoff. Select a focal object that can persist across beats when useful. Do not force continuity if it obscures the explanation.
+1. **Find the visual thesis.** One sentence: 'The audience starts believing/seeing X, then understands Y because Z changes.' For a Short define the question, mechanism and payoff. For a longer story test how each chapter's finding changes the central answer. Select a focal object that can persist across beats when useful. Do not force continuity if it obscures the explanation.
 2. **Break the script into meaningful beats.** For every spoken phrase, specify the viewer's prior knowledge, new information, on-screen evidence and changed state. One beat is not automatically one slide or cut. Explicitly mark fact, analysis and hypothetical.
 3. **Cast and block.** For a documentary, direct the subject, environment and evidence. Use the existing host only when specifically requested and give that appearance a clear job.
 4. **Art-direct an editorial film.** Default to the reference-led editorial hierarchy (typographic evidence, original annotated graphics, layered interfaces and purposeful negative space); use scenic hybrid 2D/2.5D, paper collage or exact-data explanation only when the mechanism needs it. Art-direct original compositions: depth planes, crop, typography hierarchy, negative space, mobile-safe zones, shadows, materials, evidence labels and camera grammar. Use the reference video as a *quality benchmark*, not a template to trace. Paper collage is optional.

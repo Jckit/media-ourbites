@@ -9,8 +9,10 @@ import subprocess
 import sys
 
 if __package__:
+    from .narrative import narrative_review
     from .generate_lead_voice import PROCESSING_KEYS, ROOT, join_sections, narration_sections
 else:
+    from narrative import narrative_review
     from generate_lead_voice import PROCESSING_KEYS, ROOT, join_sections, narration_sections
 
 
@@ -32,7 +34,7 @@ def stress_match(sentence, stress):
     return matches[0]
 
 
-def compile_read(episode):
+def compile_read(episode, *, require_narrative=False):
     writing = episode["writing"]
     question, answer = required(writing, "question"), required(writing, "answer")
     references = writing["references"]
@@ -69,6 +71,13 @@ def compile_read(episode):
         md.extend(["*Picture cue*  " + required(copy, "picture"), ""])
     if not lines or lines[-1]["pause_ms"]:
         raise ValueError("End on a spoken line with zero added pause")
+    review = narrative_review(episode, required=require_narrative)
+    if review:
+        md.extend(["## Director review · planned beats", ""])
+        for scene, notes in review.items():
+            md.extend([f"### {scene}", ""])
+            md.extend(f"- **{label}** · {value}" for label, value in notes)
+            md.append("")
     md.extend(["## Writing references", "", *["- " + ref for ref in references]])
     return lines, "\n".join(md) + "\n"
 
@@ -123,6 +132,7 @@ def reading_page(episode, lines, has_audio):
     title = escape(episode["title"])
     player = '<audio controls preload="metadata" src="read.wav"></audio>' if has_audio else ""
     rows = []
+    review = narrative_review(episode)
     position = 0
     for i, scene in enumerate(episode["scenes"], 1):
         copy = scene["copy"]
@@ -135,7 +145,13 @@ def reading_page(episode, lines, has_audio):
             marked = escape(text[:match.start()]) + "<b>" + escape(stress) + "</b>" + escape(text[match.end():])
             gap = f' · +{line["pause_ms"]} ms' if line["pause_ms"] else ""
             rows.append(f'<div><p>{marked}</p><aside>{escape(line["read"])}{gap}</aside></div>')
-        rows.append(f'<footer>{escape(copy["picture"])}</footer></section>')
+        rows.append(f'<footer>{escape(copy["picture"])}</footer>')
+        if review:
+            rows.append('<details><summary>Director review · planned beats</summary><dl>')
+            for label, value in review[scene["id"]]:
+                rows.append(f'<dt>{escape(label)}</dt><dd>{escape(value)}</dd>')
+            rows.append('</dl></details>')
+        rows.append('</section>')
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · Ourbites</title>
@@ -149,7 +165,9 @@ h2,strong{{font:700 13px/1.5 system-ui;text-transform:uppercase;letter-spacing:2
 section{{margin-top:32px;padding-bottom:24px;border-bottom:1px solid #bbb6a9}}
 p{{font-size:clamp(23px,3vw,31px);line-height:1.28;margin:10px 0}} b{{background:linear-gradient(transparent 65%,#f6d18b 65%)}}
 aside{{flex:0 0 30%;font-size:14px;color:#395757}} footer{{margin-top:12px;font-style:italic;color:#526061}}
-body:has(input:not(:checked)) :is(aside,footer){{display:none}}
+summary{{cursor:pointer;font-weight:650;margin-top:16px}} dt{{font-weight:650;color:#87501d}}
+dd{{margin:0 0 10px;overflow-wrap:anywhere}}
+body:has(input:not(:checked)) :is(aside,footer,details){{display:none}}
 @media(max-width:680px){{div{{display:block;margin-bottom:20px}}strong{{font-size:11px}}}}
 </style><header><nav><strong>Ourbites · Copy review</strong>
 <label><input type="checkbox" checked> Direction</label></nav>{player}</header>
@@ -162,12 +180,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("episode", type=Path)
     parser.add_argument("--out", type=Path, required=True, help="Fresh local audition directory")
+    parser.add_argument("--require-narrative", action="store_true",
+                        help="Require a complete copy-to-director beat handoff")
     parser.add_argument("--takes", nargs="+", type=Path, help="Local .sections directories, oldest first")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
     try:
         episode = load(args.episode)
-        lines, md = compile_read(episode)
+        lines, md = compile_read(episode, require_narrative=args.require_narrative)
         out = args.out.resolve()
         if not out.is_relative_to((ROOT / "out").resolve()):
             raise ValueError("Keep the working files under ignored out/")

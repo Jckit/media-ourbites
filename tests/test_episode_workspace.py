@@ -96,6 +96,13 @@ class EpisodeWorkspaceTests(unittest.TestCase):
             self.assertTrue(workspace["shared_references"]["presenter_performance"].endswith("concept-c-observer.ts"))
             self.assertTrue(workspace["shared_references"]["editorial_stage"].endswith("EditorialStage.tsx"))
             self.assertIn("Opening image and visual answer paired | TODO", handoff)
+            self.assertTrue(workspace["shared_references"]["narrative_guide"].endswith(
+                "references/narrative-building-blocks.md"))
+            self.assertIn("--require-narrative", handoff)
+            self.assertIn("Director and Sam agree on the story | TODO", handoff)
+            self.assertIn("Director reviews every narrative beat | TODO", handoff)
+            self.assertIn("Rough cut preserves the intended story | TODO", handoff)
+            self.assertIn("Viewer retells the story at 1× with sound | TODO", handoff)
             self.assertEqual(workspace["shared_references"]["spoken_copy"], "styles/SPOKEN-COPY.md")
             self.assertEqual(workspace["shared_references"]["copywriting_skill"], "skills/ourbites-copywriting/SKILL.md")
             self.assertIn("../../styles/SPOKEN-COPY.md", handoff)

@@ -5,6 +5,8 @@ description: Critically review an Ourbites video draft as a new business-curious
 
 # Ourbites critical viewer
 
+Watch once before consulting the [Director's narrative plan](../ourbites-creative-director/references/narrative-building-blocks.md). Retell the promise, proof and answer. For long-form, trace each discovery to the next question. Compare that account with Sam's intended scene jobs and the beat IDs in the marked read. Log a timestamp, observed change and keep, tighten, move, merge, cut or rewrite decision in each existing shot row. Flag lost qualifications, false tension and premature reveals. Route meaning changes back to copy and recheck the surrounding transitions and payoff after edits.
+
 Use the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md) and selected [animation ticket](../ourbites-creative-director/references/animation-tickets.md). Validate its structural completeness, then compare its promised observable change with actual previous/new media at 1x. Report timestamped preserve/improve/replace evidence and coverage gaps. A ticket validation pass never approves rendered style. Current Anthropic anchor and original narrator remain protected.
 
 For a documentary, use the [live checklist](../ourbites-production/references/production-checklist.md) in the episode handoff. Inspect the full phone export at 1x with sound. Check picture hierarchy, word emphasis, adjacent frames around every spoken number, source context and the causal payoff. Record actual playback, listening and any frame-only coverage separately. Score a presenter-free edit on what the subject and evidence accomplish. An absent host is intentional.

@@ -28,6 +28,7 @@ SHARED = {
     "visual_contract": "styles/OURBITES-HYBRID-EDITORIAL.md",
     "motion_skill": "skills/ourbites-motion/SKILL.md",
     "production_skill": "skills/ourbites-production/SKILL.md",
+    "narrative_guide": "skills/ourbites-creative-director/references/narrative-building-blocks.md",
     "director_skill": "skills/ourbites-creative-director/SKILL.md",
     "viewer_skill": "skills/ourbites-viewer/SKILL.md",
     "documentary_mix": "styles/documentary-mix.json",
@@ -116,7 +117,11 @@ Empty draft workspace. Paths in workspace.json are repository-relative.
    python scripts/prepare_copy.py episodes/{episode_id}/episode.json --out out/episodes/{episode_id}/copy-plan
    Listen to the read with the screen off. Validate/review with pipeline.py
    and obtain human editorial Gate B before locking the edit.
-3. Creative Director: use the [visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md)
+3. Creative Director: use the [narrative guide](../../skills/ourbites-creative-director/references/narrative-building-blocks.md)
+   to map Sam's scene jobs to beats in episode.json. Choose short or long.
+   At handoff run python scripts/prepare_copy.py episodes/{episode_id}/episode.json --require-narrative --out out/episodes/{episode_id}/director-read
+   Review each scene in read.html and carry beat IDs into the shot rows.
+   Use the [visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md)
    with the production/director skills. Pair the opening image with a visible answer.
    Use C editorial documentary. Assign the source, viewpoint, hold,
    object handoff and primary medium per beat. Default to voice-led documentary.

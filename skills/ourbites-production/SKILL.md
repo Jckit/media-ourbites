@@ -7,6 +7,8 @@ description: Produce and refine Ourbites business explainer scripts, sourced epi
 
 ## During production
 
+Route Sam's scene jobs to the [Director's narrative review](../ourbites-creative-director/references/narrative-building-blocks.md) before visual planning. Track the promise, discoveries and beat IDs through the existing shot rows, rough cut and final playback. Use `--require-narrative` on the copy compiler at director handoff. Keep the intended story distinct from what a viewer actually understood.
+
 Use the [live production checklist](references/production-checklist.md) in the existing episode handoff. New [episode workspaces](../../scripts/create_episode_workspace.py) include it. Update it shot by shot. Record intended versus visible assets, medium, environment, caption choice, provenance and real review coverage. Leave missing originals or rights blocked and identify the visible fallback. No checklist status constitutes human approval.
 
 Route caption choices to the [Creative Director](../ourbites-creative-director/SKILL.md#direct-captions-with-the-picture) during shot planning, again on the measured read and at export. Use the [caption guide](../../styles/REEL-CAPTIONS.md). Keep the director's decisions in the existing caption-direction.json and link each shot in the live checklist. A spoken stress or detected name is a suggestion. The editor preserves the clock and implements the selected treatment.
