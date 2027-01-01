@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "scenario_kind": "existing-episode",
+  "episode_manifest": "episodes/002/m1-episode.json",
+  "synthetic_claim_ids": [],
+  "canvas": {
+    "width": 1080,
+    "height": 1920
+  },
+  "tickets": [
+    {
+      "id": "loss-statement",
+      "claim_ids": [
+        "losses",
+        "cash"
+      ],
+      "visual_thesis": "Use the Concept C dark editorial opening: the exact loss figure is the hero, then the financing tab leads the next shot.",
+      "takeaway": "The headline loss raises a cash question.",
+      "hero": {
+        "id": "reported-loss-figure",
+        "kind": "Sourced editorial financial typography",
+        "start_state": "Dark supplied amber grid with masked number entry",
+        "action": "Loss figure/period first, then original financing tab enters2.2–3.0s; no handshake-photo filler or on-screen source credit.",
+        "end_state": "Readable period/source below loss figure; financing tab leads the next beat"
+      },
+      "layers": {
+        "background": "Dark amber grid plus independently revealed 2024 archival Anthropic visit photo December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
+        "midground": "Exact loss typography then original financing-tab cue; archival handshake photo removed because it does not explain the loss.",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
+      },
+      "camera": {
+        "framing": "Dark editorial number close-up / stable torso-cropped observer",
+        "pivot": [
+          540,
+          820
+        ],
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
+      },
+      "actor": {
+        "mode": "fixed-anchor",
+        "anchor": [
+          500,
+          1313.3333333333335
+        ],
+        "gaze_target": "reported-loss-binder",
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
+      },
+      "motion": {
+        "spatial_path": [
+          [
+            540,
+            820
+          ]
+        ],
+        "temporal_bezier": [
+          0.22,
+          0.05,
+          0.25,
+          1
+        ],
+        "anticipation": "Clean title reveal and settled number hold",
+        "settle": "Decelerate prop arrival and hold factual text still",
+        "overlap": "Object, world and secondary labels have separate timing; clean cuts do not imply a literal continuous physical event"
+      },
+      "timing": {
+        "cue": "Close on reported net loss, then reveal the financing tab.",
+        "start_source_seconds": 0,
+        "end_source_seconds": 4.9,
+        "word_timing": "provisional"
+      },
+      "reading": {
+        "caption_region": [
+          108,
+          1130,
+          864,
+          184
+        ],
+        "source_region": [
+          180,
+          1065,
+          740,
+          55
+        ],
+        "hold_seconds": 1.2
+      },
+      "transition": {
+        "type": "motivated-cut",
+        "next_ticket": "funding-slip",
+        "shared_object": "",
+        "reason": "Change focus at the spoken business beat; retain the same binder-world and observer anchor"
+      },
+      "assets": [],
+      "no_external_assets_reason": "Original SVG props and existing fictional host; plain company text and existing source-led figures. No external media or logos."
+    },
+    {
+      "id": "funding-slip",
+      "claim_ids": [
+        "fair-value"
+      ],
+      "visual_thesis": "The financing slip separates from the binder into focus.",
+      "takeaway": "Outstanding financing can change in fair value.",
+      "hero": {
+        "id": "financing-note",
+        "kind": "Original illustrative business prop",
+        "start_state": "Financing tab at the lower report edge",
+        "action": "Heading/slip settle, then notes card moves to the next shot matching x/y/scale/rotation; header clears on the same handoff rather than cutting between stationary panels.",
+        "end_state": "Slip settles at 540,820"
+      },
+      "layers": {
+        "background": "Supplied ice-white grid; notes-card match-cut stage December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
+        "midground": "Hero prop, shallow depth and its cast shadow",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
+      },
+      "camera": {
+        "framing": "Editorial heading above independently arriving financing slip",
+        "pivot": [
+          540,
+          820
+        ],
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
+      },
+      "actor": {
+        "mode": "fixed-anchor",
+        "anchor": [
+          500,
+          1313.3333333333335
+        ],
+        "gaze_target": "financing-note",
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
+      },
+      "motion": {
+        "spatial_path": [
+          [
+            540,
+            820
+          ]
+        ],
+        "temporal_bezier": [
+          0.22,
+          0.05,
+          0.25,
+          1
+        ],
+        "anticipation": "Offset binder departure behind slip travel",
+        "settle": "Decelerate prop arrival and hold factual text still",
+        "overlap": "Object, world and secondary labels have separate timing; clean cuts do not imply a literal continuous physical event"
+      },
+      "timing": {
+        "cue": "The financing slip separates from the binder into focus.",
+        "start_source_seconds": 4.9,
+        "end_source_seconds": 8.9,
+        "word_timing": "provisional"
+      },
+      "reading": {
+        "caption_region": [
+          108,
+          1130,
+          864,
+          184
+        ],
+        "source_region": [
+          280,
+          695,
+          520,
+          55
+        ],
+        "hold_seconds": 1.2
+      },
+      "transition": {
+        "type": "continuity",
+        "next_ticket": "valuation-insert",
+        "shared_object": "financing-note",
+        "reason": "Follow the financing slip into the accounting mechanism"
+      },
+      "assets": [],
+      "no_external_assets_reason": "Original SVG props and existing fictional host; plain company text and existing source-led figures. No external media or logos."
+    },
+    {
+      "id": "valuation-insert",
+      "claim_ids": [
+        "fair-value"
+      ],
+      "visual_thesis": "Company value rises, followed by note fair value; reveal the charge on the slip.",
+      "takeaway": "Valuation changes can worsen reported earnings.",
+      "hero": {
+        "id": "financing-note",
+        "kind": "Original illustrative business prop",
+        "start_state": "Slip identifies outstanding notes",
+        "action": "Two unscaled directional curves draw with delayed note-value response; original charge slip matches its incoming press pose.",
+        "end_state": "Charge slip arrives at the press inlet"
+      },
+      "layers": {
+        "background": "Supplied violet grid; directional value sweeps December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
+        "midground": "Hero prop, shallow depth and its cast shadow",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
+      },
+      "camera": {
+        "framing": "Tight unscaled direction markers / fixed observer",
+        "pivot": [
+          540,
+          820
+        ],
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
+      },
+      "actor": {
+        "mode": "fixed-anchor",
+        "anchor": [
+          500,
+          1313.3333333333335
+        ],
+        "gaze_target": "financing-note",
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
+      },
+      "motion": {
+        "spatial_path": [
+          [
+            540,
+            820
+          ]
+        ],
+        "temporal_bezier": [
+          0.22,
+          0.05,
+          0.25,
+          1
+        ],
+        "anticipation": "Company marker leads note marker, then charge moves toward inlet",
+        "settle": "Match the exact camera-transformed press input position, footprint and -7 degree angle via m1ChargeApproach before the cut; same Slip artwork persists.",
+        "overlap": "Object, world and secondary labels have separate timing; clean cuts do not imply a literal continuous physical event"
+      },
+      "timing": {
+        "cue": "Company value rises, followed by note fair value; reveal the charge on the slip.",
+        "start_source_seconds": 8.9,
+        "end_source_seconds": 14.9,
+        "word_timing": "provisional"
+      },
+      "reading": {
+        "caption_region": [
+          108,
+          1130,
+          864,
+          184
+        ],
+        "source_region": [
+          280,
+          1060,
+          520,
+          60
+        ],
+        "hold_seconds": 1.2
+      },
+      "transition": {
+        "type": "continuity",
+        "next_ticket": "ledger-entry",
+        "shared_object": "financing-note",
+        "reason": "Direct sample comparison: preserve the recognizable charge card through the reframe instead of changing its scale/aspect/angle at the press cut."
+      },
+      "assets": [],
+      "no_external_assets_reason": "Original SVG props and existing fictional host; plain company text and existing source-led figures. No external media or logos."
+    },
+    {
+      "id": "ledger-entry",
+      "claim_ids": [
+        "fair-value",
+        "reconciliation",
+        "cash"
+      ],
+      "visual_thesis": "Accepted press choreography posts one charge to the net-loss ledger.",
+      "takeaway": "This charge has no equivalent cash payment; other entries contribute.",
+      "hero": {
+        "id": "financing-note",
+        "kind": "Original illustrative business prop",
+        "start_state": "Financing slip at the press",
+        "action": "Existing press poses retained; 10 local seconds mapped to review cue interval",
+        "end_state": "Charge settles in ledger; separate cash caveat holds"
+      },
+      "layers": {
+        "background": "Supplied teal grid; accepted press and receiving ledger December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
+        "midground": "Hero prop, shallow depth and its cast shadow",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
+      },
+      "camera": {
+        "framing": "Accepted medium press / observer host",
+        "pivot": [
+          540,
+          820
+        ],
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
+      },
+      "actor": {
+        "mode": "fixed-anchor",
+        "anchor": [
+          500,
+          1313.3333333333335
+        ],
+        "gaze_target": "financing-note",
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
+      },
+      "motion": {
+        "spatial_path": [
+          [
+            540,
+            820
+          ]
+        ],
+        "temporal_bezier": [
+          0.22,
+          0.05,
+          0.25,
+          1
+        ],
+        "anticipation": "Existing press poses retained; 10 local seconds mapped to review cue interval",
+        "settle": "Decelerate prop arrival and hold factual text still",
+        "overlap": "Existing sheet/crank/ledger geometry retained. Separate camera easing, source reveal and post-landing underline clarify the accounting entry; observer eyes lead head and face."
+      },
+      "timing": {
+        "cue": "Accepted press choreography posts one charge to the net-loss ledger.",
+        "start_source_seconds": 14.9,
+        "end_source_seconds": 20.3,
+        "word_timing": "provisional"
+      },
+      "reading": {
+        "caption_region": [
+          108,
+          1130,
+          864,
+          184
+        ],
+        "source_region": [
+          500,
+          620,
+          500,
+          50
+        ],
+        "hold_seconds": 1.2
+      },
+      "transition": {
+        "type": "motivated-cut",
+        "next_ticket": "compute-costs",
+        "shared_object": "",
+        "reason": "Change focus at the spoken business beat; retain the same binder-world and observer anchor"
+      },
+      "assets": [],
+      "no_external_assets_reason": "Original SVG props and existing fictional host; plain company text and existing source-led figures. No external media or logos."
+    },
+    {
+      "id": "compute-costs",
+      "claim_ids": [
+        "compute"
+      ],
+      "visual_thesis": "Cut to an original server rack; reveal operating expense over the rack.",
+      "takeaway": "The accounting explanation does not erase operating expense.",
+      "hero": {
+        "id": "compute-photo-and-expense",
+        "kind": "Genuine infrastructure photograph plus sourced financial graphic",
+        "start_state": "Revealed NASA Pleiades photo, illustrative not Anthropic",
+        "action": "Photo framing settles while the actual expense card enters on a separate .9–1.9s cue; small expense source and separate photo origin remain visible",
+        "end_state": "Readable $18.81B expense over the real infrastructure example, labelled2008/not Anthropic"
+      },
+      "layers": {
+        "background": "Supplied electric-blue grid plus genuine NASA Pleiades infrastructure photograph, labelled illustrative/not Anthropic December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
+        "midground": "Only relevant photograph: framed NASA infrastructure example, labelled Illustrative infrastructure within frame; expense card separate; creator/source/terms in export credits/metadata.",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
+      },
+      "camera": {
+        "framing": "Angled server rack / fixed observer",
+        "pivot": [
+          540,
+          820
+        ],
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
+      },
+      "actor": {
+        "mode": "fixed-anchor",
+        "anchor": [
+          500,
+          1313.3333333333335
+        ],
+        "gaze_target": "server-expense",
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
+      },
+      "motion": {
+        "spatial_path": [
+          [
+            540,
+            820
+          ]
+        ],
+        "temporal_bezier": [
+          0.22,
+          0.05,
+          0.25,
+          1
+        ],
+        "anticipation": "Server arrival precedes expense label; restrained heat paths",
+        "settle": "Decelerate prop arrival and hold factual text still",
+        "overlap": "Object, world and secondary labels have separate timing; clean cuts do not imply a literal continuous physical event"
+      },
+      "timing": {
+        "cue": "Cut to an original server rack; reveal operating expense over the rack.",
+        "start_source_seconds": 20.3,
+        "end_source_seconds": 26.6,
+        "word_timing": "provisional"
+      },
+      "reading": {
+        "caption_region": [
+          108,
+          1130,
+          864,
+          184
+        ],
+        "source_region": [
+          100,
+          990,
+          600,
+          60
+        ],
+        "hold_seconds": 1.2
+      },
+      "transition": {
+        "type": "clean-cut",
+        "next_ticket": "profit-payoff",
+        "shared_object": "",
+        "reason": "Change focus at the spoken business beat; retain the same binder-world and observer anchor"
+      },
+      "assets": [],
+      "no_external_assets_reason": "Original SVG props and existing fictional host; plain company text and existing source-led figures. No external media or logos."
+    },
+    {
+      "id": "profit-payoff",
+      "claim_ids": [
+        "fair-value",
+        "takeaway"
+      ],
+      "visual_thesis": "Return to the same binder and reveal the sustainable-profit question.",
+      "takeaway": "Company value and lasting profit answer different questions.",
+      "hero": {
+        "id": "lasting-profit-question",
+        "kind": "Original illustrative business prop",
+        "start_state": "Company value and reported-earnings relationship",
+        "action": "Value/earnings relationship yields to independently staged large lasting-profit typography and an authored underline hold, rather than another binder page.",
+        "end_state": "Settled large lasting-profit question, no repeated binder container"
+      },
+      "layers": {
+        "background": "Supplied amber grid; relationship-to-profit-question composition December5 correction: persistent supplied checkered texture at .72 opacity with no lower washout; continuous whole-film travel and 1.8s smooth colour blends around cuts. Dark-to-light uses a warm midpoint, not a hard full-background switch.",
+        "midground": "Relationship typography yields to profit question; unmotivated edited archival cutout removed per owner.",
+        "foreground": "Unboxed word captions and independent observer; no on-screen source/licence-credit footers. Factual periods/cash/illustrative qualifiers retained; complete credits travel with export."
+      },
+      "camera": {
+        "framing": "Relationship statement yields to large serif profit question",
+        "pivot": [
+          540,
+          820
+        ],
+        "action": "Independent rear-grid, archival/photo framing and hero/typography clocks. Match notes card into value shot and preserve accepted charge-card-to-press seam. Presenter and captions remain in protected screen space. Rear-plane motion is global and never restarts at a foreground cut. December5 credit-free film; no irrelevant photographic insert."
+      },
+      "actor": {
+        "mode": "fixed-anchor",
+        "anchor": [
+          500,
+          1313.3333333333335
+        ],
+        "gaze_target": "reported-loss-binder",
+        "contact": "No graphic contact. Authored neutral/react/think/explain arm changes use .48s articulated blends; expression/gaze remain separate. The thinking hand may touch the host face, never a graphic.",
+        "occlusion": "Lower-right torso crop, original proportions and lighter facial strokes; x500 keeps open palms inside frame, optional observer thinking wrist sits beneath mouth rather than over eye. Entire figure stays below caption band; no graphic contact.",
+        "reason": "December 3 feedback asks actual pose changes as well as lighter linework: preserve identity and corner scale, give each thought a purposeful body reaction; no decorative idle loop."
+      },
+      "motion": {
+        "spatial_path": [
+          [
+            540,
+            820
+          ]
+        ],
+        "temporal_bezier": [
+          0.22,
+          0.05,
+          0.25,
+          1
+        ],
+        "anticipation": "Binder settles before internal page reveal",
+        "settle": "Decelerate prop arrival and hold factual text still",
+        "overlap": "Object, world and secondary labels have separate timing; clean cuts do not imply a literal continuous physical event"
+      },
+      "timing": {
+        "cue": "Return to the same binder and reveal the sustainable-profit question.",
+        "start_source_seconds": 26.6,
+        "end_source_seconds": 33.7,
+        "word_timing": "provisional"
+      },
+      "reading": {
+        "caption_region": [
+          108,
+          1130,
+          864,
+          184
+        ],
+        "source_region": [
+          180,
+          1065,
+          740,
+          55
+        ],
+        "hold_seconds": 1.2
+      },
+      "transition": {
+        "type": "end",
+        "next_ticket": "",
+        "shared_object": "",
+        "reason": "Change focus at the spoken business beat; retain the same binder-world and observer anchor"
+      },
+      "assets": [],
+      "no_external_assets_reason": "Original SVG props and existing fictional host; plain company text and existing source-led figures. No external media or logos."
+    }
+  ]
+}

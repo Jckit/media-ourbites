@@ -7,16 +7,16 @@ credentials*.json
 token*.json
 research/pdf-preview/
 .venv-voice/
+.venv-captions/
 models/
 auditions/*.wav
 .venv-chatterbox/
 public/approved/
+public/private-review-audio/
 
 # Local Windows Task Scheduler / Codex exclusive lock; never commit an active owner.
 reviews/viewer-loop.lock
 
 # Local-only production files
 public/ourbites-fonts/
-public/private-review-audio/
 *.fcproj
-.venv-captions/

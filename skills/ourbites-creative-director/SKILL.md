@@ -11,9 +11,21 @@ Use [narrative building blocks](references/narrative-building-blocks.md) with Sa
 
 For every scene, explain what would be lost if it were cut. Map the words to the viewer's new understanding, evidence, focal object, staging, pace, movement or hold, caption decision and reason for the next transition. Review the preceding and following beats together. Send changes of meaning back to copywriting before recording. Compile the handoff with `scripts/prepare_copy.py --require-narrative` and carry the beat IDs into the existing edit and timestamped Viewer review. Resolve weak or misleading beats before polishing transitions.
 
+Maintain the planning and per-shot choices in the episode's existing
+[production checklist](../ourbites-production/references/production-checklist.md).
+Specify backgrounds, authentic assets/rights/fallbacks, reference-derived motion
+and character purpose before implementation. Update choices when direction changes;
+do not mark their rendered inclusion done from a plan or ticket alone.
+
+Before choosing the opening, review [Sam’s opening comparisons](../../styles/SPOKEN-COPY.md) against the audience and the second sentence. Test a familiar name, product or situation when evidence connects it to the story. Identify what must stay unseen until the payoff. Reject a recognizable face that implies a false buyer, endorsement or transaction. Record the choice in the existing handoff and watch the first frames muted.
+
 ## Direct the editable cut
 
 Use the [FilmCraft editing guide](../../styles/FILMCRAFT-EDIT.md). Choose the action that carries the strongest scene change and the visual callback at the payoff. Direct how each object arrives, where it settles and what motivates the cut. For a change of scale, inspect the frame where the two views meet and remove unintended double images. Check that the cut preserves meaning, the product clears faces, and number units arrive with the voice. Specify which original, treatment, caption and sound layers remain independently editable. Judge the actual native export and spot-check the alternate text track.
+
+For every extended explanation, ask which real action or detail makes it easier to understand. Consider a close shot, a wider establishing view, a document or a location before another panel. Let the evidence lead. Retain one point of comparison across the cut and remove layers that obscure it. A generic lab, port or portrait may establish context. Avoid implying it depicts a specific company, shipment or event.
+
+Call the motion for each layer. Pick a fixed hold, an action inside the footage, or an intentional move from one composition to another. Specify the spoken cue, landing frame and reading interval. Lock the camera, crop, grid and registered labels during a hold. Use a motivated cut or a short eased move that lands once when attention must change. Avoid perpetual zoom, opposing pans, rocking, bobbing and idle rotation.
 
 ## Direct captions with the picture
 
@@ -57,11 +69,13 @@ Require a source-linked claim ledger, current draft script/scene manifest, episo
 5. **Calibrate only when needed.** For a major replacement/new direction, follow the canonical two-concept and selected 5–8s proof gate. For a normal incremental fix, inherit the current idea and record one bounded hypothesis. Still frames help staging but never prove playback quality.
 6. **Make the build list.** Each shot has actor/object, action verb, start/end pose, spatial anchors and coordinate owner, **spatial Bézier handles, temporal Bézier timing, intended velocity through joins and individual offsets for typography/background/host**, overlap/occlusion, cues relative to narration, hold/readability, transition cause, safe areas and fallback. Do not use one default easing for all graphics. Distinguish graphic primitives from motion behaviors and from episode-specific content. No teleporting, unrelated wipes, arbitrary springs or one-click 'make it dynamic'.
 7. **Select motion assets.** Only `catalog.accepted` is approved for production reuse. Candidates may be proposed for *isolated review* but never silently promoted. If no accepted recipe fits, create one original candidate brief and ask for rendered review. Reuse existing host and scene-kit code.
-8. **Direct voice and sound.** Script approval precedes narration lock. Preserve the existing Voice A `am_puck`, original pitch and 1.1x playback where applicable. Use measured word timestamps for action cues and captions. Create an SFX cue sheet with exact visual event, material, in/out, loudness intention and rights status; no automatic SFX on every movement. Music is optional and subordinate to narration.
+8. **Direct voice and sound.** Script approval precedes narration lock. Use the current owner-selected voice/candidate; historical Voice A proofs retain their own settings. Use measured word timestamps for action cues and captions. Create an SFX cue sheet with exact visual event, material, in/out, loudness intention and rights status; no automatic SFX on every movement. Justin's December5 Ourbites brief sets music OFF unless a specific verified trending track is selected with applicable reuse terms; preserve relevant selective effects. Specify a quiet music bed, speech ducking, fades, cue/asset provenance and the final audible mix. Intentional silence must be an explicit editorial choice recorded in the handoff; do not silently omit this stage. Music remains subordinate to narration.
 9. **Hand off to Codex.** Produce the complete package specified in the handoff contract below: one creative brief, cast sheet, scene cards, animation tickets, narration/SFX/caption cue sheet, asset/rights register, QA/acceptance plan and a build order. Prefer code-ready measurable instructions, not vague adjectives.
 10. **Review real outputs.** Codex renders at 432×768; director and viewer inspect normal-speed playback, beginning/middle/payoff, adjacent frames around handoffs, actual visible acceleration/deceleration, background/hero/type pace differences, sound and caption alignment. Specifically reject presentation-style full-rectangle enlargement, mechanical smoothstep pauses at intermediate keyframes and static repeating scene compositions. Rate visual coherence and legibility with evidence. Code or stills alone do not prove motion quality. Return timestamped fixes to implementer. Keep subjective human art gate, Gate B and final Gate C separate.
 
 ## Non-negotiable creative bar
+
+**Sound handoff completion:** Creative Director owns the music/SFX decisions and episode `audio-cues.md`; Production implements a reproducible cue-clock-bound mix; Viewer checks the actual audible film for intelligibility, subtlety, event sync and clean tails. A narration-only or silent render is an explicitly incomplete sound review unless silence was deliberately chosen. Local original review sounds can be authored/mixed with `scripts/build_sound_design.py`; no reference soundtrack or unreviewed download is automatically cleared. Every sound change remains subject to human listening and final-media approval.
 
 - Every motion answers: **what changed in the business explanation?** A purposeful hold is better than decorative animation.
 - Design the entire **editorial composition**, not floating labels or a permanent illustrated room. Establish focal hierarchy, foreground/midground/background and believable contact where props are physical.
@@ -86,3 +100,7 @@ For motion-library Sample 01, object-led receipt continuity is **direction-appro
 ## Codex handoff contract
 
 Write episode-local `animation-tickets.json` against the [validated contract](references/animation-tickets.md), then run `python scripts/validate_animation_tickets.py <file>`. Reuse existing episode.json, shot plan, cast/audio/provenance records instead of creating a parallel document tree. Pass the same ticket to motion/Codex and Viewer. Director chooses asset requests and fallbacks; acquisition implements issue43 separately. Word timings remain estimated until measured; directions stay provisional until human review.
+
+## Latest owner direction · December5 audio and asset relevance
+
+Music stays OFF unless a specific verified trending track is selected with appropriate reuse terms. Do not substitute the procedural bed or flag intentional music-off as a missed stage. Keep narration/relevant effects and record the choice. Remove on-screen source/licence-credit footers under assets/graphics; carry full attribution, source links and edit notes in accompanying export credits and MP4 metadata. Keep essential factual periods/cash/illustrative qualifiers. Every image/cutout must explain the current spoken idea: remove unmotivated inserts rather than adding them merely because available. Current M1 handshake image and closing cutout are retired/rejected; do not restore without new direction.

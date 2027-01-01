@@ -154,13 +154,27 @@ class VoicePresetTests(unittest.TestCase):
         import contextlib
         import io
         import sys
-        from unittest.mock import patch
         text = "One thought. Another thought."
-        for flags, expected in [([], [text]), (["--sectioned"], ["One thought.", "Another thought."])]:
-            argv = ["test", "--dry-run", "--text", text, "--output", "ignored.wav", *flags]
-            with patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as capture:
-                lead.main()
-            self.assertEqual(json.loads(capture.getvalue())["sections"], expected)
+        split = ["One thought.", "Another thought."]
+        preset = json.loads((ROOT / "auditions/selected-voice.json").read_text(encoding="utf-8"))
+        self.assertEqual(preset["processing_profile"], "natural")
+        self.assertEqual(preset["generation"]["max_section_sentences"], 1)
+        self.assertEqual(preset["generation"]["join_pause_ms"], 100)
+        legacy = {key: value for key, value in preset.items() if key != "generation"}
+        for settings, flags, expected, gap in [
+            (legacy, [], [text], 120), (legacy, ["--sectioned"], split, 120),
+            (preset, [], split, 100), (preset, ["--sectioned"], split, 100),
+        ]:
+            with self.subTest(generation="generation" in settings, flags=flags), tempfile.TemporaryDirectory() as tmp:
+                folder = Path(tmp) / "auditions"
+                folder.mkdir()
+                (folder / "selected-voice.json").write_text(json.dumps(settings), encoding="utf-8")
+                argv = ["test", "--dry-run", "--text", text, "--output", "ignored.wav", *flags]
+                with patch.object(lead, "ROOT", Path(tmp)), patch.object(sys, "argv", argv), contextlib.redirect_stdout(io.StringIO()) as capture:
+                    lead.main()
+                plan = json.loads(capture.getvalue())
+                self.assertEqual(plan["sections"], expected)
+                self.assertEqual(plan["join_pause_ms"], gap)
 
     def test_bad_numeric_inputs_rejected(self):
         base = ["--raw-input", "dummy.wav", "--output", "another.wav"]

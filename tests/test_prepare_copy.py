@@ -12,6 +12,31 @@ class SpokenCopyTests(unittest.TestCase):
     def setUp(self):
         self.offer = load(ROOT / "examples/copy-coffee.json")
 
+    def test_opening_options_are_silent_and_bound_to_copy(self):
+        before, _ = compile_read(self.offer)
+        proof = self.offer["writing"]["references"][0]
+        choices = self.offer["writing"]["openings"] = [
+            dict(line=before[0]["text"], picture="Shop sign", reason="Recognizable", source=proof),
+            dict(line="What did Max spend?", picture="<shop>", reason="Slower", source=proof),
+        ]
+        lines, md = compile_read(self.offer)
+        self.assertEqual(lines, before)
+        self.assertIn("In the cut", md)
+        self.assertIn("What did Max spend?", md)
+        page = reading_page(self.offer, lines, False)
+        self.assertIn("&lt;shop&gt;", page)
+        self.assertNotIn("<shop>", page)
+        choices[0]["line"] = "Outdated lead."
+        with self.assertRaisesRegex(ValueError, "first spoken"):
+            compile_read(self.offer)
+        choices[0]["line"] = before[0]["text"]
+        choices[1]["source"] = "unsupported"
+        with self.assertRaisesRegex(ValueError, "writing.references"):
+            compile_read(self.offer)
+        choices[1] = choices[0]
+        with self.assertRaisesRegex(ValueError, "Duplicate"):
+            compile_read(self.offer)
+
     def test_two_subjects_share_one_format(self):
         alternate = json.loads(json.dumps(self.offer))
         alternate['scenes'] = alternate['scenes'][:1]

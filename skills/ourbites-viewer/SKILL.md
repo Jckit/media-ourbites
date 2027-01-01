@@ -11,6 +11,21 @@ Use the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md) a
 
 For a documentary, use the [live checklist](../ourbites-production/references/production-checklist.md) in the episode handoff. Inspect the full phone export at 1x with sound. Check picture hierarchy, word emphasis, adjacent frames around every spoken number, source context and the causal payoff. Record actual playback, listening and any frame-only coverage separately. Score a presenter-free edit on what the subject and evidence accomplish. An absent host is intentional.
 
+Read the draft's [live production checklist](../ourbites-production/references/production-checklist.md)
+after the unprompted viewing, before the directed review. Compare per-shot choices with the actual render, especially
+backgrounds, real-world assets/fallbacks, character clearance and reference motion.
+Update only the rows your coverage supports; preserve blocked/skipped reasons and
+never mark playback/listening done from code or stills. Return remaining gaps with
+the same checklist to the implementer.
+
+## Audible film check
+
+For new narrated drafts, verify that the Creative Director's music/SFX cue sheet was implemented or intentional silence was explicitly recorded. Listen to the complete mix at 1× for voice priority, music ducking, number/caveat intelligibility, event sync, sparse effects, fades and clean tails. Inspect the mix's technical checks and provenance separately. Never infer sound quality from a silent export, waveform, ASR result or loudness meter. If listening is unavailable, state that coverage gap and retain the human sound gate.
+
+At phone size, follow a fixed edge across each reading interval. Check whether the image, its matte or the grid drifts after arrival. Let live action continue inside a steady frame. Scrub entry, contact and departure for exposed edges and electronic bounce. In the middle, identify the new information each visual adds. Flag wallpaper footage, generic imagery implying direct evidence and labels competing with the action.
+
+Before reading the brief, say who the first frame makes you think spent the money and on what. Check the reveal against the spoken word, the auction against any later market measure and the next line against the original promise. Familiarity earns its place only when it helps this audience follow the story. Record a competing explanation for a strong opening before crediting a trend.
+
 ## Inspect before judging
 
 Resolve the target composition from viewer-loop.json; initially AnthropicCharacter. The live source composition is newer than old MP4s: never choose a stale export by filename. Record source/input hashes and git status, including existing dirty changes. Inspect the latest draft with available browser/media tools. Inspect the opening, every beat/transition and payoff at phone size. Play and listen where supported; otherwise sample frames around actions and compare narration timings, explicitly marking motion/audio review partial. Reading TSX or a screenshot is not watching a video. Do not claim observation of audio or continuous motion without access. If media cannot be inspected, log the blocker and avoid speculative creative edits.
@@ -77,3 +92,7 @@ Read [the canonical optional motion spec](../../styles/OURBITES-EDITORIAL-PAPER-
 For actual renders review the **first/middle/final frames and adjacent transition frames at 432×768**, then inspect continuous playback if available. Check whether focus travels meaningfully between objects (not teleporting), text holds long enough to read, background textures leave numbers and source caveats legible, host and object anchors stay coherent, and captions remain in their independent safe area. A graphic that intentionally becomes a close-up may use a clean background rather than corkboard. Mark motion quality **unassessed** if only still frames or source files were inspected. No fabricated retention percentages.
 
 Preserve existing FW-06 production/QA blocker, the 3/3 subjective protagonist iteration cap, original-pitch Voice A `am_puck` at 1.1x, Dario's silent illustrated role, cash-versus-reported-loss distinctions and human final art/media/rights gates. Only advance a specific confirmed technical defect or a freshly authorized, reviewable design iteration; the standing style brief is not repeated human approval on each viewer-loop wake.
+
+## Latest owner direction · December5 audio and asset relevance
+
+Music stays OFF unless a specific verified trending track is selected with appropriate reuse terms. Do not substitute the procedural bed or flag intentional music-off as a missed stage. Keep narration/relevant effects and record the choice. Remove on-screen source/licence-credit footers under assets/graphics; carry full attribution, source links and edit notes in accompanying export credits and MP4 metadata. Keep essential factual periods/cash/illustrative qualifiers. Every image/cutout must explain the current spoken idea: remove unmotivated inserts rather than adding them merely because available. Current M1 handshake image and closing cutout are retired/rejected; do not restore without new direction.

@@ -2,6 +2,17 @@
 
 Use the approved research packet and the episode's copywriting skill when available. Start with one question, the tempting wrong explanation, the evidence that displaces it and the concrete consequence for the viewer. Keep uncertainty, date, scope and units audible. Compare three first lines with their first images. Trim any explanation the action already conveys without removing a material qualification.
 
+## Which first line earns the next one?
+
+Write the plain version first. Try the strongest verified transaction or contradiction, a familiar person or everyday object genuinely tied to the story, and a surprise the audience can understand without background knowledge. Test a direct statement against a conversational question. Read the next sentence with each. Which one gives a stranger a reason to care and still gets to the business explanation quickly?
+
+- Check what is recognizable to this audience now. Look for recent platform and search or marketplace evidence relevant to the subject. Record the date, territory, metric and link in the existing handoff. A search spike or a famous name cannot establish watch time. Keep an evergreen fallback.
+- Verify exactly who did what, the item, currency and date. Separate personal spending from wallet activity or a promotion. Never join a recognizable person to another buyer’s price. Avoid a celebrity detour if the story works better without it.
+- Pair every candidate with the first image, the evidence and the reason to keep or reject it. Protect a joke or twist until its cue. Ask what someone watching muted might mistakenly infer. Keep real records distinguishable from illustrative inserts.
+- After an authorized release compare early hold, average view duration, percentage watched and shares against similar posts. Separate the effects of distribution, duration and audience from the hypothesis about the hook.
+
+For a side-by-side decision in the rehearsal, add optional `writing.openings`. Each entry has `line` (one spoken sentence), `picture`, `source` (an exact entry from `writing.references`) and `reason`. The first spoken sentence selects the winner. Only scene narration reaches the voice. Unchanged stories without this field still compile. The compiler checks the handoff, while a human checks the evidence.
+
 ## Sam and the Creative Director
 
 Sam supplies the question, promised answer, boundaries and sources in `writing`. Keep stable scene IDs, a role, a concrete job, a picture cue and the intended read in the existing scene copy. For a longer piece identify what each chapter discovers and what that makes us ask next. Flag any claim that must stay qualified in speech.

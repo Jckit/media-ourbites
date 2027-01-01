@@ -250,11 +250,26 @@ python scripts/generate_qwen_voice.py --raw-input $raw --processing clean --ffmp
 python scripts/generate_qwen_voice.py --raw-input $raw --processing selected --tempo-scale 1.06 --pitch-scale 0.96 --noise-reduction-db 3 --noise-floor-db -40 --ffmpeg C:\path\to\ffmpeg.exe --output out/voice-auditions/compare-selected.wav
 ```
 
-`clean` retains gentle noise cleanup and level normalization without tempo/pitch changes. `selected` also applies tempo/pitch controls. `raw` is an unchanged copy of the original output. Outputs and private references stay inside ignored `out/`; different filenames are required because previous takes are never overwritten. For future generation use `python scripts/generate_lead_voice.py --processing selected` with normal text/output arguments.
+`clean` retains gentle noise cleanup and level normalization without tempo/pitch changes. `selected` also applies tempo/pitch controls. `raw` is an unchanged copy of the original output. Outputs and private references stay inside ignored `out/`; different filenames are required because previous takes are never overwritten. For future generation use `python scripts/generate_lead_voice.py` with normal text/output arguments so the tracked processing profile is used. Explicit `--processing selected` retains the earlier A/B chain.
 
 Compare similarity to Justin's original delivery, pronunciation of financial numbers, emotion, pacing and artifacts, preferably blind and at normal speed. **Neither ASR success nor CI substitutes for human listening approval.** Only after that approval should production word captions be aligned to final narration; this preview contains phrase-level captions only.
 
 Offline regression tests: `python -m unittest discover -s tests -p test_voice_clone.py -v`. These do not download models or synthesize speech.
+
+### Reusable short-section narration
+
+`scripts/generate_lead_voice.py` now splits new narration into sections of one complete sentence and at most 28 words, respecting blank-line beat boundaries. This is shared behavior for every episode using this entry point. Write one thought per sentence and give explanations room to breathe; technical words are fine. A sentence over the limit stops generation with a copy-revision message rather than silently rewriting facts or splitting a financial number.
+
+```powershell
+# Inspect section boundaries without a model or private configuration.
+python scripts/generate_lead_voice.py --text-file out/narration.txt --output out/new-take.wav --dry-run
+# Generate with the shared preset and neutral delivery.
+python scripts/generate_lead_voice.py --text-file out/narration.txt --output out/new-take.wav
+```
+
+The tracked `generation` settings in `auditions/selected-voice.json` control section size and a 100ms join gap. Each raw section keeps a 40ms quiet-edge handle; only leading/trailing quiet audio is trimmed. Interior sentence pauses remain intact. The generator joins raw sections, then applies the preset processing once to the complete take. After the November 30 likeness feedback, the default is the **natural audition candidate**: atempo speed adjustment and leveling, with no denoiser, high-pass or pitch/formant shift. The earlier selected-chain pitch/noise settings remain in the preset for explicit `--processing selected` A/B comparisons; they are bypassed by natural processing. This candidate awaits human listening and is not declared closer to Justin from code or ASR. The gap is measured before the selected 1.06 tempo adjustment. Default delivery has no emotion instruction; `--scene` or `--emotion` explicitly opts in to performance direction.
+
+Raw sections and a private generation receipt remain in `out/<take>.sections/`; joined raw audio remains in `out/<take>.raw.wav`. Existing takes/sidecars are never overwritten. The low-level `generate_qwen_voice.py` remains an explicit single-take/A-B tool. Replacing audio requires fresh word alignment against the final processed WAV. Listen for voice consistency, number pronunciation, clipped word endings and unnatural joins; sectioning reduces one source of drift but cannot guarantee a clean take. Re-record only the affected section when reviewing defects, preserving the approved copy.
 
 ## Local protagonist voice preview
 
@@ -271,3 +286,35 @@ The preview reuses the Ourbites host and office setting for an illustrative owne
 ## Scene-level emotion
 
 `auditions/voice-emotion.json` defines Morning Brew-inspired performance direction as scene-level energy, warmth, surprise, dry amusement and seriousness. Generate a scene with `--scene hook`, or use `--emotion <profile>` and `--emotion-intensity 0.0..0.7` for a bounded override. The instruction is forwarded to Qwen3-TTS; selected speed, pitch and cleanup remain unchanged.
+
+
+### Readable captions and local review alignment
+
+The shared caption renderer now groups measured words to about **24 characters**, with an **864px maximum width** and **80px type** on a 1080px canvas. It preserves complete words/numbers, timing, authored beat boundaries and meaningful pauses. Most groups fit one line; exceptionally long words may wrap. M1 places that caption band above the enlarged lower-right host. Upper narration headlines and lower explanatory review sentences are removed; the period/source citation remains separate.
+
+Optional local ASR preparation:
+
+```powershell
+python -m venv .venv-captions
+.venv-captions/Scripts/python -m pip install -r requirements-captions.txt
+.venv-captions/Scripts/python scripts/align_voice_captions.py --audio out/new-take.wav --output out/new-take-words.json
+```
+
+The first run downloads the small English recognition model; processing is local on CPU. The output receipt includes the exact private WAV hash and **unreviewed ASR word timestamps**. Correct recognition errors and inspect timing against the audio before final use. Supply the reviewed word array as the composition's `captionWords` prop and seven shot boundaries as `cues`; composition duration follows the last boundary. Keep private audio/receipts under ignored `out/`. No automatic listening, voice acceptance, final caption approval or publication is implied.
+
+
+### Music and event sound pass
+
+Creative Director owns music/SFX direction and `episodes/002/audio-cues.md`; Production implements the timed mix; Viewer checks the audible cut. Current Ourbites drafts need a restrained music bed and selected action/material effects unless silence was explicitly chosen. Original review sounds and provenance are under `public/ourbites-audio/`; no reference soundtrack or third-party samples are used.
+
+```powershell
+# Reuse a local environment with NumPy, or install requirements-audio.txt.
+.venv-captions/Scripts/python -m pip install -r requirements-audio.txt
+# Author assets only in a fresh directory; existing takes/assets are never overwritten.
+.venv-captions/Scripts/python scripts/build_sound_design.py assets --assets out/new-original-sounds
+# Mix against the exact narration and scene cue clock; outputs stay private in out/.
+.venv-captions/Scripts/python scripts/build_sound_design.py mix --narration out/new-take.wav --props out/episode-props.json --cues episodes/002/m1-sound-cues.json --output out/new-review-mix.wav --ffmpeg C:/path/to/ffmpeg.exe --stage-for-remotion
+.venv-captions/Scripts/python -m unittest discover -s tests -p test_sound_design.py -v
+```
+
+The helper validates asset hashes, cue bounds/tails and narration duration, loops/fades the original bed, ducks music under detected speech and adds only the authored events. Press cues use the same normalized local clock as the graphics. It preserves narration timing and does not pitch-shift or resynthesize the voice. The mixed WAV, separate soundtrack and private hash-bound receipt remain under ignored `out/`. `--stage-for-remotion` also writes a private render-props file pointing to the mixed WAV staged under ignored `public/private-review-audio/`. This prevents a repeat render from accidentally using narration-only props. Alternatively, mux the mixed WAV onto the identical encoded visual cut. Review the actual full film at 1x; a peak/RMS check is not listening approval.

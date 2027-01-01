@@ -18,7 +18,7 @@ Start with what the viewer should recognize when the sentence ends. Identify the
 
 ### Environments
 
-Use the environment as a continuous place for successive actions. Set place, light, action, handoff and distinct background, middle and foreground planes in version 2 tickets. Hold a recognisable detail across cuts. Drift the shared grid in global time. Use a single readable crop for moving archive and choose a period frame only when it clarifies context. Keep transitions clear of the subtitle band.
+Use the environment as a continuous place for successive actions. Set place, light, action, handoff and distinct background, middle and foreground planes in version 2 tickets. Hold a recognisable detail across cuts. Keep the grid registered across cuts. Hold it still by default. A motivated scene move may carry the grid with it, then settle before the reading interval. Use a single readable crop for moving archive and choose a period frame only when it clarifies context. Keep transitions clear of the subtitle band.
 
 ### Documentary mix
 

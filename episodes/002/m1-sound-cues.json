@@ -1,0 +1,52 @@
+{
+  "status": "music-off-per-owner-2026-12-05; narration-and-SFX review pending",
+  "music": {
+    "asset": "curious-bed.wav",
+    "rms": 0.024,
+    "enabled": false,
+    "selection_policy": "Off unless a specific verified trending track is selected with applicable platform/territory/account reuse rights. No selected track exists; do not substitute the procedural bed."
+  },
+  "effects": [
+    {
+      "shot": 1,
+      "offset_seconds": 0.3,
+      "asset": "paper-lift.wav",
+      "gain_db": -18,
+      "event": "Financing slip lifts from the binder"
+    },
+    {
+      "shot": 2,
+      "offset_seconds": 2.8,
+      "asset": "value-mark.wav",
+      "gain_db": -24,
+      "event": "Charge lettering replaces the note label; precedes the spoken decimal amount"
+    },
+    {
+      "shot": 3,
+      "shot_progress": 0.18,
+      "asset": "press.wav",
+      "gain_db": -20,
+      "event": "Accounting press print stroke, local press time 1.8s"
+    },
+    {
+      "shot": 3,
+      "shot_progress": 0.58,
+      "asset": "ledger-land.wav",
+      "gain_db": -18,
+      "event": "Charge sheet settles in the ledger, local press time 5.8s"
+    },
+    {
+      "shot": 4,
+      "offset_seconds": 0.15,
+      "asset": "server-start.wav",
+      "gain_db": -24,
+      "event": "Server rack starts operating"
+    }
+  ],
+  "retired_effects": [
+    {
+      "asset": "paper-turn.wav",
+      "reason": "No page flip in current payoff; owner asks assets to support the explanation."
+    }
+  ]
+}

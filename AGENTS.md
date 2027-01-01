@@ -11,6 +11,12 @@ Read [ROADMAP.md](ROADMAP.md) first. The current forward plan is **four outcome 
 
 ## Operating rules
 
+During production, maintain the [live checklist](skills/ourbites-production/references/production-checklist.md)
+in the episode's existing handoff/`PRODUCTION.md`. Read it on resume and update it
+after each stage or shot change. Distinguish planned choices, implemented assets
+and actual rendered checks; carry unfinished/skipped/blocked items to the next owner.
+Do not silently omit requested backgrounds, authentic media or reference treatments.
+
 1. **Large outcomes; no micro-change PR queues.** Complete the workstream's substantive viewer-facing or end-to-end output. A hand curve, outfit seam, paper edge or isolated animation fix is *part of the task*, not another issue, PR or roadmap milestone.
 2. **One coherent milestone branch / integration plan.** Parallel roles may own separate files and research, but register owner, changed paths and base SHA; never make competing edits to a shared scene. Merge an integrated deliverable rather than a cascade of tiny PRs. Observe existing PR #1 (Concept C) and PR #2 (voice) as **candidates**—do not silently overwrite or auto-merge them.
 3. **Real-media evidence.** Provide a stable artifact, render instructions and whole-video comparisons when relevant. Review actual encoded film at 1x with sound and at phone scale, plus adjacent-frame inspection for defects. Disclose still-only or no-listening coverage. A green CI validates code, not reference-quality art, human preference or audience response.
