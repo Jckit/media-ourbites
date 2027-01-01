@@ -1,4 +1,6 @@
-# Animation tickets v1
+# Animation tickets v1 and v2
+
+Keep version 1 for earlier projects. Use version 2 for documentary work. On every ticket include an environment with place, lighting, action and handoff, plus three distinct layers. Run `python scripts/validate_animation_tickets.py TICKETS --require-environments`. For a sequential cut supply `--render-props PROPS` with source seconds in the cues array, including the final boundary.
 
 Director decides **what changes and why**; motion design supplies **how it moves**;
 Codex/Remotion implements; Viewer compares actual output. This is an authoring
@@ -10,7 +12,12 @@ python scripts/validate_animation_tickets.py examples/warehouse-animation-ticket
 ```
 
 Paths are repository-relative; timing uses source-audio seconds (convert to rendered
-time using the existing 1.1x clock). Geometry uses declared composition pixels.
+time using the episode playback speed). Geometry uses declared composition pixels.
+For a sequential film, pass `--render-props PATH` to compare every ticket edge
+and transition order to the local source-time `cues` array. Use the actual cut's
+props. This check is separate from looking at the frame where a number appears.
+Keep private audio and render props out of source control.
+
 The [machine-readable schema](animation-tickets.schema.json) is the shape authority.
 The standard-library validator implements only its used keywords; unsupported schema
 keywords fail rather than silently passing. It additionally checks claims, transitions,
@@ -32,6 +39,20 @@ must not be supplied as usable bytes. Declared approval is not an approval recei
 issue43 must enforce hash-bound rights/provenance before production rendering.
 Caption/source rectangles protect reading space in the plan, not automatically in
 Remotion. Implementation must apply them and inspect actual collisions.
+
+## Asset handoff
+
+Use the existing asset request ID to connect the ticket, media register and treatment. Keep treatment details in the existing shot direction or a manifest consumed by the renderer. A change to the original, crop, grade or largest pose reopens the director's visual check. Preserve the existing rights gate.
+
+For original-photo cutouts, follow the episode cutout manifest. Record the source, dimensions, crop in native pixels (left, top, width, height), silhouette in the same coordinates, brightness/contrast/saturation multipliers, rim in master pixels and maximum display width. Inspect actual detail within the crop. A large file with a tiny subject is a poor candidate.
+
+```sh
+python scripts/verify_cutouts.py out/episodes/ID/portraits.json --proof out/portrait-check.png
+```
+
+Choose a new PNG name for each local review. Inspect each row at 100% over light and dark before motion. Use the same command without `--proof` for a file and crop check only.
+
+[DirectedCutout](../../../src/framework/motion/DirectedCutout.tsx) derives height from the crop and checks scale during motion. Keep each subject on its own track with its own onset. Check both edges during overlap.
 
 ## Contrasting examples and implementation boundary
 

@@ -35,6 +35,11 @@ jobs:
           command -v ffprobe
           ffmpeg -version | head -n 1
           ffprobe -version | head -n 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image checks
+        run: python3 -m pip install -r requirements-framework.txt
       - name: Validate shared motion and inherited contracts
         run: |
           npm run typecheck

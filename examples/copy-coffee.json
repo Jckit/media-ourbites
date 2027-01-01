@@ -1,0 +1,66 @@
+{
+  "title": "The sixth coffee",
+  "writing": {
+    "stage": "illustrative rehearsal",
+    "question": "When does the cheaper cup actually save money?",
+    "answer": "On the sixth cup. Five only gets you back the fee.",
+    "references": [
+      "Synthetic example. Compare the monthly fee with the per-cup saving."
+    ],
+    "boundary": "Fictional example with a five dollar monthly fee and one dollar off each cup. Compare identical orders in one month."
+  },
+  "scenes": [
+    {
+      "id": "offer",
+      "narration": "Imagine your coffee shop offers a dollar off every cup. The catch? Five dollars a month.",
+      "copy": {
+        "role": "hook",
+        "job": "Make the discount feel real before introducing the fee.",
+        "picture": "Show one order, then reveal a monthly fee beside it. Label this an example.",
+        "delivery": [
+          {
+            "stress": "a dollar",
+            "pause_ms": 140,
+            "read": "Offer it casually."
+          },
+          {
+            "stress": "catch",
+            "pause_ms": 210,
+            "read": "Give the viewer a beat to guess."
+          },
+          {
+            "stress": "a month",
+            "pause_ms": 130,
+            "read": "Land the recurring cost."
+          }
+        ]
+      }
+    },
+    {
+      "id": "receipt",
+      "narration": "Five coffees in, how much have you saved? You've just earned back the fee. Coffee number six finally saves you a dollar.",
+      "copy": {
+        "role": "payoff",
+        "job": "Let the customer see the difference between breaking even and saving.",
+        "picture": "Cross off a dollar of the fee per cup. Only the sixth adds to savings.",
+        "delivery": [
+          {
+            "stress": "saved",
+            "pause_ms": 260,
+            "read": "Expect an answer."
+          },
+          {
+            "stress": "just",
+            "pause_ms": 135,
+            "read": "Underplay the correction."
+          },
+          {
+            "stress": "six",
+            "pause_ms": 0,
+            "read": "Land the count and let the dollar follow."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -52,21 +52,23 @@ def validate_character_cast(episode: dict, root: Path, release: bool = False) ->
     cast = episode.get('character_cast')
     if not isinstance(cast, dict):
         raise CharacterReviewError('Missing required Ourbites character_cast')
-    host = cast.get('protagonist')
-    if not isinstance(host, dict) or host.get('id') != 'ourbites-protagonist':
-        raise CharacterReviewError('Ourbites requires the one canonical recurring protagonist')
-    profile = _load_profile(root, host['id'], host.get('profile'))
-    if (profile.get('type') != 'recurring_fictional_protagonist' or
-            not profile.get('must_appear_in_every_video')):
-        raise CharacterReviewError('Host profile is not the canonical fictional guide')
-    _scene_ids(host.get('appearance_scene_ids'), scenes, 'protagonist appearance_scene_ids')
     warnings: list[str] = []
-    if not profile.get('review', {}).get('approved'):
-        if release:
-            raise CharacterReviewError('The protagonist design is not human-approved; final release blocked')
-        warnings.append('Protagonist is provisional: human appearance approval still required')
-    if host.get('status') != profile.get('status'):
-        raise CharacterReviewError('Host manifest/profile status mismatch')
+    host = cast.get('protagonist')
+    if 'protagonist' not in cast:
+        raise CharacterReviewError('Declare protagonist as null for a subject-led cut')
+    if host is not None:
+        if not isinstance(host, dict) or host.get('id') != 'ourbites-protagonist':
+            raise CharacterReviewError('Unknown presenter profile')
+        profile = _load_profile(root, host['id'], host.get('profile'))
+        if profile.get('type') != 'recurring_fictional_protagonist':
+            raise CharacterReviewError('Host profile is not the canonical fictional guide')
+        _scene_ids(host.get('appearance_scene_ids'), scenes, 'protagonist appearance_scene_ids')
+        if not profile.get('review', {}).get('approved'):
+            if release:
+                raise CharacterReviewError('The protagonist design is not human-approved; final release blocked')
+            warnings.append('Protagonist is provisional: human appearance approval still required')
+        if host.get('status') != profile.get('status'):
+            raise CharacterReviewError('Host manifest/profile status mismatch')
 
     people = cast.get('real_people', [])
     if not isinstance(people, list):
@@ -76,7 +78,7 @@ def validate_character_cast(episode: dict, root: Path, release: bool = False) ->
         if not isinstance(person, dict) or not isinstance(person.get('id'), str):
             raise CharacterReviewError('Invalid real-person cast entry')
         slug = person['id']
-        if slug in seen or slug == host['id']:
+        if slug in seen or slug == 'ourbites-protagonist':
             raise CharacterReviewError('Duplicate or illegal real-person cast ID: ' + slug)
         seen.add(slug)
         subject = _load_profile(root, slug, person.get('profile'))
@@ -97,7 +99,7 @@ def validate_character_cast(episode: dict, root: Path, release: bool = False) ->
         else:
             warnings.append(slug + ' remains concept-only; do not insert into final video')
 
-    if release:
+    if release and host is not None:
         reviewer = profile.get('review', {})
         if not reviewer.get('reviewer') or not reviewer.get('asset_sha256'):
             raise CharacterReviewError('Host approval requires reviewer and exact approved asset version')

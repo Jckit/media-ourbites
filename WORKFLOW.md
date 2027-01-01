@@ -18,7 +18,7 @@ Gates A/B/C. Each episode references the shared engine and candidate motion cata
 
 ## Director and viewer handoff
 
-After research/copy, use the Creative Director skill to write episode-local
+After research and copy, the Creative Director [plans and reviews the narrative](skills/ourbites-creative-director/references/narrative-building-blocks.md) with Sam. Compile the existing episode with `scripts/prepare_copy.py --require-narrative` at handoff. Link beat IDs to the shot rows and compare intent with actual playback at rough cut and export. Use the Creative Director skill to write episode-local
 animation-tickets.json and run `python scripts/validate_animation_tickets.py <file>`.
 Motion/Codex and Viewer consume the same [ticket contract](skills/ourbites-creative-director/references/animation-tickets.md).
 Structural validation runs offline; actual director invocation/asset acquisition
