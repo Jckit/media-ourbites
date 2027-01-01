@@ -34,6 +34,32 @@ def stress_match(sentence, stress):
     return matches[0]
 
 
+def opening_review(episode, first_line):
+    """Review candidates without allowing alternate copy into the voice track."""
+    writing = episode["writing"]
+    if "openings" not in writing:
+        return []
+    choices = writing["openings"]
+    if not isinstance(choices, list) or not choices:
+        raise ValueError("Provide opening candidates or omit openings")
+    notes, seen = [], set()
+    for item in choices:
+        if not isinstance(item, dict):
+            raise ValueError("Expected an opening with a line, picture, source and reason")
+        line = required(item, "line")
+        if line in seen:
+            raise ValueError("Duplicate opening line")
+        seen.add(line)
+        source = required(item, "source")
+        if source not in writing["references"]:
+            raise ValueError("Link each opening to an entry in writing.references")
+        label = "In the cut" if line == first_line else "Alternative"
+        notes.append((label, line, required(item, "picture"), required(item, "reason"), source))
+    if first_line not in seen:
+        raise ValueError("Refresh the opening review to match the first spoken sentence")
+    return notes
+
+
 def compile_read(episode, *, require_narrative=False):
     writing = episode["writing"]
     question, answer = required(writing, "question"), required(writing, "answer")
@@ -71,6 +97,11 @@ def compile_read(episode, *, require_narrative=False):
         md.extend(["*Picture cue*  " + required(copy, "picture"), ""])
     if not lines or lines[-1]["pause_ms"]:
         raise ValueError("End on a spoken line with zero added pause")
+    options = opening_review(episode, lines[0]["text"])
+    if options:
+        md.extend(["## Opening comparison", ""])
+        for label, line, picture, reason, source in options:
+            md.extend([f"**{label}** · {line}", "", picture, "", reason, "", source, ""])
     review = narrative_review(episode, required=require_narrative)
     if review:
         md.extend(["## Director review · planned beats", ""])
@@ -132,6 +163,13 @@ def reading_page(episode, lines, has_audio):
     title = escape(episode["title"])
     player = '<audio controls preload="metadata" src="read.wav"></audio>' if has_audio else ""
     rows = []
+    options = opening_review(episode, lines[0]["text"])
+    if options:
+        rows.append("<details><summary>Opening comparison</summary><dl>")
+        for label, line, picture, reason, source in options:
+            rows.append(f"<dt>{label} · {escape(line)}</dt><dd>{escape(picture)}<br>"
+                        f"{escape(reason)}<br><small>{escape(source)}</small></dd>")
+        rows.append("</dl></details>")
     review = narrative_review(episode)
     position = 0
     for i, scene in enumerate(episode["scenes"], 1):

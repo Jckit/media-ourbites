@@ -17,6 +17,8 @@ Specify backgrounds, authentic assets/rights/fallbacks, reference-derived motion
 and character purpose before implementation. Update choices when direction changes;
 do not mark their rendered inclusion done from a plan or ticket alone.
 
+Before choosing the opening, review [Sam’s opening comparisons](../../styles/SPOKEN-COPY.md) against the audience and the second sentence. Test a familiar name, product or situation when evidence connects it to the story. Identify what must stay unseen until the payoff. Reject a recognizable face that implies a false buyer, endorsement or transaction. Record the choice in the existing handoff and watch the first frames muted.
+
 ## Direct the editable cut
 
 Use the [FilmCraft editing guide](../../styles/FILMCRAFT-EDIT.md). Choose the action that carries the strongest scene change and the visual callback at the payoff. Direct how each object arrives, where it settles and what motivates the cut. For a change of scale, inspect the frame where the two views meet and remove unintended double images. Check that the cut preserves meaning, the product clears faces, and number units arrive with the voice. Specify which original, treatment, caption and sound layers remain independently editable. Judge the actual native export and spot-check the alternate text track.

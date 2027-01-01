@@ -24,6 +24,8 @@ For new narrated drafts, verify that the Creative Director's music/SFX cue sheet
 
 At phone size, follow a fixed edge across each reading interval. Check whether the image, its matte or the grid drifts after arrival. Let live action continue inside a steady frame. Scrub entry, contact and departure for exposed edges and electronic bounce. In the middle, identify the new information each visual adds. Flag wallpaper footage, generic imagery implying direct evidence and labels competing with the action.
 
+Before reading the brief, say who the first frame makes you think spent the money and on what. Check the reveal against the spoken word, the auction against any later market measure and the next line against the original promise. Familiarity earns its place only when it helps this audience follow the story. Record a competing explanation for a strong opening before crediting a trend.
+
 ## Inspect before judging
 
 Resolve the target composition from viewer-loop.json; initially AnthropicCharacter. The live source composition is newer than old MP4s: never choose a stale export by filename. Record source/input hashes and git status, including existing dirty changes. Inspect the latest draft with available browser/media tools. Inspect the opening, every beat/transition and payoff at phone size. Play and listen where supported; otherwise sample frames around actions and compare narration timings, explicitly marking motion/audio review partial. Reading TSX or a screenshot is not watching a video. Do not claim observation of audio or continuous motion without access. If media cannot be inspected, log the blocker and avoid speculative creative edits.
