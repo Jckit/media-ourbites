@@ -18,6 +18,20 @@ The generic API in [filmcraft_timeline.py](../scripts/filmcraft_timeline.py) tar
 3. In an episode adapter use Timeline(root, name, video_names, audio_names, frames). Call art, visual, text, sound, marker and captions. Lanes start at 1. Poses are absolute (frame, center x, center y, width px, optional opacity percent, optional rotation degrees). Text uses baseline y and width 1080 at nominal size. End frames are exclusive. Use bar for a fixed-height horizontal reveal. Save to a new .fcproj file. Existing files are protected. Project media uses absolute paths. Use relocate for a new local copy.
 4. Reopen using the installed CLI. Render representative frames including a live text substitution. Export the entire sequence without offline overrides, verify every link and compare with the packaged project. Watch at phone size at 1× with sound, inspect adjacent frames and record coverage, source caveats and unresolved approvals in PRODUCTION.md.
 
+## Give a visual time to land
+
+Choose the anchor and the moment it needs to be read. In a comparison, keep the unit, origin and first amount in place while the next view or amount arrives. Use proportional lengths for quantities on the same scale. In an investigation, hold the relevant passage while the highlight advances. Live action often supplies all the movement a shot needs.
+
+Use `settled_poses` from `scripts/filmcraft_motion.py` with `Timeline.visual`. The rest pose is (x, y, width[, opacity, angle]). Omit both moves for a fixed shot. Each optional move takes (frames, offset x, offset y). A layer that starts at frame 10 and stops before 90 with a 10-frame entry and an 8-frame exit holds from 20 through 81. Use the same offsets and times for registered parts.
+
+```python
+poses = settled_poses(10, 90, (540, 640, 960), enter=(10, 1080, 0), leave=(8, -1080, 0))
+timeline.visual(3, 'detail.mp4', poses, 90, source=60)
+check_reading_hold(timeline.tracks['V3']['items'][-1], 20, 82)
+```
+
+The check covers source-relative native transform, crop and opacity keys. It cannot catch motion inside footage or a shift in another layer. Check those in the export at 1×. When the shot needs a different framing, cut on the action or use a short purposeful reframe between holds. Avoid filling a pause with automatic scale or rotation changes.
+
 ## Direct the motion between shots
 
 For each important cut, write a short instruction in the existing shot ticket. Name the outgoing subject, the physical edge or action that leads the eye, the incoming detail and the first frame that must be legible. If the action is complete, a clean cut may work better than adding motion.

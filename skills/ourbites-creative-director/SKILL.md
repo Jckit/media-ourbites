@@ -21,6 +21,10 @@ do not mark their rendered inclusion done from a plan or ticket alone.
 
 Use the [FilmCraft editing guide](../../styles/FILMCRAFT-EDIT.md). Choose the action that carries the strongest scene change and the visual callback at the payoff. Direct how each object arrives, where it settles and what motivates the cut. For a change of scale, inspect the frame where the two views meet and remove unintended double images. Check that the cut preserves meaning, the product clears faces, and number units arrive with the voice. Specify which original, treatment, caption and sound layers remain independently editable. Judge the actual native export and spot-check the alternate text track.
 
+For every extended explanation, ask which real action or detail makes it easier to understand. Consider a close shot, a wider establishing view, a document or a location before another panel. Let the evidence lead. Retain one point of comparison across the cut and remove layers that obscure it. A generic lab, port or portrait may establish context. Avoid implying it depicts a specific company, shipment or event.
+
+Call the motion for each layer. Pick a fixed hold, an action inside the footage, or an intentional move from one composition to another. Specify the spoken cue, landing frame and reading interval. Lock the camera, crop, grid and registered labels during a hold. Use a motivated cut or a short eased move that lands once when attention must change. Avoid perpetual zoom, opposing pans, rocking, bobbing and idle rotation.
+
 ## Direct captions with the picture
 
 The Creative Director owns **which phrases receive emphasis, which stay plain, and how the type works with the picture**. Use the [reel caption guide](../../styles/REEL-CAPTIONS.md) and the existing shot plan. Copy marks suggest spoken stress. The editor supplies measured words. Neither determines the typography.

@@ -22,6 +22,8 @@ the same checklist to the implementer.
 
 For new narrated drafts, verify that the Creative Director's music/SFX cue sheet was implemented or intentional silence was explicitly recorded. Listen to the complete mix at 1× for voice priority, music ducking, number/caveat intelligibility, event sync, sparse effects, fades and clean tails. Inspect the mix's technical checks and provenance separately. Never infer sound quality from a silent export, waveform, ASR result or loudness meter. If listening is unavailable, state that coverage gap and retain the human sound gate.
 
+At phone size, follow a fixed edge across each reading interval. Check whether the image, its matte or the grid drifts after arrival. Let live action continue inside a steady frame. Scrub entry, contact and departure for exposed edges and electronic bounce. In the middle, identify the new information each visual adds. Flag wallpaper footage, generic imagery implying direct evidence and labels competing with the action.
+
 ## Inspect before judging
 
 Resolve the target composition from viewer-loop.json; initially AnthropicCharacter. The live source composition is newer than old MP4s: never choose a stale export by filename. Record source/input hashes and git status, including existing dirty changes. Inspect the latest draft with available browser/media tools. Inspect the opening, every beat/transition and payoff at phone size. Play and listen where supported; otherwise sample frames around actions and compare narration timings, explicitly marking motion/audio review partial. Reading TSX or a screenshot is not watching a video. Do not claim observation of audio or continuous motion without access. If media cannot be inspected, log the blocker and avoid speculative creative edits.

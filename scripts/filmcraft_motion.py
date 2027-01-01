@@ -51,6 +51,55 @@ def tween(points):
         t,a=end,b
 
 
+def settled_poses(start, stop, rest, *, enter=None, leave=None):
+    """Fixed framing with optional (duration, dx, dy) moves. Stop is exclusive.
+
+    Rest is a Timeline.visual pose without the frame. Use identical offsets on
+    registered layers. Recorded action continues inside the fixed aperture.
+    """
+    if not (0 <= start < stop and len(rest) in (3, 4, 5) and rest[2] > 0):
+        raise ValueError('Expected a positive clip span and a visible rest pose')
+    for move in (enter, leave):
+        if move is not None and (len(move) != 3 or type(move[0]) is not int or
+                                 move[0] <= 0 or tuple(move[1:]) == (0, 0)):
+            raise ValueError('Use (positive frame count, dx, dy) or omit the move')
+    first = start + (enter[0] if enter else 0)
+    last = stop - 1 - (leave[0] if leave else 0)
+    if first > last:
+        raise ValueError('Travel consumes the reading hold')
+    x, y, *fixed = rest
+    path = [(start, (x, y))]
+    if enter:
+        path = [(start, (x + enter[1], y + enter[2])), (first, (x, y), 'land')]
+    if leave:
+        if last > first:
+            path.append((last, (x, y), 'linear'))
+        path.append((stop-1, (x + leave[1], y + leave[2]), 'leave'))
+    return [(f, *xy, *fixed) for f, xy in tween(path)]
+
+
+def check_reading_hold(clip, start, stop):
+    """Reject transform drift in a declared [start, stop) interval of a native clip.
+
+    A pair of different linear keys can span the whole hold with no keys inside.
+    Check intersecting segments in source time. This does not inspect baked pixels.
+    """
+    if not clip['start'] <= start*T < stop*T <= clip['start'] + clip['duration']:
+        raise ValueError('Hold outside clip')
+    offset = clip['source_in'] - clip['start']
+    left, right = start*T + offset, (stop-1)*T + offset
+    for effect in clip['effects']:
+        if effect['effect'] not in ('motion', 'rounded_crop', 'opacity'):
+            continue
+        for field, p in effect['params'].items():
+            keys = p.get('keyframes', [])
+            for a, b in zip(keys, keys[1:]):
+                if a['time'] >= right or b['time'] <= left:
+                    continue
+                if a['interp'] != 'Linear' or a['value'] != b['value']:
+                    raise ValueError(f"{clip['name']}: {field} not locked at {start}–{stop-1}")
+
+
 class MotionEdit:
     """Modify only named clips. Protect all sound and type tracks during assembly."""
     def __init__(self, path, protected=()):
