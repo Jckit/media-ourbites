@@ -16,3 +16,7 @@ public/private-review-audio/
 
 # Local Windows Task Scheduler / Codex exclusive lock; never commit an active owner.
 reviews/viewer-loop.lock
+
+# Local-only production files
+public/ourbites-fonts/
+*.fcproj

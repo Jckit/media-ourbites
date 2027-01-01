@@ -5,8 +5,14 @@ description: Critically review an Ourbites video draft as a new business-curious
 
 # Ourbites critical viewer
 
+Watch once before consulting the [Director's narrative plan](../ourbites-creative-director/references/narrative-building-blocks.md). Retell the promise, proof and answer. For long-form, trace each discovery to the next question. Compare that account with Sam's intended scene jobs and the beat IDs in the marked read. Log a timestamp, observed change and keep, tighten, move, merge, cut or rewrite decision in each existing shot row. Flag lost qualifications, false tension and premature reveals. Route meaning changes back to copy and recheck the surrounding transitions and payoff after edits.
+
+Use the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md) and selected [animation ticket](../ourbites-creative-director/references/animation-tickets.md). Validate its structural completeness, then compare its promised observable change with actual previous/new media at 1x. Report timestamped preserve/improve/replace evidence and coverage gaps. A ticket validation pass never approves rendered style. Current Anthropic anchor and original narrator remain protected.
+
+For a documentary, use the [live checklist](../ourbites-production/references/production-checklist.md) in the episode handoff. Inspect the full phone export at 1x with sound. Check picture hierarchy, word emphasis, adjacent frames around every spoken number, source context and the causal payoff. Record actual playback, listening and any frame-only coverage separately. Score a presenter-free edit on what the subject and evidence accomplish. An absent host is intentional.
+
 Read the draft's [live production checklist](../ourbites-production/references/production-checklist.md)
-before reviewing. Compare per-shot choices with the actual render, especially
+after the unprompted viewing, before the directed review. Compare per-shot choices with the actual render, especially
 backgrounds, real-world assets/fallbacks, character clearance and reference motion.
 Update only the rows your coverage supports; preserve blocked/skipped reasons and
 never mark playback/listening done from code or stills. Return remaining gaps with
@@ -15,8 +21,6 @@ the same checklist to the implementer.
 ## Audible film check
 
 For new narrated drafts, verify that the Creative Director's music/SFX cue sheet was implemented or intentional silence was explicitly recorded. Listen to the complete mix at 1× for voice priority, music ducking, number/caveat intelligibility, event sync, sparse effects, fades and clean tails. Inspect the mix's technical checks and provenance separately. Never infer sound quality from a silent export, waveform, ASR result or loudness meter. If listening is unavailable, state that coverage gap and retain the human sound gate.
-
-Use the [canonical visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md) and selected [animation ticket](../ourbites-creative-director/references/animation-tickets.md). Validate its structural completeness, then compare its promised observable change with actual previous/new media at 1x. Report timestamped preserve/improve/replace evidence and coverage gaps. A ticket validation pass never approves rendered style. Current Anthropic anchor and original narrator remain protected.
 
 ## Inspect before judging
 
@@ -84,7 +88,6 @@ Read [the canonical optional motion spec](../../styles/OURBITES-EDITORIAL-PAPER-
 For actual renders review the **first/middle/final frames and adjacent transition frames at 432×768**, then inspect continuous playback if available. Check whether focus travels meaningfully between objects (not teleporting), text holds long enough to read, background textures leave numbers and source caveats legible, host and object anchors stay coherent, and captions remain in their independent safe area. A graphic that intentionally becomes a close-up may use a clean background rather than corkboard. Mark motion quality **unassessed** if only still frames or source files were inspected. No fabricated retention percentages.
 
 Preserve existing FW-06 production/QA blocker, the 3/3 subjective protagonist iteration cap, original-pitch Voice A `am_puck` at 1.1x, Dario's silent illustrated role, cash-versus-reported-loss distinctions and human final art/media/rights gates. Only advance a specific confirmed technical defect or a freshly authorized, reviewable design iteration; the standing style brief is not repeated human approval on each viewer-loop wake.
-
 
 ## Latest owner direction · December5 audio and asset relevance
 

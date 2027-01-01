@@ -38,6 +38,14 @@ class EpisodeWorkspaceTests(unittest.TestCase):
         self.assertEqual(before, self.snapshot())
         self.assertEqual(one, create_workspace(self.root, "003", "coffee-subscriptions"))
 
+    def test_new_documentary_does_not_depend_on_any_presenter_files(self):
+        for key in ("host", "legacy_host", "presenter_performance"):
+            (self.root / SHARED[key]).unlink()
+        episode = create_workspace(self.root, "003", "topic")
+        self.assertNotIn("host", episode["shared_references"])
+        self.assertIsNone(episode["character_cast"]["protagonist"])
+        self.assertEqual(episode["planned_inputs"]["picture_edit"], "episodes/003/edit.json")
+
     def test_two_distinct_episodes_reference_same_libraries(self):
         shared_before = self.snapshot()
         first = create_workspace(self.root, "003", "coffee-subscriptions")
@@ -52,6 +60,59 @@ class EpisodeWorkspaceTests(unittest.TestCase):
             handoff = (episode / "PRODUCTION.md").read_text(encoding="utf-8")
             self.assertIn((self.root / SHARED["production_checklist"]).read_text(encoding="utf-8"), handoff)
             self.assertIn("| Real-world media |", handoff)
+            self.assertIn("C editorial documentary applied | TODO", handoff)
+            self.assertIn("Environment direction recorded for every shot | TODO", handoff)
+            self.assertIn("Environment continuity checked on the encoded film | TODO", handoff)
+            self.assertIn("--require-environments", handoff)
+            self.assertIn("Editable FilmCraft handoff", handoff)
+            self.assertIn("Source and screen suitability", handoff)
+            self.assertIn("Archive framing", handoff)
+            self.assertIn("Viewer response", handoff)
+            self.assertEqual(workspace["shared_references"]["filmcraft_picture"], "scripts/filmcraft_picture.py")
+            self.assertEqual(workspace["shared_references"]["filmcraft_timeline"], "scripts/filmcraft_timeline.py")
+            self.assertTrue(workspace["shared_references"]["environment_stage"].endswith("EnvironmentStage.tsx"))
+            for step in ("Senior editor’s rough cut planned", "Senior editorial finish reviewed",
+                         "Rebuild evidence and editorial reuse recorded separately"):
+                self.assertEqual(handoff.count(f"| {step} | TODO |"), 1)
+            self.assertIn("B2 reference and new cut compared at matched story beats | TODO", handoff)
+            self.assertIn("EditorialStage", handoff)
+            self.assertIn("OurbitesPresenter", handoff)
+            self.assertIn("Set character_cast.protagonist to null", handoff)
+            self.assertIn("Lead medium measured against the encoded cut | TODO", handoff)
+            self.assertIn("Generated imagery checked against real sources | TODO", handoff)
+            self.assertIn("Director approved phrase styling | TODO", handoff)
+            self.assertIn("Creative Director plans caption emphasis against picture | TODO", handoff)
+            self.assertIn("Director caption choice", handoff)
+            self.assertIn("Creative Director checks caption hierarchy in the export | TODO", handoff)
+            self.assertIn("--require-direction", handoff)
+            self.assertTrue(workspace["shared_references"]["caption_guide"].endswith("REEL-CAPTIONS.md"))
+            self.assertIn("Voice continuity across pickups | TODO", handoff)
+            self.assertIn("caption-direction.json", handoff)
+            self.assertIn("Caption template applied to measured words | TODO", handoff)
+            self.assertIn("scripts/build_captions.py", handoff)
+            self.assertTrue(workspace["shared_references"]["caption_template"].endswith("styles/captions.json"))
+            self.assertTrue(workspace["shared_references"]["documentary_mix"].endswith("documentary-mix.json"))
+            self.assertTrue(workspace["shared_references"]["host"].endswith("OurbitesPresenter.tsx"))
+            self.assertTrue(workspace["shared_references"]["presenter_performance"].endswith("concept-c-observer.ts"))
+            self.assertTrue(workspace["shared_references"]["editorial_stage"].endswith("EditorialStage.tsx"))
+            self.assertIn("Opening image and visual answer paired | TODO", handoff)
+            self.assertTrue(workspace["shared_references"]["narrative_guide"].endswith(
+                "references/narrative-building-blocks.md"))
+            self.assertIn("--require-narrative", handoff)
+            self.assertIn("Director and Sam agree on the story | TODO", handoff)
+            self.assertIn("Director reviews every narrative beat | TODO", handoff)
+            self.assertIn("Rough cut preserves the intended story | TODO", handoff)
+            self.assertIn("Viewer retells the story at 1× with sound | TODO", handoff)
+            self.assertEqual(workspace["shared_references"]["spoken_copy"], "styles/SPOKEN-COPY.md")
+            self.assertEqual(workspace["shared_references"]["copywriting_skill"], "skills/ourbites-copywriting/SKILL.md")
+            self.assertIn("../../styles/SPOKEN-COPY.md", handoff)
+            self.assertIn("Ourbites Copywriting applied | TODO", handoff)
+            self.assertIn("scripts/prepare_copy.py", handoff)
+            self.assertIn("Emphasis marked in the episode source | TODO", handoff)
+            self.assertIn("Emphasis heard in the actual take | TODO", handoff)
+            self.assertIn("Motion between cues checked at phone size | TODO", handoff)
+            self.assertIn("Transition clearance verified on encoded frames | TODO", handoff)
+            self.assertIn("--render-props", handoff)
             self.assertNotIn("| DONE |", handoff)
             for relative in workspace["planned_inputs"].values():
                 self.assertFalse((self.root / relative).exists())
@@ -111,7 +172,7 @@ class EpisodeWorkspaceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "ignore out/"):
             create_workspace(self.root, "003", "topic")
         (self.root / ".gitignore").write_text("out/\n", encoding="utf-8")
-        (self.root / SHARED["host"]).unlink()
+        (self.root / SHARED["documentary_mix"]).unlink()
         with self.assertRaisesRegex(ValueError, "Missing shared"):
             create_workspace(self.root, "003", "topic")
         self.assertFalse((self.root / "episodes").exists())
@@ -127,7 +188,7 @@ class EpisodeWorkspaceTests(unittest.TestCase):
 
     def test_cli_runs_from_another_directory_and_dry_run_has_no_writes(self):
         script = self.root / "scripts/create_episode_workspace.py"
-        script.parent.mkdir()
+        script.parent.mkdir(exist_ok=True)
         shutil.copyfile(REPO / "scripts/create_episode_workspace.py", script)
         before = self.snapshot()
         import sys

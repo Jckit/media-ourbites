@@ -1,0 +1,301 @@
+{
+  "title": "The bakery that sold out and ran out of cash",
+  "writing": {
+    "question": "How could a bakery afford to keep a profitable wholesale order?",
+    "answer": "The order pays more than it costs, but paying the costs before the first invoice clears creates a cash gap. A deposit would close it.",
+    "boundary": "Condensed long-form planning example. Fictional bakery, weekly deliveries, full collection exactly four weeks later, no other cash flows or costs. Deposit alternative untested.",
+    "references": [
+      "Model order. 1,000 loaves per week at $6 with $4 of cash costs each. Opening cash $12,000.",
+      "Model contract. First payment at the start of week five. Alternative collects half of each order before the weekly costs and the rest four weeks later."
+    ],
+    "narrative": {
+      "format": "long",
+      "archetype": "Investigation into a hidden mechanism",
+      "arcs": [
+        {
+          "id": "margin",
+          "question": "Was the bakery losing money on each loaf?",
+          "discovery": "Each loaf earned two dollars before any other expenses.",
+          "implication": "Price alone cannot explain the empty till. When did customers pay?"
+        },
+        {
+          "id": "timing",
+          "question": "What came due before the first invoice cleared?",
+          "discovery": "Week four needed $4,000 that the shop did not have.",
+          "implication": "Changing when money arrives could keep this order alive."
+        },
+        {
+          "id": "terms",
+          "question": "Could a deposit cover the gap at the same price?",
+          "discovery": "Half up front would reduce the initial cash requirement to $4,000.",
+          "implication": "The shop can fund the work under the proposed terms if the buyer agrees."
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "oven",
+      "narration": "It’s week four, and the bakery has a thousand loaves on order. Why is the oven cold?",
+      "copy": {
+        "role": "Cold open",
+        "job": "Show the consequence before diagnosing it.",
+        "picture": "A dark oven beside a full order book.",
+        "delivery": [
+          {
+            "stress": "week four",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "cold",
+            "pause_ms": 250,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "cold",
+          "cue": "week four",
+          "function": "Cold open + stakes",
+          "learn": "Demand exists, but the bakery cannot fulfill it.",
+          "evidence": "Dramatized model. Payment ledger follows.",
+          "anchor": "Oven switch",
+          "composition": "Show the order in the foreground.",
+          "pace": "Two beats of silence after the question.",
+          "motion": "Stay still so the contradiction registers.",
+          "captions": "Neutral. Let the oven own the question.",
+          "bridge": "Follow the written quantity to test margin first.",
+          "next": "loaf",
+          "arc": "margin"
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "narration": "The buyer pays six dollars per loaf. Each one costs four to make. That leaves two dollars a loaf.",
+      "copy": {
+        "role": "First finding",
+        "job": "Rule out a loss on each loaf.",
+        "picture": "Keep the order open as the costs arrive.",
+        "delivery": [
+          {
+            "stress": "six dollars",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "four",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "two dollars",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "loaf",
+          "cue": "six dollars",
+          "function": "Evidence + mini-payoff",
+          "learn": "There is a positive per-loaf margin.",
+          "evidence": "Model order, $6 less $4.",
+          "anchor": "One loaf and unit costs",
+          "composition": "Keep unit in the same position.",
+          "pace": "Allow one comparison.",
+          "motion": "Turn the order over to reveal cost.",
+          "captions": "Quiet amounts beside moving evidence.",
+          "bridge": "Leave the buyer invoice visible. It has a due date.",
+          "next": "date",
+          "arc": "margin"
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "narration": "But when does the money arrive? The contract says four weeks after delivery.",
+      "copy": {
+        "role": "Turn",
+        "job": "Separate the promise to pay from cash in hand.",
+        "picture": "Follow the invoice to the payment date.",
+        "delivery": [
+          {
+            "stress": "when",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "after delivery",
+            "pause_ms": 190,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "date",
+          "cue": "when",
+          "function": "Rehook + turning point",
+          "learn": "Delivery precedes payment by four weeks.",
+          "evidence": "Model contract. No claim about typical terms.",
+          "anchor": "Due date",
+          "composition": "Match invoice edge to calendar.",
+          "pace": "Pause at the clause.",
+          "motion": "Underline only the delay.",
+          "captions": "Stress ‘after delivery’ once the underline stops.",
+          "bridge": "Keep week five fixed and trace the intervening costs.",
+          "next": "gap",
+          "arc": "timing"
+        }
+      ]
+    },
+    {
+      "id": "cash",
+      "narration": "The bakery starts with twelve thousand dollars. Each week costs four thousand. By week four, the cash is gone. The first payment arrives in week five.",
+      "copy": {
+        "role": "Complication",
+        "job": "Locate the exact failure.",
+        "picture": "Hold payment day while spending advances.",
+        "delivery": [
+          {
+            "stress": "twelve thousand dollars",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "Each week",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "gone",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "week five",
+            "pause_ms": 220,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "gap",
+          "cue": "twelve thousand",
+          "function": "Complication + discovery",
+          "learn": "The shop is $4,000 short before the first collection.",
+          "evidence": "Three $4,000 runs consume $12,000. The fourth remains unfunded.",
+          "anchor": "Cash ledger",
+          "composition": "Calendar pinned beside the open ledger.",
+          "pace": "Slow at zero.",
+          "motion": "Debit one row per week. Stop before a negative balance.",
+          "captions": "Neutral while the rows change.",
+          "bridge": "Hold the missing fourth payment as the constraint for a new deal.",
+          "next": "trial",
+          "arc": "timing"
+        }
+      ]
+    },
+    {
+      "id": "deposit",
+      "narration": "What if the buyer paid half up front? That’s three thousand dollars before each delivery. The bakery only has to cover a thousand a week.",
+      "copy": {
+        "role": "Alternative",
+        "job": "Test one change without altering the selling price.",
+        "picture": "Replace only the payment term in a clearly marked example.",
+        "delivery": [
+          {
+            "stress": "half up front",
+            "pause_ms": 175,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "three thousand dollars",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "a thousand a week",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "trial",
+          "cue": "half up front",
+          "function": "Development + counterfactual",
+          "learn": "A deposit reduces each weekly outlay to $1,000.",
+          "evidence": "Proposed terms. Half of $6,000 less $4,000 leaves a $1,000 shortfall.",
+          "anchor": "Amended invoice",
+          "composition": "Keep old and proposed terms aligned.",
+          "pace": "Pause on the hypothetical.",
+          "motion": "Replace one term only.",
+          "captions": "Emphasize ‘What if’ so the proposal stays hypothetical.",
+          "bridge": "Multiply the remaining outlay by the same four weeks.",
+          "next": "test",
+          "arc": "terms"
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "narration": "Four weeks now take four thousand dollars of its own cash. If the buyer agrees, the oven stays on at exactly the same price.",
+      "copy": {
+        "role": "Resolution",
+        "job": "Resolve the opening and explain the condition.",
+        "picture": "Return to the same oven as a conditional illustration.",
+        "delivery": [
+          {
+            "stress": "four thousand dollars",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "same price",
+            "pause_ms": 0,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "test",
+          "cue": "Four weeks",
+          "function": "Climax + resolution",
+          "learn": "The revised order fits the opening cash.",
+          "evidence": "4 × $1,000 is below $12,000. Later receipts replenish cash under the stated assumptions.",
+          "anchor": "Four funded dates",
+          "composition": "Hold the full calendar.",
+          "pace": "Let the fourth payment land.",
+          "motion": "Fill the last date once.",
+          "captions": "Neutral on the arithmetic.",
+          "bridge": "The funded date earns the return to the original oven.",
+          "next": "oven",
+          "arc": "terms"
+        },
+        {
+          "id": "oven",
+          "cue": "If the buyer agrees",
+          "function": "Reflection + callback",
+          "learn": "The buyer must accept different timing, even though the price stays fixed.",
+          "evidence": "Conditional illustration, no reported renegotiation.",
+          "anchor": "Oven switch",
+          "composition": "Repeat the cold open framing.",
+          "pace": "Leave room for the qualification.",
+          "motion": "Warm the lamp only after ‘if’.",
+          "captions": "Accent ‘If the buyer agrees’ over the still switch.",
+          "bridge": "Close on the consequence. No general advice about deposits.",
+          "next": null,
+          "arc": "terms"
+        }
+      ]
+    }
+  ]
+}

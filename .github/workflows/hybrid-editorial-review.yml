@@ -41,6 +41,11 @@ jobs:
           cache: npm
       - name: Install pinned packages
         run: npm ci --ignore-scripts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install image checks
+        run: python3 -m pip install -r requirements-framework.txt
       - name: Verify TypeScript, inherited layout and story tests
         run: |
           npm run typecheck

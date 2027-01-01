@@ -1,0 +1,15 @@
+{
+  "fontFile": "BarlowCondensed-ExtraBoldItalic.ttf",
+  "fontSha256": "709409f0d9248f2e5fce1bdceccf079d686576bfe41fb0a74bc560b1cb650d88",
+  "fontSize": 96,
+  "maxWidth": 864,
+  "maxCharacters": 24,
+  "baseline": 1610,
+  "maxPhraseMs": 1800,
+  "gapMs": 350,
+  "holdMs": 220,
+  "color": "#FFFCF3",
+  "numberColor": "#FFCF79",
+  "outline": "#07191C",
+  "strokeWidth": 5
+}

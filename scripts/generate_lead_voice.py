@@ -54,12 +54,17 @@ def narration_sections(text: str, max_words: int, max_sentences: int = 2) -> lis
     return sections
 
 
-def join_sections(paths: list[Path], output: Path, pause_ms: int) -> list[dict]:
+def join_sections(paths: list[Path], output: Path, pause_ms: int | list[int]) -> list[dict]:
     """Trim only quiet edges, retain 40ms handles, and insert a measured join gap.
 
     Interior pauses are preserved. RMS detection is deliberately conservative and
     does not claim to detect bad pronunciation or robotic performance.
     """
+    gaps = [pause_ms] * (len(paths)-1) if type(pause_ms) is int else pause_ms
+    if not isinstance(gaps, list) or len(gaps) != len(paths)-1 or any(
+        type(ms) is not int or not 0 <= ms <= 1000 for ms in gaps
+    ):
+        raise ValueError("Supply one pause of 0–1000 ms per join")
     timings = []
     cursor = 0
     with wave.open(str(output), "wb") as writer:
@@ -93,7 +98,7 @@ def join_sections(paths: list[Path], output: Path, pause_ms: int) -> list[dict]:
             first = max(0, active[0] - handle)
             last = min(frames, active[-1] + window + handle)
             if index:
-                gap = round(rate * pause_ms / 1000)
+                gap = round(rate * gaps[index-1] / 1000)
                 writer.writeframes(b"\0" * (gap * width))
                 cursor += gap
             kept = last - first
@@ -177,6 +182,7 @@ def selected_voice_command(args, preset: dict, config: dict, instruction: str | 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--sectioned", action="store_true", help="Generate sentence groups and process the joined take once")
     parser.add_argument("--config", type=Path, default=ROOT / "out/voice-local.json")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--text")
@@ -196,7 +202,10 @@ def main() -> None:
     if preset.get("provider") != "audio.cpp":
         parser.error("Selected voice is not the local audio.cpp voice")
     try:
-        generation = preset["generation"]
+        sectioned = args.sectioned or "generation" in preset
+        generation = preset.get("generation", {
+            "max_section_words": 28, "max_section_sentences": 1, "join_pause_ms": 120,
+        })
         for key, lo, hi in (("max_section_words", 8, 60),
                             ("max_section_sentences", 1, 3), ("join_pause_ms", 0, 1000)):
             value = generation[key]
@@ -204,7 +213,10 @@ def main() -> None:
                 raise ValueError(f"Generation setting {key} must be an integer within {lo}..{hi}")
         args.join_pause_ms = generation["join_pause_ms"]
         text = args.text if args.text is not None else args.text_file.read_text(encoding="utf-8-sig")
-        sections = narration_sections(text, generation["max_section_words"], generation["max_section_sentences"])
+        if not text.strip():
+            raise ValueError("Narration cannot be empty")
+        sections = (narration_sections(text, generation["max_section_words"], generation["max_section_sentences"])
+                    if sectioned else [text])
         instruction = emotion_instruction(args.scene, args.emotion, args.emotion_intensity)
         if args.emotion_intensity is not None and not (args.scene or args.emotion):
             raise ValueError("Emotion intensity requires --scene or --emotion")
@@ -231,8 +243,11 @@ def main() -> None:
         parser.error("Narration text file does not exist")
     try:
         # Validate tracked processing fields before creating any files or running TTS.
-        selected_voice_command(args, preset, config, instruction)
-        generate_sections(args, preset, config, sections, instruction)
+        command = selected_voice_command(args, preset, config, instruction)
+        if sectioned:
+            generate_sections(args, preset, config, sections, instruction)
+        else:
+            subprocess.run(command, check=True)
     except (KeyError, ValueError) as exc:
         parser.error(f"Invalid selected voice preset: {exc}")
 

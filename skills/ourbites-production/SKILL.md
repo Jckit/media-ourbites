@@ -7,11 +7,13 @@ description: Produce and refine Ourbites business explainer scripts, sourced epi
 
 ## During production
 
-Use the [live production checklist](references/production-checklist.md) in the
-episode's existing handoff/`PRODUCTION.md`. Read it on resume; update each step as
-it is done, including per-shot backgrounds, real-world assets/fallbacks and actual
-rendered inclusion. New episode shells include the template. Keep gaps and reasons
-visible when handing over a partial draft; checklist completion is not human approval.
+Route Sam's scene jobs to the [Director's narrative review](../ourbites-creative-director/references/narrative-building-blocks.md) before visual planning. Track the promise, discoveries and beat IDs through the existing shot rows, rough cut and final playback. Use `--require-narrative` on the copy compiler at director handoff. Keep the intended story distinct from what a viewer actually understood.
+
+Use the [live production checklist](references/production-checklist.md) in the existing episode handoff. New [episode workspaces](../../scripts/create_episode_workspace.py) include it. Update it shot by shot. Record intended versus visible assets, medium, environment, caption choice, provenance and real review coverage. Leave missing originals or rights blocked and identify the visible fallback. No checklist status constitutes human approval.
+
+Route caption choices to the [Creative Director](../ourbites-creative-director/SKILL.md#direct-captions-with-the-picture) during shot planning, again on the measured read and at export. Use the [caption guide](../../styles/REEL-CAPTIONS.md). Keep the director's decisions in the existing caption-direction.json and link each shot in the live checklist. A spoken stress or detected name is a suggestion. The editor preserves the clock and implements the selected treatment.
+
+For new documentary episodes, follow the [documentary contract](../../styles/OURBITES-HYBRID-EDITORIAL.md#c-editorial-documentary), [read preparation](../../styles/SPOKEN-COPY.md) and [editable delivery](../../styles/FILMCRAFT-EDIT.md). Keep music off unless explicitly selected and cleared. Retain qualified source evidence off screen.
 
 ## Music and effects handoff
 
@@ -23,12 +25,14 @@ After the current research/script, invoke the Creative Director skill to author 
 
 ## Start with the existing project
 
-Canonical workspace: `C:/Users/Justin/Documents/ChatGPT/Businesses/business-and-chats`.
+Use the active checkout and its episode workspace.
 Read its `SOP.md`, `WORKFLOW.md`, and current episode manifest before changing production work. If moved, locate the project rather than scaffold a duplicate. Preserve existing user edits.
 
 Brand: **Ourbites**. Promise: bite-sized explanations of business. Explain one business move, its mechanism, and why it matters to a beginner. Use clear language and original reasoning. Avoid generic news recaps and investment predictions.
 
 ## Voice and engagement
+
+- Write one thought per spoken sentence; avoid packing multiple explanations into a long sentence. Keep necessary technical vocabulary and exact financial meaning. Use blank lines to mark natural beat boundaries. Generate through `scripts/generate_lead_voice.py`: the M1 selected preset limits complete-sentence sections to 28 words, defaults to one sentence per section and neutral delivery, joins raw sections with a controlled pause, then applies the preset processing once. The November 30 natural-processing candidate retains the chosen speed without a denoiser or pitch shift; likeness requires listening approval. Use `--dry-run` to inspect boundaries before synthesis. Scene emotion is opt-in. Review the final WAV for robotic drift, numbers, endings and joins, and align captions to that exact processed file. A successful generation is not listening approval.
 
 Justin wants playful, engaging explanations with slight banter. Use a curious, lightly cheeky host with dry observations and expressive reactions. Treat the viewer as smart but new to the subject.
 
@@ -38,7 +42,6 @@ Justin wants playful, engaging explanations with slight banter. Use a curious, l
 - Keep uncertainty and numerical explanations clear. Do not put a punchline over the key calculation or imply a possible deal is confirmed.
 - Example tone: "Same shares. Smaller percentage. Rude." Follow it with the explanation of why a lower percentage does not automatically mean lost value.
 - Read the script aloud. Cut any joke that delays the answer, requires explanation, or sounds like a presenter trying too hard. Playfulness is a voice preference, not a promise of retention.
-- Write one thought per spoken sentence; avoid packing multiple explanations into a long sentence. Keep necessary technical vocabulary and exact financial meaning. Use blank lines to mark natural beat boundaries. Generate through `scripts/generate_lead_voice.py`: the shared preset limits complete-sentence sections to 28 words, defaults to one sentence per section and neutral delivery, joins raw sections with a controlled pause, then applies the preset processing once. The November 30 natural-processing candidate retains the chosen speed without a denoiser or pitch shift; likeness requires listening approval. Use `--dry-run` to inspect boundaries before synthesis. Scene emotion is opt-in. Review the final WAV for robotic drift, numbers, endings and joins, and align captions to that exact processed file. A successful generation is not listening approval.
 
 ## Produce one reviewable episode
 
@@ -78,7 +81,7 @@ The metadata-only MVP lives at `asset_research.py`. For pilot 001, run `python a
 
 Read [research/CHARACTER-ASSETS.md](../../research/CHARACTER-ASSETS.md) and the two profiles [protagonist](../../characters/protagonist/profile.json) and [Dario example](../../characters/dario-amodei/profile.json) before writing a character-heavy shot plan. **Ourbites videos must have the same recurring fictional protagonist**, currently represented by a **provisional hybrid SVG**: a round cream face, navy hair tuft and brows, teal torso, thin ink limbs, mild skeptical humor. Reuse [src/OurbitesHost.tsx](../../src/OurbitesHost.tsx) and its five poses; no new host concept is silently declared canonical or approved.
 
-Every new episode's `character_cast` identifies the host's scene beats and any named real-person illustrations. The host should function as a curious guide, not displace the data or tell a fake historical story. For people like Dario Amodei, verify source identity and appearance via credible original photos, then create one base illustrated likeness with pose variants. **Never publish an unapproved real-person asset**. When Justin requests a design iteration, a clearly labeled draft preview may show the proposed likeness for review; this does not approve it or pretend AI art is a historical photo or someone's real voice. Media sources, credits, potential depiction/disclosure and human approvals still apply. Validate cast with `python scripts/validate_character_cast.py episodes/002/episode.json`. A passing draft cast means structurally ready for **review**, not approved for publishing.
+Set character_cast.protagonist to null for subject-led documentaries. Record any separately directed cast and permission checks.
 
 ## Illustrated 2D animation style (user direction; PR #2 clarification 2026-10-28)
 
@@ -100,7 +103,7 @@ Read [styles/OURBITES-HYBRID-2.5D.md](../../styles/OURBITES-HYBRID-2.5D.md) befo
 
 ## Word-synchronized captions and selective identity styling (2026-11-01)
 
-New narrated work must align the *final* source narration audio at word level; one brief opacity/position fade per spoken word (not full-sentence entrances). Author stable line groups and semantic variants for names, companies and meaningful emphasis using `src/framework/captions/WordCaptionOverlay.tsx`. Real company logos must be versioned, rights-reviewed local assets; use a typographic fallback otherwise. Existing Anthropic phrase-based cues are **not word-aligned** and cannot be relabeled or guessed. `sourceTimeSeconds=frame/fps*playbackSpeed` for the established 1.1× narration. Synthetic caption fixture is visual/test data only. Minor decorative offsets/patterns may be seeded by stable episode ID; never randomize claims, caption timings or character identity. No claim of better retention until measured.
+New narrated work must align the *final* source narration audio at word level; one brief opacity/position fade per spoken word (not full-sentence entrances). Use a neutral preview, then run `python scripts/build_captions.py <clock.json> --require-direction` with the director's completed plan before production. Pass the compiled direction to CaptionGraphic or the FilmCraft caption renderer. Check the actual moving picture with sound after assembly. Real company logos must be versioned, rights-reviewed local assets; use a typographic fallback otherwise. Existing Anthropic phrase-based cues are **not word-aligned** and cannot be relabeled or guessed. `sourceTimeSeconds=frame/fps*playbackSpeed` for the established 1.1× narration. Synthetic caption fixture is visual/test data only. Minor decorative offsets/patterns may be seeded by stable episode ID; never randomize claims, caption timings or character identity. No claim of better retention until measured.
 
 ## Optional editorial paper-collage motion (new human reference, 2026-10-28)
 
@@ -113,6 +116,7 @@ In the shot plan, name the **focal object, visual change, reading goal and inten
 **Status/feedback scope:** this document records a new visual-motion *direction*, not finished components, a final character redesign or a reset of the existing 3/3 viewer subjective-revision cap. FW-07 owns motion/prop primitives and anchors; FW-08 owns configurable scene choreography and transitions. Follow roadmap ownership and obtain genuine 432×768 evidence before calling an implementation verified.
 
 For authoring editorial-paper scenes, route to [ourbites-paper-collage](../ourbites-paper-collage/SKILL.md). Choose the visual recipe from the reading goal; do not treat a demonstration clip as a required episode template.
+
 
 ## Phone-scale text and presenter · November 30 feedback
 

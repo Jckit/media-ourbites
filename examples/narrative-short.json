@@ -1,0 +1,110 @@
+{
+  "title": "The last seat",
+  "writing": {
+    "question": "Why would a theater give away the last seat?",
+    "answer": "A free guest can buy enough snacks to cover the extra cost of letting them in.",
+    "boundary": "Fictional example with an otherwise empty seat, no displaced buyer and fixed show costs.",
+    "references": [
+      "Illustration only. One snack sale of $8 less $3 food cost and $1 extra cleaning leaves $4."
+    ],
+    "narrative": {
+      "format": "short",
+      "archetype": "Counterintuitive insight + hidden mechanism"
+    }
+  },
+  "scenes": [
+    {
+      "id": "door",
+      "narration": "Why give away the last seat in a theater? The movie has already started.",
+      "copy": {
+        "role": "Hook and stakes",
+        "job": "Make the giveaway look puzzling.",
+        "picture": "A single empty seat in a full row.",
+        "delivery": [
+          {
+            "stress": "give away",
+            "pause_ms": 140,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "already started",
+            "pause_ms": 95,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "seat",
+          "cue": "give away",
+          "function": "Hook + setup",
+          "learn": "The theater will run the movie either way.",
+          "evidence": "Hypothetical. No paying customer is turned away.",
+          "anchor": "Empty seat",
+          "composition": "Frame one gap between coats.",
+          "pace": "Let the seat register.",
+          "motion": "Hold while the light changes.",
+          "captions": "Stress ‘give away’ while the seat is still.",
+          "bridge": "Carry the seat into the receipt shot to follow this guest.",
+          "next": "sale"
+        }
+      ]
+    },
+    {
+      "id": "till",
+      "narration": "Say the guest buys eight dollars of popcorn. Subtract three for the popcorn and one for cleanup. That free ticket just made the theater four dollars.",
+      "copy": {
+        "role": "Explanation and payoff",
+        "job": "Follow only the extra money.",
+        "picture": "Show the snack receipt on the same seat.",
+        "delivery": [
+          {
+            "stress": "eight dollars",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "one for cleanup",
+            "pause_ms": 120,
+            "read": "Keep it conversational."
+          },
+          {
+            "stress": "four dollars",
+            "pause_ms": 0,
+            "read": "Keep it conversational."
+          }
+        ]
+      },
+      "beats": [
+        {
+          "id": "sale",
+          "cue": "buys",
+          "function": "Evidence / explanation",
+          "learn": "The snack sale changes the economics.",
+          "evidence": "Illustrative receipt. Subtract both incremental costs.",
+          "anchor": "Popcorn tub and receipt",
+          "composition": "Seat behind receipt. Keep the amounts clear.",
+          "pace": "Separate sale and costs by a breath.",
+          "motion": "Slide the receipt from beneath the tub, then hold.",
+          "captions": "Neutral. Let the receipt lead.",
+          "bridge": "The crossed-off costs leave the exact amount to explain.",
+          "next": "net"
+        },
+        {
+          "id": "net",
+          "cue": "free ticket",
+          "function": "Payoff",
+          "learn": "The example adds four dollars after extra costs.",
+          "evidence": "$8 minus $3 minus $1. No lost ticket sale.",
+          "anchor": "Remaining receipt total",
+          "composition": "Keep the empty ticket stub beside the total.",
+          "pace": "Hold through the number.",
+          "motion": "Expose the total on ‘four dollars’.",
+          "captions": "Neutral. No second highlight of the result.",
+          "bridge": "End once the viewer can explain why a free seat made money.",
+          "next": null
+        }
+      ]
+    }
+  ]
+}

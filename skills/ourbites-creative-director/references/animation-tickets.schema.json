@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Ourbites animation tickets v1",
+  "title": "Ourbites animation tickets",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -15,7 +15,8 @@
     "schema_version": {
       "type": "integer",
       "enum": [
-        1
+        1,
+        2
       ]
     },
     "scenario_kind": {
@@ -128,6 +129,17 @@
                 "type": "string",
                 "minLength": 1
               }
+            }
+          },
+          "environment": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["place", "lighting", "action", "handoff"],
+            "properties": {
+              "place": {"type": "string", "minLength": 1},
+              "lighting": {"type": "string", "minLength": 1},
+              "action": {"type": "string", "minLength": 1},
+              "handoff": {"type": "string", "minLength": 1}
             }
           },
           "layers": {

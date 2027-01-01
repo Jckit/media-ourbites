@@ -53,7 +53,7 @@ def local_path(root, path):
     return resolved
 
 
-def validate(data, root=ROOT):
+def validate(data, root=ROOT, *, require_environments=False):
     check_shape(data, json.loads(SCHEMA.read_text(encoding='utf-8')))
     if data['scenario_kind'] == 'existing-episode':
         manifest = json.loads(local_path(root, data['episode_manifest']).read_text(encoding='utf-8'))
@@ -68,6 +68,12 @@ def validate(data, root=ROOT):
     if len(tickets) != len(data['tickets']):
         raise ValueError('Duplicate ticket ID')
     for ticket in tickets.values():
+        if require_environments or data['schema_version'] == 2:
+            if 'environment' not in ticket:
+                raise ValueError(f"{ticket['id']}: missing environment direction")
+            planes = [value.strip().casefold() for value in ticket['layers'].values()]
+            if len(set(planes)) < 3:
+                raise ValueError(f"{ticket['id']}: describe distinct environment layers")
         if not set(ticket['claim_ids']) <= claims:
             raise ValueError(f"{ticket['id']}: unknown claim IDs")
         timing = ticket['timing']
@@ -115,12 +121,40 @@ def validate(data, root=ROOT):
     return len(tickets)
 
 
+def validate_render_clock(data, props):
+    """Check a sequential ticket plan against the actual source-time scene boundaries."""
+    cues = props.get('cues') if isinstance(props, dict) else None
+    tickets = data['tickets']
+    if not isinstance(cues, list) or len(cues) != len(tickets) + 1:
+        raise ValueError('Expected one more render cue than tickets')
+    if any(type(t) not in (int, float) or not math.isfinite(t) for t in cues):
+        raise ValueError('Non-numeric render cue')
+    if cues[0] != 0 or any(a >= b for a, b in zip(cues, cues[1:])):
+        raise ValueError('Expected increasing render cues from zero')
+    for i, ticket in enumerate(tickets):
+        timing = ticket['timing']
+        for field, second in [('start_source_seconds', cues[i]), ('end_source_seconds', cues[i+1])]:
+            if abs(timing[field] - second) > 1e-6:
+                raise ValueError(f"{ticket['id']}: {field} differs from render cue {second}")
+        expected = tickets[i+1]['id'] if i+1 < len(tickets) else ''
+        if ticket['transition']['next_ticket'] != expected:
+            raise ValueError(f"{ticket['id']}: transition differs from render order")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('tickets', type=Path)
+    parser.add_argument('--require-environments', action='store_true',
+                        help='Require location, light, action and handoff even on older tickets')
+    parser.add_argument('--render-props', type=Path,
+                        help='For sequential films, compare tickets to local source-time cues')
     args = parser.parse_args()
     try:
-        count = validate(json.loads(args.tickets.read_text(encoding='utf-8')))
+        data = json.loads(args.tickets.read_text(encoding='utf-8'))
+        count = validate(data, require_environments=args.require_environments)
+        if args.render_props:
+            validate_render_clock(data, json.loads(args.render_props.read_text(encoding='utf-8-sig')))
+            print('Scene boundaries and order match the render props.')
     except (ValueError, OSError, KeyError) as error:
         print(f'Invalid tickets: {error}', file=sys.stderr)
         return 1

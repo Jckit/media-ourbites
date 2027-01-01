@@ -22,7 +22,7 @@ def main():
     try:
         from faster_whisper import WhisperModel
     except ImportError:
-        parser.error("Install faster-whisper in a local environment; see README")
+        parser.error("Install faster-whisper in a local environment; see styles/SPOKEN-COPY.md")
     with wave.open(str(args.audio), "rb") as reader:
         duration = reader.getnframes() / reader.getframerate()
     model = WhisperModel(args.model, device="cpu", compute_type="int8",

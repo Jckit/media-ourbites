@@ -8,13 +8,35 @@ import sys
 
 
 SHARED = {
+    "filmcraft_edit": "styles/FILMCRAFT-EDIT.md",
+    "filmcraft_picture": "scripts/filmcraft_picture.py",
+    "filmcraft_motion": "scripts/filmcraft_motion.py",
+    "filmcraft_timeline": "scripts/filmcraft_timeline.py",
+    "filmcraft_captions": "scripts/filmcraft_captions.cjs",
+    "copywriting_skill": "skills/ourbites-copywriting/SKILL.md",
+    "spoken_copy": "styles/SPOKEN-COPY.md",
+    "copy_compiler": "scripts/prepare_copy.py",
     "framework": "src/framework",
-    "host": "src/OurbitesHost.tsx",
+    "editorial_stage": "src/framework/motion/EditorialStage.tsx",
+    "archive_line": "src/framework/motion/ArchiveLine.tsx",
+    "document_desk": "src/framework/motion/DocumentDesk.tsx",
+    "host": "src/framework/characters/OurbitesPresenter.tsx",
+    "presenter_performance": "src/framework/characters/concept-c-observer.ts",
+    "legacy_host": "src/OurbitesHost.tsx",
     "characters": "src/CharacterStage.tsx",
     "motion_catalog": "motion-library/catalog.json",
+    "visual_contract": "styles/OURBITES-HYBRID-EDITORIAL.md",
+    "motion_skill": "skills/ourbites-motion/SKILL.md",
     "production_skill": "skills/ourbites-production/SKILL.md",
+    "narrative_guide": "skills/ourbites-creative-director/references/narrative-building-blocks.md",
     "director_skill": "skills/ourbites-creative-director/SKILL.md",
     "viewer_skill": "skills/ourbites-viewer/SKILL.md",
+    "documentary_mix": "styles/documentary-mix.json",
+    "environment_stage": "src/framework/motion/EnvironmentStage.tsx",
+    "caption_template": "styles/captions.json",
+    "caption_guide": "styles/REEL-CAPTIONS.md",
+    "caption_direction": "src/framework/captions/reel-direction.ts",
+    "caption_graphic": "src/framework/captions/CaptionGraphic.tsx",
     "production_checklist": "skills/ourbites-production/references/production-checklist.md",
 }
 MEDIA = ("assets/originals", "assets/working", "audio", "captions", "renders", "reviews")
@@ -49,7 +71,10 @@ def plan_workspace(root: Path, episode_id: str, slug: str) -> dict:
     for relative in (episode, media):
         if safe_path(root, relative).exists():
             raise ValueError(f"Refusing preexisting output: {relative}")
-    for reference in SHARED.values():
+    optional = {"copywriting_skill", "host", "presenter_performance", "legacy_host"}
+    references = {key: path for key, path in SHARED.items()
+                  if key not in optional or (root / path).is_file()}
+    for reference in references.values():
         if not (root / reference).exists():
             raise ValueError(f"Missing shared reference: {reference}")
     # Local media must inherit the repository's existing broad out/ exclusion.
@@ -61,7 +86,10 @@ def plan_workspace(root: Path, episode_id: str, slug: str) -> dict:
         "slug": slug,
         "stage": "draft",
         "path_base": "repository-root",
+        "character_cast": {"protagonist": None, "real_people": []},
         "planned_inputs": {
+            "caption_direction": f"{episode}/caption-direction.json",
+            "picture_edit": f"{episode}/edit.json",
             "source_ledger": f"{episode}/RESEARCH-BRIEF.md",
             "episode_manifest": f"{episode}/episode.json",
             "shot_plan": f"{episode}/SHOT-PLAN.md",
@@ -69,7 +97,7 @@ def plan_workspace(root: Path, episode_id: str, slug: str) -> dict:
             "asset_requests": f"{episode}/asset-requirements.json",
             "asset_manifest": f"{episode}/asset-manifest.json",
         },
-        "shared_references": dict(SHARED),
+        "shared_references": references,
         "local_media": {name: f"{media}/{name}" for name in MEDIA},
     }
 
@@ -83,11 +111,35 @@ Empty draft workspace. Paths in workspace.json are repository-relative.
 
 1. Research: select the business question (human Gate A), then produce
    RESEARCH-BRIEF.md and the sourced claim ledger in episode.json.
-2. Copy: write scene narration in episode.json, the single script source;
-   validate/review with pipeline.py and obtain human editorial Gate B.
-3. Creative Director: read the production/director skills, produce SHOT-PLAN.md,
+2. Apply Ourbites Copywriting if installed and [the spoken copy guide](../../styles/SPOKEN-COPY.md) to the sourced
+   answer and three opening pairs. Follow [spoken copy](../../styles/SPOKEN-COPY.md) for narration and
+   delivery in episode.json. Compile the read and check the stress words with
+   python scripts/prepare_copy.py episodes/{episode_id}/episode.json --out out/episodes/{episode_id}/copy-plan
+   Listen to the read with the screen off. Validate/review with pipeline.py
+   and obtain human editorial Gate B before locking the edit.
+3. Creative Director: use the [narrative guide](../../skills/ourbites-creative-director/references/narrative-building-blocks.md)
+   to map Sam's scene jobs to beats in episode.json. Choose short or long.
+   At handoff run python scripts/prepare_copy.py episodes/{episode_id}/episode.json --require-narrative --out out/episodes/{episode_id}/director-read
+   Review each scene in read.html and carry beat IDs into the shot rows.
+   Use the [visual contract](../../styles/OURBITES-HYBRID-EDITORIAL.md)
+   with the production/director skills. Pair the opening image with a visible answer.
+   Use C editorial documentary. Assign the source, viewpoint, hold,
+   object handoff and primary medium per beat. Default to voice-led documentary.
+   Set character_cast.protagonist to null. OurbitesPresenter is optional
+   for separately directed editions. Check the mix in styles/documentary-mix.json.
+   Record the lead medium and first frame of each interval in edit.json. At review
+   run python scripts/visual_mix.py episodes/{episode_id}/edit.json --frames N
+   with N equal to the actual frame count of the encoded film.
+   Use EditorialStage for camera, depth and continuity. Use DocumentDesk only
+   when a physical document is relevant. For layered settings use EnvironmentStage.
+   Use version 2 tickets with place, lighting, action and handoff in environment
+   and three separate depth planes in layers. Check with
+   python scripts/validate_animation_tickets.py episodes/{episode_id}/animation-tickets.json --require-environments
+   and compare the rendered setting with the plan. Produce SHOT-PLAN.md,
    animation-tickets.json and actual asset requirements. Direction remains
    provisional until Gate B. This generator does not invoke a director.
+   The Creative Director decides when the image, voice or caption should lead.
+   Plan caption choices with the visible action in each shot row.
 4. Assets: record rights, provenance and exact local versions in asset-manifest.json.
    Keep source bytes in assets/originals and derivatives in assets/working.
    No downloader, rights approval or renderer integration is installed by this shell.
@@ -96,6 +148,16 @@ Empty draft workspace. Paths in workspace.json are repository-relative.
    motion-library/catalog.json: candidates are not human-accepted recipes.
    Use this episode's selected narration contract and approved playback settings;
    estimated caption timings must remain marked provisional.
+   Apply styles/captions.json with python scripts/build_captions.py <word-clock.json>
+   using a measured clock in this episode's captions directory. The first draft
+   is neutral. The Creative Director reviews the actual take with the rough cut
+   and edits beats, units, rows and accents in caption-direction.json beside
+   the clock. Follow styles/REEL-CAPTIONS.md. Before production run
+   python scripts/build_captions.py <word-clock.json> --require-direction
+   and keep the reviewed copy under episodes/{episode_id}/caption-direction.json.
+   Record the director's 1x phone review in the live checklist. Pass the original
+   words, generated captions.json and template to CaptionGraphic. Check the SRT
+   and spoken number reveals at phone size before signing off.
 6. Render/review: save working exports, audio, captions and review evidence under
    out/episodes/{episode_id}; inspect actual media before human Gate C.
    Nothing here approves facts, style, rights, likeness or publication.
